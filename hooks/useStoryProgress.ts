@@ -1,16 +1,18 @@
-import { useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const PROGRESS_KEY = '@zhongguo/storyProgress';
 
-interface StoryProgressResult {
+interface StoryProgressContextValue {
   getProgress: (storyId: string) => number;
   hasProgress: (storyId: string) => boolean;
   setProgress: (storyId: string, index: number) => void;
   isLoaded: boolean;
 }
 
-export function useStoryProgress(): StoryProgressResult {
+const StoryProgressContext = createContext<StoryProgressContextValue | null>(null);
+
+export function StoryProgressProvider({ children }: { children: React.ReactNode }) {
   const [progressMap, setProgressMap] = useState<Record<string, number>>({});
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -57,5 +59,20 @@ export function useStoryProgress(): StoryProgressResult {
     [],
   );
 
-  return { getProgress, hasProgress, setProgress, isLoaded };
+  const value: StoryProgressContextValue = {
+    getProgress,
+    hasProgress,
+    setProgress,
+    isLoaded,
+  };
+
+  return React.createElement(StoryProgressContext.Provider, { value }, children);
+}
+
+export function useStoryProgress(): StoryProgressContextValue {
+  const context = useContext(StoryProgressContext);
+  if (!context) {
+    throw new Error('useStoryProgress must be used within a StoryProgressProvider');
+  }
+  return context;
 }
