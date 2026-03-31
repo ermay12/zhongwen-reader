@@ -1,0 +1,351 @@
+{
+  "id": "chicken-little",
+  "title": "Xiǎo Jī Jī",
+  "titleTranslation": "Chicken Little",
+  "sentences": [
+    {
+      "chineseText": "从前，有一只小母鸡叫小鸡鸡。",
+      "englishTranslation": "Once upon a time, there was a little hen called Chicken Little.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "mǔjī ", "normalizedPinyin": "mǔjī", "english": "hen", "chinese": "母鸡" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "called", "chinese": "叫" },
+        { "displayPinyin": "Xiǎo Jī Jī", "normalizedPinyin": "xiǎojījī", "english": "Chicken Little", "chinese": "小鸡鸡" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "有一天，一颗橡果掉在了她的头上。",
+      "englishTranslation": "One day, an acorn fell on her head.",
+      "words": [
+        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tiān", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "kē ", "normalizedPinyin": "kē", "english": "(measure word for small round things)", "chinese": "颗" },
+        { "displayPinyin": "xiàngguǒ ", "normalizedPinyin": "xiàngguǒ", "english": "acorn", "chinese": "橡果" },
+        { "displayPinyin": "diào ", "normalizedPinyin": "diào", "english": "fell", "chinese": "掉" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "on", "chinese": "在" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s", "chinese": "的" },
+        { "displayPinyin": "tóu ", "normalizedPinyin": "tóu", "english": "head", "chinese": "头" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on top", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小鸡鸡以为天要塌下来了。",
+      "englishTranslation": "Chicken Little thought the sky was falling down.",
+      "words": [
+        { "displayPinyin": "Xiǎo Jī Jī ", "normalizedPinyin": "xiǎojījī", "english": "Chicken Little", "chinese": "小鸡鸡" },
+        { "displayPinyin": "yǐwéi ", "normalizedPinyin": "yǐwéi", "english": "mistakenly thought", "chinese": "以为" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "sky", "chinese": "天" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "was about to", "chinese": "要" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "collapse", "chinese": "塌" },
+        { "displayPinyin": "xiàlái ", "normalizedPinyin": "xiàlái", "english": "come down", "chinese": "下来" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她很害怕，大声喊道：“天要塌了！”",
+      "englishTranslation": "She was very scared and shouted loudly: \"The sky is falling!\"",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "hàipà", "normalizedPinyin": "hàipà", "english": "scared", "chinese": "害怕" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dà shēng ", "normalizedPinyin": "dàshēng", "english": "loudly", "chinese": "大声" },
+        { "displayPinyin": "hǎn dào", "normalizedPinyin": "hǎndào", "english": "shouted", "chinese": "喊道" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：“" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "sky", "chinese": "天" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "is about to", "chinese": "要" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "collapse", "chinese": "塌" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state)", "chinese": "了" },
+        { "displayPinyin": "！”", "normalizedPinyin": "", "english": "!", "chinese": "！”" }
+      ]
+    },
+    {
+      "chineseText": "她遇到了母鸡花花，告诉她天要塌了。",
+      "englishTranslation": "She met Henny Penny and told her the sky was falling.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met", "chinese": "遇到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "mǔjī ", "normalizedPinyin": "mǔjī", "english": "hen", "chinese": "母鸡" },
+        { "displayPinyin": "Huāhua", "normalizedPinyin": "huāhua", "english": "Henny Penny", "chinese": "花花" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "gàosù ", "normalizedPinyin": "gàosù", "english": "told", "chinese": "告诉" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "sky", "chinese": "天" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "was about to", "chinese": "要" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "collapse", "chinese": "塌" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "花花也很害怕，她们一起去告诉别人。",
+      "englishTranslation": "Henny Penny was also very scared, and they went together to tell others.",
+      "words": [
+        { "displayPinyin": "Huāhua ", "normalizedPinyin": "huāhua", "english": "Henny Penny", "chinese": "花花" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "hàipà", "normalizedPinyin": "hàipà", "english": "scared", "chinese": "害怕" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "她们" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "went", "chinese": "去" },
+        { "displayPinyin": "gàosù ", "normalizedPinyin": "gàosù", "english": "tell", "chinese": "告诉" },
+        { "displayPinyin": "biérén", "normalizedPinyin": "biérén", "english": "others", "chinese": "别人" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她们遇到了鸭子乐乐，告诉他天要塌了。",
+      "englishTranslation": "They met Ducky Lucky and told him the sky was falling.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "她们" },
+        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met", "chinese": "遇到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "yāzi ", "normalizedPinyin": "yāzi", "english": "duck", "chinese": "鸭子" },
+        { "displayPinyin": "Lèlè", "normalizedPinyin": "lèlè", "english": "Ducky Lucky", "chinese": "乐乐" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "gàosù ", "normalizedPinyin": "gàosù", "english": "told", "chinese": "告诉" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "sky", "chinese": "天" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "was about to", "chinese": "要" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "collapse", "chinese": "塌" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "鸭子乐乐也加入了她们。",
+      "englishTranslation": "Ducky Lucky also joined them.",
+      "words": [
+        { "displayPinyin": "Yāzi ", "normalizedPinyin": "yāzi", "english": "duck", "chinese": "鸭子" },
+        { "displayPinyin": "Lèlè ", "normalizedPinyin": "lèlè", "english": "Ducky Lucky", "chinese": "乐乐" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "jiārù ", "normalizedPinyin": "jiārù", "english": "joined", "chinese": "加入" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "tāmen", "normalizedPinyin": "tāmen", "english": "them", "chinese": "她们" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们又遇到了鹅大姐，也告诉了她。",
+      "englishTranslation": "They then met Goosey Loosey and told her too.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "then", "chinese": "又" },
+        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met", "chinese": "遇到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "É ", "normalizedPinyin": "é", "english": "goose", "chinese": "鹅" },
+        { "displayPinyin": "Dàjiě", "normalizedPinyin": "dàjiě", "english": "Goosey Loosey (big sister)", "chinese": "大姐" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "gàosù ", "normalizedPinyin": "gàosù", "english": "told", "chinese": "告诉" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们又遇到了火鸡咕咕，一起去报告。",
+      "englishTranslation": "They then met Turkey Lurkey and went together to spread the news.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "then", "chinese": "又" },
+        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met", "chinese": "遇到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "huǒjī ", "normalizedPinyin": "huǒjī", "english": "turkey", "chinese": "火鸡" },
+        { "displayPinyin": "Gūgū", "normalizedPinyin": "gūgū", "english": "Turkey Lurkey", "chinese": "咕咕" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "went", "chinese": "去" },
+        { "displayPinyin": "bàogào", "normalizedPinyin": "bàogào", "english": "report", "chinese": "报告" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "在路上，他们遇到了狐狸。",
+      "englishTranslation": "On the road, they met a fox.",
+      "words": [
+        { "displayPinyin": "Zài ", "normalizedPinyin": "zài", "english": "on", "chinese": "在" },
+        { "displayPinyin": "lù ", "normalizedPinyin": "lù", "english": "road", "chinese": "路" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on", "chinese": "上" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met", "chinese": "遇到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "húli", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸说：“我知道一个安全的地方。”",
+      "englishTranslation": "The fox said: \"I know a safe place.\"",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：“" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "zhīdào ", "normalizedPinyin": "zhīdào", "english": "know", "chinese": "知道" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(measure word)", "chinese": "个" },
+        { "displayPinyin": "ānquán ", "normalizedPinyin": "ānquán", "english": "safe", "chinese": "安全" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(possessive particle)", "chinese": "的" },
+        { "displayPinyin": "dìfāng", "normalizedPinyin": "dìfāng", "english": "place", "chinese": "地方" },
+        { "displayPinyin": "。”", "normalizedPinyin": "", "english": ".", "chinese": "。”" }
+      ]
+    },
+    {
+      "chineseText": "他们跟着狐狸走了。",
+      "englishTranslation": "They followed the fox.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "gēn zhe ", "normalizedPinyin": "gēnzhe", "english": "followed", "chinese": "跟着" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "zǒu ", "normalizedPinyin": "zǒu", "english": "walked", "chinese": "走" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸把他们带到了自己的洞穴。",
+      "englishTranslation": "The fox led them to his own den.",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker)", "chinese": "把" },
+        { "displayPinyin": "tāmen ", "normalizedPinyin": "tāmen", "english": "them", "chinese": "他们" },
+        { "displayPinyin": "dài dào ", "normalizedPinyin": "dàidào", "english": "led to", "chinese": "带到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "zìjǐ ", "normalizedPinyin": "zìjǐ", "english": "his own", "chinese": "自己" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s", "chinese": "的" },
+        { "displayPinyin": "dòngxué", "normalizedPinyin": "dòngxué", "english": "den", "chinese": "洞穴" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小鸡鸡发现这是一个陷阱！",
+      "englishTranslation": "Chicken Little realized this was a trap!",
+      "words": [
+        { "displayPinyin": "Xiǎo Jī Jī ", "normalizedPinyin": "xiǎojījī", "english": "Chicken Little", "chinese": "小鸡鸡" },
+        { "displayPinyin": "fāxiàn ", "normalizedPinyin": "fāxiàn", "english": "realized", "chinese": "发现" },
+        { "displayPinyin": "zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
+        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "was", "chinese": "是" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(measure word)", "chinese": "个" },
+        { "displayPinyin": "xiànjǐng", "normalizedPinyin": "xiànjǐng", "english": "trap", "chinese": "陷阱" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" }
+      ]
+    },
+    {
+      "chineseText": "她大喊：“快跑！这是狐狸的家！”",
+      "englishTranslation": "She shouted: \"Run! This is the fox's home!\"",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "dà hǎn", "normalizedPinyin": "dàhǎn", "english": "shouted loudly", "chinese": "大喊" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：“" },
+        { "displayPinyin": "kuài ", "normalizedPinyin": "kuài", "english": "quickly", "chinese": "快" },
+        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" },
+        { "displayPinyin": "zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
+        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "is", "chinese": "是" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s", "chinese": "的" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "！”", "normalizedPinyin": "", "english": "!", "chinese": "！”" }
+      ]
+    },
+    {
+      "chineseText": "大家赶紧跑了出去。",
+      "englishTranslation": "Everyone quickly ran out.",
+      "words": [
+        { "displayPinyin": "Dàjiā ", "normalizedPinyin": "dàjiā", "english": "everyone", "chinese": "大家" },
+        { "displayPinyin": "gǎnjǐn ", "normalizedPinyin": "gǎnjǐn", "english": "quickly", "chinese": "赶紧" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "chūqù", "normalizedPinyin": "chūqù", "english": "out", "chinese": "出去" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸追了出来，但是没有追上他们。",
+      "englishTranslation": "The fox chased after them, but didn't catch them.",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chased", "chinese": "追" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "chūlái", "normalizedPinyin": "chūlái", "english": "out", "chinese": "出来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "méiyǒu ", "normalizedPinyin": "méiyǒu", "english": "did not", "chinese": "没有" },
+        { "displayPinyin": "zhuī shàng ", "normalizedPinyin": "zhuīshàng", "english": "catch up with", "chinese": "追上" },
+        { "displayPinyin": "tāmen", "normalizedPinyin": "tāmen", "english": "them", "chinese": "他们" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们安全地跑回了家。",
+      "englishTranslation": "They safely ran back home.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "ānquán ", "normalizedPinyin": "ānquán", "english": "safely", "chinese": "安全" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(adverb particle)", "chinese": "地" },
+        { "displayPinyin": "pǎo huí ", "normalizedPinyin": "pǎohuí", "english": "ran back", "chinese": "跑回" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小鸡鸡明白了，那不是天塌下来，只是一颗橡果。",
+      "englishTranslation": "Chicken Little understood that it wasn't the sky falling, just an acorn.",
+      "words": [
+        { "displayPinyin": "Xiǎo Jī Jī ", "normalizedPinyin": "xiǎojījī", "english": "Chicken Little", "chinese": "小鸡鸡" },
+        { "displayPinyin": "míngbái ", "normalizedPinyin": "míngbái", "english": "understood", "chinese": "明白" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "bù shì ", "normalizedPinyin": "bùshì", "english": "was not", "chinese": "不是" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "sky", "chinese": "天" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "falling", "chinese": "塌" },
+        { "displayPinyin": "xiàlái", "normalizedPinyin": "xiàlái", "english": "come down", "chinese": "下来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "zhǐ shì ", "normalizedPinyin": "zhǐshì", "english": "just was", "chinese": "只是" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "kē ", "normalizedPinyin": "kē", "english": "(measure word)", "chinese": "颗" },
+        { "displayPinyin": "xiàngguǒ", "normalizedPinyin": "xiàngguǒ", "english": "acorn", "chinese": "橡果" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们学到了一个道理：不要不弄清楚就相信。",
+      "englishTranslation": "They learned a lesson: don't believe things without checking first.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "xué dào ", "normalizedPinyin": "xuédào", "english": "learned", "chinese": "学到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(measure word)", "chinese": "个" },
+        { "displayPinyin": "dàolǐ", "normalizedPinyin": "dàolǐ", "english": "lesson", "chinese": "道理" },
+        { "displayPinyin": "：", "normalizedPinyin": "", "english": ":", "chinese": "：" },
+        { "displayPinyin": "bù yào ", "normalizedPinyin": "bùyào", "english": "don't", "chinese": "不要" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "nòng qīngchǔ ", "normalizedPinyin": "nòngqīngchǔ", "english": "figure out clearly", "chinese": "弄清楚" },
+        { "displayPinyin": "jiù ", "normalizedPinyin": "jiù", "english": "then", "chinese": "就" },
+        { "displayPinyin": "xiāngxìn", "normalizedPinyin": "xiāngxìn", "english": "believe", "chinese": "相信" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}

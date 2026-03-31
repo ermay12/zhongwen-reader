@@ -1,0 +1,342 @@
+{
+  "id": "three-little-pigs",
+  "title": "Sān Zhī Xiǎo Zhū",
+  "titleTranslation": "The Three Little Pigs",
+  "sentences": [
+    {
+      "chineseText": "从前，有三只小猪。",
+      "englishTranslation": "Once upon a time, there were three little pigs.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there were", "chinese": "有" },
+        { "displayPinyin": "sān ", "normalizedPinyin": "sān", "english": "three", "chinese": "三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们长大了，离开了家。",
+      "englishTranslation": "They grew up and left home.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "zhǎng dà ", "normalizedPinyin": "zhǎngdà", "english": "grew up", "chinese": "长大" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "líkāi ", "normalizedPinyin": "líkāi", "english": "left", "chinese": "离开" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "猪妈妈说：“你们要自己盖房子。”",
+      "englishTranslation": "Mama Pig said: \"You need to build your own houses.\"",
+      "words": [
+        { "displayPinyin": "Zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：\"" },
+        { "displayPinyin": "nǐmen ", "normalizedPinyin": "nǐmen", "english": "you (plural)", "chinese": "你们" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "need to", "chinese": "要" },
+        { "displayPinyin": "zìjǐ ", "normalizedPinyin": "zìjǐ", "english": "yourselves", "chinese": "自己" },
+        { "displayPinyin": "gài ", "normalizedPinyin": "gài", "english": "build", "chinese": "盖" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。”", "normalizedPinyin": "", "english": ".", "chinese": "。\"" }
+      ]
+    },
+    {
+      "chineseText": "第一只小猪用稻草盖了一座房子。",
+      "englishTranslation": "The first little pig built a house with straw.",
+      "words": [
+        { "displayPinyin": "Dì yī ", "normalizedPinyin": "dìyī", "english": "first", "chinese": "第一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used", "chinese": "用" },
+        { "displayPinyin": "dàocǎo ", "normalizedPinyin": "dàocǎo", "english": "straw", "chinese": "稻草" },
+        { "displayPinyin": "gài ", "normalizedPinyin": "gài", "english": "built", "chinese": "盖" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "(measure word for buildings)", "chinese": "座" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "第二只小猪用木头盖了一座房子。",
+      "englishTranslation": "The second little pig built a house with wood.",
+      "words": [
+        { "displayPinyin": "Dì èr ", "normalizedPinyin": "dìèr", "english": "second", "chinese": "第二" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used", "chinese": "用" },
+        { "displayPinyin": "mùtou ", "normalizedPinyin": "mùtou", "english": "wood", "chinese": "木头" },
+        { "displayPinyin": "gài ", "normalizedPinyin": "gài", "english": "built", "chinese": "盖" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "(measure word for buildings)", "chinese": "座" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "第三只小猪用砖头盖了一座房子。",
+      "englishTranslation": "The third little pig built a house with bricks.",
+      "words": [
+        { "displayPinyin": "Dì sān ", "normalizedPinyin": "dìsān", "english": "third", "chinese": "第三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used", "chinese": "用" },
+        { "displayPinyin": "zhuāntou ", "normalizedPinyin": "zhuāntou", "english": "bricks", "chinese": "砖头" },
+        { "displayPinyin": "gài ", "normalizedPinyin": "gài", "english": "built", "chinese": "盖" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "(measure word for buildings)", "chinese": "座" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "一只大灰狼来了。",
+      "englishTranslation": "A big bad wolf came.",
+      "words": [
+        { "displayPinyin": "Yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "came", "chinese": "来" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼对第一只小猪说：“让我进去！”",
+      "englishTranslation": "The big bad wolf said to the first little pig: \"Let me in!\"",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "duì ", "normalizedPinyin": "duì", "english": "to", "chinese": "对" },
+        { "displayPinyin": "dì yī ", "normalizedPinyin": "dìyī", "english": "first", "chinese": "第一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：\"" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "let", "chinese": "让" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "jìnqù", "normalizedPinyin": "jìnqù", "english": "go in", "chinese": "进去" },
+        { "displayPinyin": "！”", "normalizedPinyin": "", "english": "!", "chinese": "！\"" }
+      ]
+    },
+    {
+      "chineseText": "小猪说：“不行！”",
+      "englishTranslation": "The little pig said: \"No way!\"",
+      "words": [
+        { "displayPinyin": "Xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：\"" },
+        { "displayPinyin": "bù xíng", "normalizedPinyin": "bùxíng", "english": "no way", "chinese": "不行" },
+        { "displayPinyin": "！”", "normalizedPinyin": "", "english": "!", "chinese": "！\"" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼深吸一口气，吹倒了稻草房子。",
+      "englishTranslation": "The big bad wolf took a deep breath and blew down the straw house.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "shēn ", "normalizedPinyin": "shēn", "english": "deeply", "chinese": "深" },
+        { "displayPinyin": "xī ", "normalizedPinyin": "xī", "english": "breathed in", "chinese": "吸" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "kǒu ", "normalizedPinyin": "kǒu", "english": "(measure word for breaths)", "chinese": "口" },
+        { "displayPinyin": "qì", "normalizedPinyin": "qì", "english": "air", "chinese": "气" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "chuī dǎo ", "normalizedPinyin": "chuīdǎo", "english": "blew down", "chinese": "吹倒" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "dàocǎo ", "normalizedPinyin": "dàocǎo", "english": "straw", "chinese": "稻草" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "第一只小猪跑到第二只小猪的家。",
+      "englishTranslation": "The first little pig ran to the second little pig's house.",
+      "words": [
+        { "displayPinyin": "Dì yī ", "normalizedPinyin": "dìyī", "english": "first", "chinese": "第一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "pǎo dào ", "normalizedPinyin": "pǎodào", "english": "ran to", "chinese": "跑到" },
+        { "displayPinyin": "dì èr ", "normalizedPinyin": "dìèr", "english": "second", "chinese": "第二" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s", "chinese": "的" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼又吹倒了木头房子。",
+      "englishTranslation": "The big bad wolf blew down the wood house too.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "again", "chinese": "又" },
+        { "displayPinyin": "chuī dǎo ", "normalizedPinyin": "chuīdǎo", "english": "blew down", "chinese": "吹倒" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "mùtou ", "normalizedPinyin": "mùtou", "english": "wood", "chinese": "木头" },
+        { "displayPinyin": "fángzi", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "两只小猪一起跑到第三只小猪的家。",
+      "englishTranslation": "The two little pigs ran together to the third little pig's house.",
+      "words": [
+        { "displayPinyin": "Liǎng ", "normalizedPinyin": "liǎng", "english": "two", "chinese": "两" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "pǎo dào ", "normalizedPinyin": "pǎodào", "english": "ran to", "chinese": "跑到" },
+        { "displayPinyin": "dì sān ", "normalizedPinyin": "dìsān", "english": "third", "chinese": "第三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s", "chinese": "的" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼使劲吹，但是砖头房子吹不倒。",
+      "englishTranslation": "The big bad wolf blew with all his might, but the brick house could not be blown down.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "shǐjìn ", "normalizedPinyin": "shǐjìn", "english": "with all one's might", "chinese": "使劲" },
+        { "displayPinyin": "chuī", "normalizedPinyin": "chuī", "english": "blew", "chinese": "吹" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "zhuāntou ", "normalizedPinyin": "zhuāntou", "english": "brick", "chinese": "砖头" },
+        { "displayPinyin": "fángzi ", "normalizedPinyin": "fángzi", "english": "house", "chinese": "房子" },
+        { "displayPinyin": "chuī bù dǎo", "normalizedPinyin": "chuībùdǎo", "english": "could not be blown down", "chinese": "吹不倒" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼决定从烟囱爬进去。",
+      "englishTranslation": "The big bad wolf decided to climb in through the chimney.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "juédìng ", "normalizedPinyin": "juédìng", "english": "decided", "chinese": "决定" },
+        { "displayPinyin": "cóng ", "normalizedPinyin": "cóng", "english": "from", "chinese": "从" },
+        { "displayPinyin": "yāncōng ", "normalizedPinyin": "yāncōng", "english": "chimney", "chinese": "烟囱" },
+        { "displayPinyin": "pá ", "normalizedPinyin": "pá", "english": "climb", "chinese": "爬" },
+        { "displayPinyin": "jìnqù", "normalizedPinyin": "jìnqù", "english": "go in", "chinese": "进去" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "三只小猪在壁炉里生了火。",
+      "englishTranslation": "The three little pigs lit a fire in the fireplace.",
+      "words": [
+        { "displayPinyin": "Sān ", "normalizedPinyin": "sān", "english": "three", "chinese": "三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in", "chinese": "在" },
+        { "displayPinyin": "bìlú ", "normalizedPinyin": "bìlú", "english": "fireplace", "chinese": "壁炉" },
+        { "displayPinyin": "lǐ ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "shēng ", "normalizedPinyin": "shēng", "english": "lit", "chinese": "生" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "huǒ", "normalizedPinyin": "huǒ", "english": "fire", "chinese": "火" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼从烟囱掉下来，掉进了火里。",
+      "englishTranslation": "The big bad wolf fell down from the chimney and fell into the fire.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "cóng ", "normalizedPinyin": "cóng", "english": "from", "chinese": "从" },
+        { "displayPinyin": "yāncōng ", "normalizedPinyin": "yāncōng", "english": "chimney", "chinese": "烟囱" },
+        { "displayPinyin": "diào ", "normalizedPinyin": "diào", "english": "fell", "chinese": "掉" },
+        { "displayPinyin": "xiàlái", "normalizedPinyin": "xiàlái", "english": "down", "chinese": "下来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "diào jìn ", "normalizedPinyin": "diàojìn", "english": "fell into", "chinese": "掉进" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "huǒ ", "normalizedPinyin": "huǒ", "english": "fire", "chinese": "火" },
+        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼被烫到了，大叫一声跑走了。",
+      "englishTranslation": "The big bad wolf got burned, screamed, and ran away.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "(passive marker)", "chinese": "被" },
+        { "displayPinyin": "tàng dào ", "normalizedPinyin": "tàngdào", "english": "got burned", "chinese": "烫到" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dà jiào ", "normalizedPinyin": "dàjiào", "english": "screamed loudly", "chinese": "大叫" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "shēng ", "normalizedPinyin": "shēng", "english": "sound", "chinese": "声" },
+        { "displayPinyin": "pǎo zǒu ", "normalizedPinyin": "pǎozǒu", "english": "ran away", "chinese": "跑走" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "大灰狼再也不敢来了。",
+      "englishTranslation": "The big bad wolf never dared to come again.",
+      "words": [
+        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "huī ", "normalizedPinyin": "huī", "english": "gray", "chinese": "灰" },
+        { "displayPinyin": "láng ", "normalizedPinyin": "láng", "english": "wolf", "chinese": "狼" },
+        { "displayPinyin": "zài yě ", "normalizedPinyin": "zàiyě", "english": "never again", "chinese": "再也" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "gǎn ", "normalizedPinyin": "gǎn", "english": "dare", "chinese": "敢" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come", "chinese": "来" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "三只小猪从此过上了幸福的生活。",
+      "englishTranslation": "The three little pigs lived happily ever after.",
+      "words": [
+        { "displayPinyin": "Sān ", "normalizedPinyin": "sān", "english": "three", "chinese": "三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "zhū ", "normalizedPinyin": "zhū", "english": "pig", "chinese": "猪" },
+        { "displayPinyin": "cóngcǐ ", "normalizedPinyin": "cóngcǐ", "english": "from then on", "chinese": "从此" },
+        { "displayPinyin": "guò shàng ", "normalizedPinyin": "guòshàng", "english": "began to live", "chinese": "过上" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action)", "chinese": "了" },
+        { "displayPinyin": "xìngfú ", "normalizedPinyin": "xìngfú", "english": "happy", "chinese": "幸福" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(possessive particle)", "chinese": "的" },
+        { "displayPinyin": "shēnghuó", "normalizedPinyin": "shēnghuó", "english": "life", "chinese": "生活" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}

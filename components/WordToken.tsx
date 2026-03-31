@@ -1,0 +1,60 @@
+import React from 'react';
+import { Pressable, Text, StyleSheet } from 'react-native';
+import { Colors } from '@/constants/theme';
+import { useWordStore } from '@/hooks/useWordStore';
+import { Word } from '@/types/story';
+
+interface WordTokenProps {
+  word: Word;
+  onPress: (word: Word) => void;
+}
+
+export default function WordToken({ word, onPress }: WordTokenProps) {
+  const { getWordStatus } = useWordStore();
+  const isPunctuation = word.normalizedPinyin === '';
+  const status = isPunctuation ? 'learned' : getWordStatus(word.normalizedPinyin);
+
+  const backgroundStyle = isPunctuation
+    ? {}
+    : status === 'new'
+      ? { backgroundColor: Colors.wordNew, borderRadius: 6 }
+      : status === 'seen'
+        ? { backgroundColor: Colors.wordSeen, borderRadius: 6 }
+        : {};
+
+  const textColor = isPunctuation
+    ? Colors.text
+    : status === 'new'
+      ? Colors.wordNewText
+      : status === 'seen'
+        ? Colors.wordSeenText
+        : Colors.text;
+
+  const handlePress = () => {
+    if (!isPunctuation) {
+      onPress(word);
+    }
+  };
+
+  return (
+    <Pressable
+      onPress={handlePress}
+      style={[styles.token, backgroundStyle]}
+    >
+      <Text style={[styles.text, { color: textColor }]}>
+        {word.displayPinyin}
+      </Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  token: {
+    paddingVertical: 2,
+    paddingHorizontal: 1,
+    marginVertical: 2,
+  },
+  text: {
+    fontSize: 18,
+  },
+});

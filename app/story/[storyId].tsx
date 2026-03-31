@@ -1,0 +1,140 @@
+import { useRef, useState, useCallback, useEffect } from 'react';
+import { View, Text, FlatList, ActivityIndicator, StyleSheet, useWindowDimensions } from 'react-native';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { getStoryById } from '@/data/storyIndex';
+import { useStoryProgress } from '@/hooks/useStoryProgress';
+import { Word, Sentence } from '@/types/story';
+import SentencePage from '@/components/SentencePage';
+import WordModal from '@/components/WordModal';
+import { Colors } from '@/constants/theme';
+
+export default function StoryScreen() {
+  const { storyId } = useLocalSearchParams<{ storyId: string }>();
+  const story = getStoryById(storyId);
+  const navigation = useNavigation();
+  const { getProgress, setProgress, isLoaded } = useStoryProgress();
+  const { width } = useWindowDimensions();
+
+  const flatListRef = useRef<FlatList<Sentence>>(null);
+  const [selectedWord, setSelectedWord] = useState<Word | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
+  const hasScrolledToSaved = useRef(false);
+
+  useEffect(() => {
+    if (story) {
+      navigation.setOptions({ title: story.title });
+    }
+  }, [story, navigation]);
+
+  // Scroll to saved progress once loaded
+  useEffect(() => {
+    if (isLoaded && storyId && story && !hasScrolledToSaved.current) {
+      const saved = getProgress(storyId);
+      hasScrolledToSaved.current = true;
+      if (saved > 0) {
+        setCurrentPage(saved);
+        // Use setTimeout to ensure FlatList is mounted
+        setTimeout(() => {
+          flatListRef.current?.scrollToIndex({ index: saved, animated: false });
+        }, 100);
+      }
+    }
+  }, [isLoaded, storyId, story, getProgress]);
+
+  const handlePageChange = useCallback(
+    (index: number) => {
+      setCurrentPage(index);
+      if (storyId) {
+        setProgress(storyId, index);
+      }
+    },
+    [storyId, setProgress],
+  );
+
+  const handleWordPress = useCallback((word: Word) => {
+    setSelectedWord(word);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedWord(null);
+  }, []);
+
+  if (!story) {
+    return (
+      <View style={styles.centered}>
+        <Text style={styles.errorText}>Story not found</Text>
+      </View>
+    );
+  }
+
+  if (!isLoaded) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
+
+  const totalPages = story.sentences.length;
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        ref={flatListRef}
+        data={story.sentences}
+        keyExtractor={(_, index) => index.toString()}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        getItemLayout={(_, index) => ({
+          length: width,
+          offset: width * index,
+          index,
+        })}
+        onMomentumScrollEnd={(e) => {
+          const index = Math.round(e.nativeEvent.contentOffset.x / width);
+          handlePageChange(index);
+        }}
+        renderItem={({ item }) => (
+          <View style={{ width }}>
+            <SentencePage sentence={item} onWordPress={handleWordPress} />
+          </View>
+        )}
+      />
+
+      <View style={styles.indicator}>
+        <Text style={styles.indicatorText}>
+          Sentence {currentPage + 1} of {totalPages}
+        </Text>
+      </View>
+
+      <WordModal word={selectedWord} onClose={handleCloseModal} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  centered: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  errorText: {
+    fontSize: 18,
+    color: Colors.textSecondary,
+  },
+  indicator: {
+    paddingVertical: 12,
+    alignItems: 'center',
+    backgroundColor: Colors.background,
+  },
+  indicatorText: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+});

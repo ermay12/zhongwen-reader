@@ -1,0 +1,78 @@
+import React from 'react';
+import { Pressable, View, Text, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Colors } from '@/constants/theme';
+import { Story } from '@/types/story';
+
+interface StoryCardProps {
+  story: Story;
+  progress: number;
+  onPress: () => void;
+}
+
+export default function StoryCard({ story, progress, onPress }: StoryCardProps) {
+  const totalSentences = story.sentences.length;
+
+  const progressLabel =
+    progress <= 0
+      ? 'Not started'
+      : progress >= totalSentences
+        ? 'Completed'
+        : `Sentence ${progress} of ${totalSentences}`;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.card,
+        pressed && styles.pressed,
+      ]}
+    >
+      <View style={styles.content}>
+        <Text style={styles.title}>{story.title}</Text>
+        <Text style={styles.subtitle}>{story.titleTranslation}</Text>
+        <Text style={styles.progress}>{progressLabel}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={22} color={Colors.textSecondary} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: Colors.surface,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.08,
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  content: {
+    flex: 1,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: Colors.text,
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+    marginBottom: 6,
+  },
+  progress: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+  },
+});
