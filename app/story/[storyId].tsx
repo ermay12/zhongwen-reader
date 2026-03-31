@@ -1,5 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { View, Text, FlatList, ActivityIndicator, StyleSheet, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as Speech from 'expo-speech';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { getStoryById } from '@/data/storyIndex';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
@@ -14,6 +16,7 @@ export default function StoryScreen() {
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
@@ -47,8 +50,13 @@ export default function StoryScreen() {
       if (storyId) {
         setProgress(storyId, index);
       }
+      // Auto-play TTS for the new sentence
+      if (story) {
+        Speech.stop();
+        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN' });
+      }
     },
-    [storyId, setProgress],
+    [storyId, setProgress, story],
   );
 
   const handleWordPress = useCallback((word: Word) => {
@@ -102,7 +110,7 @@ export default function StoryScreen() {
         )}
       />
 
-      <View style={styles.indicator}>
+      <View style={[styles.indicator, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <Text style={styles.indicatorText}>
           Sentence {currentPage + 1} of {totalPages}
         </Text>

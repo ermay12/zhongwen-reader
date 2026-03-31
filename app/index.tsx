@@ -6,7 +6,7 @@ import StoryCard from '@/components/StoryCard';
 import { Colors } from '@/constants/theme';
 
 export default function HomeScreen() {
-  const { getProgress, isLoaded } = useStoryProgress();
+  const { getProgress, hasProgress, isLoaded } = useStoryProgress();
 
   if (!isLoaded) {
     return (
@@ -28,6 +28,7 @@ export default function HomeScreen() {
           <StoryCard
             story={item}
             progress={getProgress(item.id)}
+            started={hasProgress(item.id)}
             onPress={() => router.push(`/story/${item.id}` as any)}
           />
         )}

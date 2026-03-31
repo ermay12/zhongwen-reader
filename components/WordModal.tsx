@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
+import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/theme';
 import { useWordStore } from '@/hooks/useWordStore';
@@ -12,11 +13,17 @@ interface WordModalProps {
 }
 
 export default function WordModal({ word, onClose }: WordModalProps) {
-  const { markSeen, markLearned } = useWordStore();
+  const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
+
+  const status = word && word.normalizedPinyin ? getWordStatus(word.normalizedPinyin) : 'new';
+  const isLearned = status === 'learned';
 
   useEffect(() => {
     if (word && word.normalizedPinyin) {
       markSeen(word.normalizedPinyin);
+      // Play TTS immediately when opening the modal
+      Speech.stop();
+      Speech.speak(word.chinese, { language: 'zh-CN' });
     }
   }, [word]);
 
@@ -43,15 +50,21 @@ export default function WordModal({ word, onClose }: WordModalProps) {
 
               <Pressable
                 onPress={() => {
-                  markLearned(word.normalizedPinyin);
-                  onClose();
+                  if (isLearned) {
+                    unmarkLearned(word.normalizedPinyin);
+                  } else {
+                    markLearned(word.normalizedPinyin);
+                    onClose();
+                  }
                 }}
                 style={({ pressed }) => [
-                  styles.learnedButton,
+                  isLearned ? styles.stillLearningButton : styles.learnedButton,
                   pressed && styles.pressed,
                 ]}
               >
-                <Text style={styles.learnedButtonText}>I know this word</Text>
+                <Text style={isLearned ? styles.stillLearningButtonText : styles.learnedButtonText}>
+                  {isLearned ? 'Still learning' : 'I know this word'}
+                </Text>
               </Pressable>
             </View>
           )}
@@ -113,11 +126,25 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 8,
   },
+  stillLearningButton: {
+    backgroundColor: Colors.translationBg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    marginTop: 8,
+  },
   pressed: {
     opacity: 0.6,
   },
   learnedButtonText: {
     color: Colors.textLight,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  stillLearningButtonText: {
+    color: Colors.text,
     fontSize: 16,
     fontWeight: '600',
   },

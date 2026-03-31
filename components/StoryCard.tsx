@@ -7,18 +7,18 @@ import { Story } from '@/types/story';
 interface StoryCardProps {
   story: Story;
   progress: number;
+  started: boolean;
   onPress: () => void;
 }
 
-export default function StoryCard({ story, progress, onPress }: StoryCardProps) {
+export default function StoryCard({ story, progress, started, onPress }: StoryCardProps) {
   const totalSentences = story.sentences.length;
 
-  const progressLabel =
-    progress <= 0
-      ? 'Not started'
-      : progress >= totalSentences
-        ? 'Completed'
-        : `Sentence ${progress} of ${totalSentences}`;
+  const progressLabel = !started
+    ? 'Not started'
+    : progress >= totalSentences - 1
+      ? 'Completed'
+      : `Sentence ${progress + 1} of ${totalSentences}`;
 
   return (
     <Pressable

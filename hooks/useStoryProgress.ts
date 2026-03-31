@@ -5,6 +5,7 @@ const PROGRESS_KEY = '@zhongguo/storyProgress';
 
 interface StoryProgressResult {
   getProgress: (storyId: string) => number;
+  hasProgress: (storyId: string) => boolean;
   setProgress: (storyId: string, index: number) => void;
   isLoaded: boolean;
 }
@@ -36,6 +37,13 @@ export function useStoryProgress(): StoryProgressResult {
     [progressMap],
   );
 
+  const hasProgress = useCallback(
+    (storyId: string): boolean => {
+      return storyId in progressMap;
+    },
+    [progressMap],
+  );
+
   const setProgress = useCallback(
     (storyId: string, index: number) => {
       setProgressMap((prev) => {
@@ -49,5 +57,5 @@ export function useStoryProgress(): StoryProgressResult {
     [],
   );
 
-  return { getProgress, setProgress, isLoaded };
+  return { getProgress, hasProgress, setProgress, isLoaded };
 }

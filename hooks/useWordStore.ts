@@ -9,6 +9,7 @@ interface WordStoreContextValue {
   getWordStatus: (normalizedPinyin: string) => WordStatus;
   markSeen: (normalizedPinyin: string) => void;
   markLearned: (normalizedPinyin: string) => void;
+  unmarkLearned: (normalizedPinyin: string) => void;
   isLoaded: boolean;
 }
 
@@ -90,10 +91,26 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const unmarkLearned = useCallback(
+    (normalizedPinyin: string) => {
+      setLearnedWords((prev) => {
+        if (!prev.has(normalizedPinyin)) return prev;
+        const next = new Set(prev);
+        next.delete(normalizedPinyin);
+        AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
+          (e) => console.error('Failed to persist learned words', e),
+        );
+        return next;
+      });
+    },
+    [],
+  );
+
   const value: WordStoreContextValue = {
     getWordStatus,
     markSeen,
     markLearned,
+    unmarkLearned,
     isLoaded,
   };
 
