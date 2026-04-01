@@ -1,23 +1,39 @@
-import { Stack } from "expo-router";
-import { WordStoreProvider } from "@/hooks/useWordStore";
-import { StoryProgressProvider } from "@/hooks/useStoryProgress";
 import { Colors } from "@/constants/theme";
+import { SettingsProvider } from "@/hooks/useSettings";
+import { StoryProgressProvider } from "@/hooks/useStoryProgress";
+import { WordStoreProvider } from "@/hooks/useWordStore";
+import { Ionicons } from "@expo/vector-icons";
+import { router, Stack } from "expo-router";
+import { Pressable } from "react-native";
 
 export default function RootLayout() {
   return (
-    <WordStoreProvider>
-      <StoryProgressProvider>
-        <Stack
-          screenOptions={{
-            headerStyle: { backgroundColor: Colors.primary },
-            headerTintColor: Colors.textLight,
-            headerTitleStyle: { fontWeight: 'bold' },
-          }}
-        >
-          <Stack.Screen name="index" options={{ title: "ZhongguoReader" }} />
-          <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
-        </Stack>
-      </StoryProgressProvider>
-    </WordStoreProvider>
+    <SettingsProvider>
+      <WordStoreProvider>
+        <StoryProgressProvider>
+          <Stack
+            screenOptions={{
+              headerStyle: { backgroundColor: Colors.primary },
+              headerTintColor: Colors.textLight,
+              headerTitleStyle: { fontWeight: 'bold' },
+            }}
+          >
+            <Stack.Screen
+              name="index"
+              options={{
+                title: "ZhongguoReader",
+                headerRight: () => (
+                  <Pressable onPress={() => router.push('/settings' as any)}>
+                    <Ionicons name="settings-outline" size={22} color={Colors.textLight} />
+                  </Pressable>
+                ),
+              }}
+            />
+            <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
+            <Stack.Screen name="settings" options={{ title: "Settings" }} />
+          </Stack>
+        </StoryProgressProvider>
+      </WordStoreProvider>
+    </SettingsProvider>
   );
 }

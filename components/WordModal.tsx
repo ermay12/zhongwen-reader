@@ -1,5 +1,6 @@
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/hooks/useSettings';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,6 +15,7 @@ interface WordModalProps {
 
 export default function WordModal({ word, onClose }: WordModalProps) {
   const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
+  const { settings } = useSettings();
 
   const status = word && word.normalizedPinyin ? getWordStatus(word.normalizedPinyin) : 'new';
   const isLearned = status === 'learned';
@@ -23,7 +25,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
       markSeen(word.normalizedPinyin);
       // Play TTS immediately when opening the modal
       Speech.stop();
-      Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8 });
+      Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
     }
   }, [word]);
 

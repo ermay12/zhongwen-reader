@@ -2,6 +2,7 @@ import SentencePage from '@/components/SentencePage';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { getStoryById } from '@/data/storyIndex';
+import { useSettings } from '@/hooks/useSettings';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { Sentence, Word } from '@/types/story';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
@@ -17,6 +18,7 @@ export default function StoryScreen() {
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const { settings } = useSettings();
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
@@ -53,10 +55,10 @@ export default function StoryScreen() {
       // Auto-play TTS for the new sentence
       if (story) {
         Speech.stop();
-        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: 0.8 });
+        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
       }
     },
-    [storyId, setProgress, story],
+    [storyId, setProgress, story, settings.ttsVoiceIdentifier],
   );
 
   const handleWordPress = useCallback((word: Word) => {

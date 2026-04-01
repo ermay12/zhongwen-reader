@@ -1,4 +1,5 @@
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/hooks/useSettings';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import React from 'react';
@@ -12,9 +13,11 @@ interface TtsButtonProps {
 }
 
 export default function TtsButton({ text, language = 'zh-CN', rate = 0.8, size = 24 }: TtsButtonProps) {
+  const { settings } = useSettings();
+
   const handlePress = () => {
     Speech.stop();
-    Speech.speak(text, { language, rate });
+    Speech.speak(text, { language, rate, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
   };
 
   return (

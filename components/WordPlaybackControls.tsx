@@ -1,4 +1,5 @@
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/hooks/useSettings';
 import { Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
@@ -10,15 +11,16 @@ interface WordPlaybackControlsProps {
 }
 
 export default function WordPlaybackControls({ words }: WordPlaybackControlsProps) {
+  const { settings } = useSettings();
   const speakableWords = words.filter(w => w.normalizedPinyin !== '');
   const wordIndexRef = useRef(-1);
 
   const speakWord = useCallback((index: number) => {
     if (index >= 0 && index < speakableWords.length) {
       Speech.stop();
-      Speech.speak(speakableWords[index].chinese, { language: 'zh-CN', rate: 0.8 });
+      Speech.speak(speakableWords[index].chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
     }
-  }, [speakableWords]);
+  }, [speakableWords, settings.ttsVoiceIdentifier]);
 
   const handleBack = useCallback(() => {
     wordIndexRef.current = Math.max(0, wordIndexRef.current - 1);
