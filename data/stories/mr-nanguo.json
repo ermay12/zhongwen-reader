@@ -1,0 +1,400 @@
+{
+  "id": "mr-nanguo",
+  "title": "Nánguō Xiānshēng",
+  "titleTranslation": "Mr. Nanguo",
+  "sentences": [
+    {
+      "chineseText": "很久以前，齐国有一个国王叫齐宣王。",
+      "englishTranslation": "A long time ago, the state of Qi had a king called King Xuan.",
+      "words": [
+        { "displayPinyin": "Hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "jiǔ ", "normalizedPinyin": "jiǔ", "english": "long (time)", "chinese": "久" },
+        { "displayPinyin": "yǐqián", "normalizedPinyin": "yǐqián", "english": "ago; before", "chinese": "以前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Qíguó ", "normalizedPinyin": "qíguó", "english": "the state of Qi (an ancient Chinese kingdom)", "chinese": "齐国" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "had", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "guówáng ", "normalizedPinyin": "guówáng", "english": "king (guó = country, wáng = ruler)", "chinese": "国王" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "called", "chinese": "叫" },
+        { "displayPinyin": "Qí Xuān Wáng", "normalizedPinyin": "qíxuānwáng", "english": "King Xuan of Qi (a historical king)", "chinese": "齐宣王" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "齐宣王很喜欢听人吹竽。",
+      "englishTranslation": "King Xuan loved listening to people play the yu.",
+      "words": [
+        { "displayPinyin": "Qí Xuān Wáng ", "normalizedPinyin": "qíxuānwáng", "english": "King Xuan of Qi", "chinese": "齐宣王" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "xǐhuān ", "normalizedPinyin": "xǐhuān", "english": "liked", "chinese": "喜欢" },
+        { "displayPinyin": "tīng ", "normalizedPinyin": "tīng", "english": "to listen to", "chinese": "听" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "to blow/play (a wind instrument)", "chinese": "吹" },
+        { "displayPinyin": "yú", "normalizedPinyin": "yú", "english": "yu (an ancient Chinese reed instrument)", "chinese": "竽" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "竽是一种古老的乐器。",
+      "englishTranslation": "The yu is a type of ancient musical instrument.",
+      "words": [
+        { "displayPinyin": "Yú ", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "is (linking verb, like English 'to be')", "chinese": "是" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhǒng ", "normalizedPinyin": "zhǒng", "english": "(measure word for types/kinds)", "chinese": "种" },
+        { "displayPinyin": "gǔlǎo ", "normalizedPinyin": "gǔlǎo", "english": "ancient (gǔ = old, lǎo = old)", "chinese": "古老" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to noun)", "chinese": "的" },
+        { "displayPinyin": "yuèqì", "normalizedPinyin": "yuèqì", "english": "musical instrument (yuè = music, qì = tool)", "chinese": "乐器" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他喜欢让三百个人一起吹竽。",
+      "englishTranslation": "He liked having three hundred people play the yu together.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "xǐhuān ", "normalizedPinyin": "xǐhuān", "english": "liked", "chinese": "喜欢" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "to have/let (someone do something)", "chinese": "让" },
+        { "displayPinyin": "sānbǎi ", "normalizedPinyin": "sānbǎi", "english": "three hundred", "chinese": "三百" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together (yī = one, qǐ = together)", "chinese": "一起" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "yú", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "三百个人一起吹，声音很大很好听。",
+      "englishTranslation": "With three hundred people playing together, the sound was loud and beautiful.",
+      "words": [
+        { "displayPinyin": "Sānbǎi ", "normalizedPinyin": "sānbǎi", "english": "three hundred", "chinese": "三百" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "chuī", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "shēngyīn ", "normalizedPinyin": "shēngyīn", "english": "sound (shēng = sound, yīn = tone)", "chinese": "声音" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big; loud", "chinese": "大" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "hǎotīng", "normalizedPinyin": "hǎotīng", "english": "nice to listen to (hǎo = good, tīng = listen)", "chinese": "好听" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "有一个人叫南郭先生。",
+      "englishTranslation": "There was a man called Mr. Nanguo.",
+      "words": [
+        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "person", "chinese": "人" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "called", "chinese": "叫" },
+        { "displayPinyin": "Nánguō ", "normalizedPinyin": "nánguō", "english": "Nanguo (a surname; nán = south, guō = outer wall)", "chinese": "南郭" },
+        { "displayPinyin": "Xiānshēng", "normalizedPinyin": "xiānshēng", "english": "Mr.; sir (xiān = first, shēng = born)", "chinese": "先生" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "南郭先生不会吹竽。",
+      "englishTranslation": "Mr. Nanguo could not play the yu.",
+      "words": [
+        { "displayPinyin": "Nánguō ", "normalizedPinyin": "nánguō", "english": "Nanguo", "chinese": "南郭" },
+        { "displayPinyin": "Xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "huì ", "normalizedPinyin": "huì", "english": "able to; know how to", "chinese": "会" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "yú", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "但是他听说国王喜欢听很多人一起吹。",
+      "englishTranslation": "But he heard the king liked listening to many people play together.",
+      "words": [
+        { "displayPinyin": "Dànshì ", "normalizedPinyin": "dànshì", "english": "but (conjunction)", "chinese": "但是" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "tīngshuō ", "normalizedPinyin": "tīngshuō", "english": "heard that (tīng = listen, shuō = say)", "chinese": "听说" },
+        { "displayPinyin": "guówáng ", "normalizedPinyin": "guówáng", "english": "king", "chinese": "国王" },
+        { "displayPinyin": "xǐhuān ", "normalizedPinyin": "xǐhuān", "english": "liked", "chinese": "喜欢" },
+        { "displayPinyin": "tīng ", "normalizedPinyin": "tīng", "english": "listening to", "chinese": "听" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "duō ", "normalizedPinyin": "duō", "english": "many", "chinese": "多" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "chuī", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他想：\u201c我可以混在里面！\u201d",
+      "englishTranslation": "He thought: \"I can sneak in among them!\"",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "xiǎng", "normalizedPinyin": "xiǎng", "english": "thought", "chinese": "想" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "Wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "kěyǐ ", "normalizedPinyin": "kěyǐ", "english": "can", "chinese": "可以" },
+        { "displayPinyin": "hùn ", "normalizedPinyin": "hùn", "english": "to sneak in; to mix in", "chinese": "混" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in/at (indicates location)", "chinese": "在" },
+        { "displayPinyin": "lǐmiàn", "normalizedPinyin": "lǐmiàn", "english": "inside (lǐ = in, miàn = side)", "chinese": "里面" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "于是他去找国王。",
+      "englishTranslation": "So he went to find the king.",
+      "words": [
+        { "displayPinyin": "Yúshì ", "normalizedPinyin": "yúshì", "english": "so; therefore", "chinese": "于是" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "went", "chinese": "去" },
+        { "displayPinyin": "zhǎo ", "normalizedPinyin": "zhǎo", "english": "to find; to look for", "chinese": "找" },
+        { "displayPinyin": "guówáng", "normalizedPinyin": "guówáng", "english": "king", "chinese": "国王" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他告诉国王，自己吹竽吹得非常好。",
+      "englishTranslation": "He told the king that he played the yu very well.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "gàosu ", "normalizedPinyin": "gàosu", "english": "told (gào = tell, su = inform)", "chinese": "告诉" },
+        { "displayPinyin": "guówáng", "normalizedPinyin": "guówáng", "english": "king", "chinese": "国王" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "zìjǐ ", "normalizedPinyin": "zìjǐ", "english": "oneself; himself", "chinese": "自己" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "yú ", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking verb to its degree)", "chinese": "得" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "extremely (fēi = not, cháng = ordinary)", "chinese": "非常" },
+        { "displayPinyin": "hǎo", "normalizedPinyin": "hǎo", "english": "well; good", "chinese": "好" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "国王很高兴，让他加入了乐队。",
+      "englishTranslation": "The king was happy and let him join the band.",
+      "words": [
+        { "displayPinyin": "Guówáng ", "normalizedPinyin": "guówáng", "english": "king", "chinese": "国王" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "gāoxìng", "normalizedPinyin": "gāoxìng", "english": "happy (gāo = high, xìng = mood)", "chinese": "高兴" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "let", "chinese": "让" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "jiārù ", "normalizedPinyin": "jiārù", "english": "join (jiā = add, rù = enter)", "chinese": "加入" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yuèduì", "normalizedPinyin": "yuèduì", "english": "band; orchestra (yuè = music, duì = team)", "chinese": "乐队" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "每次吹竽的时候，南郭先生就装样子。",
+      "englishTranslation": "Every time they played, Mr. Nanguo would just pretend.",
+      "words": [
+        { "displayPinyin": "Měicì ", "normalizedPinyin": "měicì", "english": "every time (měi = every, cì = time)", "chinese": "每次" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "yú ", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(structural particle)", "chinese": "的" },
+        { "displayPinyin": "shíhou", "normalizedPinyin": "shíhou", "english": "time; when", "chinese": "时候" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Nánguō ", "normalizedPinyin": "nánguō", "english": "Nanguo", "chinese": "南郭" },
+        { "displayPinyin": "Xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "jiù ", "normalizedPinyin": "jiù", "english": "then; just", "chinese": "就" },
+        { "displayPinyin": "zhuāng yàngzi", "normalizedPinyin": "zhuāngyàngzi", "english": "to fake it; put on an act (zhuāng = pretend, yàngzi = appearance)", "chinese": "装样子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他看别人怎么做，自己就怎么做。",
+      "englishTranslation": "He watched how others did it, then did the same.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "watched", "chinese": "看" },
+        { "displayPinyin": "biérén ", "normalizedPinyin": "biérén", "english": "others (bié = other, rén = person)", "chinese": "别人" },
+        { "displayPinyin": "zěnme ", "normalizedPinyin": "zěnme", "english": "how", "chinese": "怎么" },
+        { "displayPinyin": "zuò", "normalizedPinyin": "zuò", "english": "do", "chinese": "做" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "zìjǐ ", "normalizedPinyin": "zìjǐ", "english": "himself", "chinese": "自己" },
+        { "displayPinyin": "jiù ", "normalizedPinyin": "jiù", "english": "then", "chinese": "就" },
+        { "displayPinyin": "zěnme ", "normalizedPinyin": "zěnme", "english": "how", "chinese": "怎么" },
+        { "displayPinyin": "zuò", "normalizedPinyin": "zuò", "english": "do", "chinese": "做" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他摇头晃脑，假装吹得很认真。",
+      "englishTranslation": "He swayed his head around, pretending to play very seriously.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "yáotóu huàngnǎo", "normalizedPinyin": "yáotóuhuàngnǎo", "english": "swayed his head (yáo = shake, tóu = head, huàng = sway, nǎo = brain)", "chinese": "摇头晃脑" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "jiǎzhuāng ", "normalizedPinyin": "jiǎzhuāng", "english": "pretended (jiǎ = fake, zhuāng = act)", "chinese": "假装" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking verb to its degree)", "chinese": "得" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "rènzhēn", "normalizedPinyin": "rènzhēn", "english": "seriously; earnestly", "chinese": "认真" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "其实他的竽根本没有发出声音。",
+      "englishTranslation": "Actually, his yu did not make any sound at all.",
+      "words": [
+        { "displayPinyin": "Qíshí ", "normalizedPinyin": "qíshí", "english": "actually; in fact (qí = its, shí = real)", "chinese": "其实" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "his", "chinese": "他" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
+        { "displayPinyin": "yú ", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "gēnběn ", "normalizedPinyin": "gēnběn", "english": "at all (gēn = root, běn = origin)", "chinese": "根本" },
+        { "displayPinyin": "méiyǒu ", "normalizedPinyin": "méiyǒu", "english": "did not", "chinese": "没有" },
+        { "displayPinyin": "fāchū ", "normalizedPinyin": "fāchū", "english": "make; emit (fā = send out, chū = out)", "chinese": "发出" },
+        { "displayPinyin": "shēngyīn", "normalizedPinyin": "shēngyīn", "english": "sound", "chinese": "声音" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "就这样，他混了好几年，没有人发现。",
+      "englishTranslation": "Just like that, he faked it for years, and no one noticed.",
+      "words": [
+        { "displayPinyin": "Jiù ", "normalizedPinyin": "jiù", "english": "just", "chinese": "就" },
+        { "displayPinyin": "zhèyàng", "normalizedPinyin": "zhèyàng", "english": "like this (zhè = this, yàng = way)", "chinese": "这样" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "hùn ", "normalizedPinyin": "hùn", "english": "faked it; got by", "chinese": "混" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "hǎojǐ ", "normalizedPinyin": "hǎojǐ", "english": "quite a few (hǎo = quite, jǐ = several)", "chinese": "好几" },
+        { "displayPinyin": "nián", "normalizedPinyin": "nián", "english": "years", "chinese": "年" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "méiyǒu ", "normalizedPinyin": "méiyǒu", "english": "no; did not", "chinese": "没有" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "person", "chinese": "人" },
+        { "displayPinyin": "fāxiàn", "normalizedPinyin": "fāxiàn", "english": "discovered; noticed (fā = send, xiàn = appear)", "chinese": "发现" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "后来，齐宣王去世了。",
+      "englishTranslation": "Later, King Xuan passed away.",
+      "words": [
+        { "displayPinyin": "Hòulái", "normalizedPinyin": "hòulái", "english": "later; afterwards (hòu = after, lái = come)", "chinese": "后来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Qí Xuān Wáng ", "normalizedPinyin": "qíxuānwáng", "english": "King Xuan of Qi", "chinese": "齐宣王" },
+        { "displayPinyin": "qùshì ", "normalizedPinyin": "qùshì", "english": "passed away (qù = go, shì = world)", "chinese": "去世" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他的儿子齐湣王当了新国王。",
+      "englishTranslation": "His son King Min became the new king.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "his", "chinese": "他" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
+        { "displayPinyin": "érzi ", "normalizedPinyin": "érzi", "english": "son", "chinese": "儿子" },
+        { "displayPinyin": "Qí Mǐn Wáng ", "normalizedPinyin": "qímǐnwáng", "english": "King Min of Qi (a historical king)", "chinese": "齐湣王" },
+        { "displayPinyin": "dāng ", "normalizedPinyin": "dāng", "english": "became; served as", "chinese": "当" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "xīn ", "normalizedPinyin": "xīn", "english": "new", "chinese": "新" },
+        { "displayPinyin": "guówáng", "normalizedPinyin": "guówáng", "english": "king", "chinese": "国王" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "齐湣王也喜欢听人吹竽。",
+      "englishTranslation": "King Min also liked listening to people play the yu.",
+      "words": [
+        { "displayPinyin": "Qí Mǐn Wáng ", "normalizedPinyin": "qímǐnwáng", "english": "King Min of Qi", "chinese": "齐湣王" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "xǐhuān ", "normalizedPinyin": "xǐhuān", "english": "liked", "chinese": "喜欢" },
+        { "displayPinyin": "tīng ", "normalizedPinyin": "tīng", "english": "listening to", "chinese": "听" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "yú", "normalizedPinyin": "yú", "english": "yu", "chinese": "竽" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "但是他不喜欢很多人一起吹。",
+      "englishTranslation": "But he did not like many people playing together.",
+      "words": [
+        { "displayPinyin": "Dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "xǐhuān ", "normalizedPinyin": "xǐhuān", "english": "like", "chinese": "喜欢" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "duō ", "normalizedPinyin": "duō", "english": "many", "chinese": "多" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "people", "chinese": "人" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "chuī", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他要每个人单独吹给他听。",
+      "englishTranslation": "He wanted each person to play for him alone.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "wanted", "chinese": "要" },
+        { "displayPinyin": "měi ", "normalizedPinyin": "měi", "english": "every; each", "chinese": "每" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "person", "chinese": "人" },
+        { "displayPinyin": "dāndú ", "normalizedPinyin": "dāndú", "english": "alone; individually (dān = single, dú = alone)", "chinese": "单独" },
+        { "displayPinyin": "chuī ", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "for (doing something for someone)", "chinese": "给" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "tīng", "normalizedPinyin": "tīng", "english": "listen", "chinese": "听" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "南郭先生听到这个消息，非常害怕。",
+      "englishTranslation": "When Mr. Nanguo heard this news, he was terrified.",
+      "words": [
+        { "displayPinyin": "Nánguō ", "normalizedPinyin": "nánguō", "english": "Nanguo", "chinese": "南郭" },
+        { "displayPinyin": "Xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "tīngdào ", "normalizedPinyin": "tīngdào", "english": "heard (tīng = listen, dào = arrive/reach)", "chinese": "听到" },
+        { "displayPinyin": "zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "xiāoxi", "normalizedPinyin": "xiāoxi", "english": "news; information", "chinese": "消息" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "extremely; very", "chinese": "非常" },
+        { "displayPinyin": "hàipà", "normalizedPinyin": "hàipà", "english": "scared; afraid (hài = harm, pà = fear)", "chinese": "害怕" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他知道一个人吹，一定会被发现。",
+      "englishTranslation": "He knew that playing alone, he would surely be found out.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "zhīdào ", "normalizedPinyin": "zhīdào", "english": "knew (zhī = know, dào = way)", "chinese": "知道" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "rén ", "normalizedPinyin": "rén", "english": "person", "chinese": "人" },
+        { "displayPinyin": "chuī", "normalizedPinyin": "chuī", "english": "play", "chinese": "吹" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yīdìng ", "normalizedPinyin": "yīdìng", "english": "definitely; surely (yī = one, dìng = certain)", "chinese": "一定" },
+        { "displayPinyin": "huì ", "normalizedPinyin": "huì", "english": "would", "chinese": "会" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "(passive marker; marks receiver of action)", "chinese": "被" },
+        { "displayPinyin": "fāxiàn", "normalizedPinyin": "fāxiàn", "english": "discovered", "chinese": "发现" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "于是他偷偷地收拾行李，逃走了。",
+      "englishTranslation": "So he secretly packed his bags and ran away.",
+      "words": [
+        { "displayPinyin": "Yúshì ", "normalizedPinyin": "yúshì", "english": "so; therefore", "chinese": "于是" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "tōutōu ", "normalizedPinyin": "tōutōu", "english": "secretly; stealthily (tōu = steal)", "chinese": "偷偷" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking adverb to verb)", "chinese": "地" },
+        { "displayPinyin": "shōushi ", "normalizedPinyin": "shōushi", "english": "packed up; tidied", "chinese": "收拾" },
+        { "displayPinyin": "xíngli", "normalizedPinyin": "xíngli", "english": "luggage; bags", "chinese": "行李" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "táozǒu ", "normalizedPinyin": "táozǒu", "english": "ran away; escaped (táo = escape, zǒu = walk/go)", "chinese": "逃走" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}

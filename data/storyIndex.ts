@@ -2,11 +2,13 @@ import { Story } from '@/types/story';
 import threeLittlePigs from './stories/three-little-pigs.json';
 import chickenLittle from './stories/chicken-little.json';
 import goldilocks from './stories/goldilocks.json';
+import mrNanguo from './stories/mr-nanguo.json';
 
 export const stories: Story[] = [
   threeLittlePigs as Story,
   chickenLittle as Story,
   goldilocks as Story,
+  mrNanguo as Story,
 ];
 
 export function getStoryById(id: string): Story | undefined {
