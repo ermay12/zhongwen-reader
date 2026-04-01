@@ -4,6 +4,7 @@ import { Colors } from '@/constants/theme';
 import { Sentence, Word } from '@/types/story';
 import WordToken from '@/components/WordToken';
 import TtsButton from '@/components/TtsButton';
+import WordPlaybackControls from '@/components/WordPlaybackControls';
 
 interface SentencePageProps {
   sentence: Sentence;
@@ -41,6 +42,8 @@ export default function SentencePage({ sentence, onWordPress }: SentencePageProp
         )}
 
         <TtsButton text={sentence.chineseText} />
+
+        <WordPlaybackControls words={sentence.words} />
       </View>
     </View>
   );
