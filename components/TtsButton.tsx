@@ -1,19 +1,20 @@
+import { Colors } from '@/constants/theme';
+import { Ionicons } from '@expo/vector-icons';
+import * as Speech from 'expo-speech';
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import * as Speech from 'expo-speech';
-import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '@/constants/theme';
 
 interface TtsButtonProps {
   text: string;
   language?: string;
   size?: number;
+  rate?: number;
 }
 
-export default function TtsButton({ text, language = 'zh-CN', size = 24 }: TtsButtonProps) {
+export default function TtsButton({ text, language = 'zh-CN', rate = 0.8, size = 24 }: TtsButtonProps) {
   const handlePress = () => {
     Speech.stop();
-    Speech.speak(text, { language });
+    Speech.speak(text, { language, rate });
   };
 
   return (

@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
-import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
-import * as Speech from 'expo-speech';
-import { Ionicons } from '@expo/vector-icons';
+import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Word } from '@/types/story';
-import TtsButton from '@/components/TtsButton';
+import { Ionicons } from '@expo/vector-icons';
+import * as Speech from 'expo-speech';
+import React, { useEffect } from 'react';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface WordModalProps {
   word: Word | null;
@@ -23,7 +23,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
       markSeen(word.normalizedPinyin);
       // Play TTS immediately when opening the modal
       Speech.stop();
-      Speech.speak(word.chinese, { language: 'zh-CN' });
+      Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8 });
     }
   }, [word]);
 
@@ -31,11 +31,11 @@ export default function WordModal({ word, onClose }: WordModalProps) {
     <Modal
       visible={word !== null}
       transparent
-      animationType="fade"
+      animationType="none"
       onRequestClose={onClose}
     >
       <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.card} onPress={() => {}}>
+        <Pressable style={styles.card} onPress={() => { }}>
           <Pressable style={styles.closeButton} onPress={onClose}>
             <Ionicons name="close" size={24} color={Colors.textSecondary} />
           </Pressable>

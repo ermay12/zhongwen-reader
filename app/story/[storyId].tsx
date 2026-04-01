@@ -1,14 +1,14 @@
-import { useRef, useState, useCallback, useEffect } from 'react';
-import { View, Text, FlatList, ActivityIndicator, StyleSheet, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Speech from 'expo-speech';
-import { useLocalSearchParams, useNavigation } from 'expo-router';
-import { getStoryById } from '@/data/storyIndex';
-import { useStoryProgress } from '@/hooks/useStoryProgress';
-import { Word, Sentence } from '@/types/story';
 import SentencePage from '@/components/SentencePage';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
+import { getStoryById } from '@/data/storyIndex';
+import { useStoryProgress } from '@/hooks/useStoryProgress';
+import { Sentence, Word } from '@/types/story';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
+import * as Speech from 'expo-speech';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function StoryScreen() {
   const { storyId } = useLocalSearchParams<{ storyId: string }>();
@@ -53,7 +53,7 @@ export default function StoryScreen() {
       // Auto-play TTS for the new sentence
       if (story) {
         Speech.stop();
-        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN' });
+        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: 0.8 });
       }
     },
     [storyId, setProgress, story],
