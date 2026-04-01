@@ -75,11 +75,45 @@ This is the dictionary key used to track word learning status across the entire 
 - **Be consistent**: the same Chinese word must always use the same `normalizedPinyin` across all stories
 
 ### english
-A short contextual translation of the word as it is used in this specific sentence. Keep it concise (1-4 words). For grammar particles, use parenthetical descriptions:
+A contextual translation aimed at first-time Chinese learners. Most definitions should be brief (1-4 words), but important words deserve more detail. The goal is to help a learner understand *why* a word means what it means.
 
-- `"(completed action)"` for 了 as aspect marker
-- `"(measure word)"` or `"(measure word for animals)"` for measure words
-- `"(possessive particle)"` for 的
+**Compound words** — break down the components when it aids understanding:
+- `"grew up (zhǎng = grow, dà = big)"`
+- `"ran to (pǎo = run, dào = arrive at)"`
+- `"once upon a time (cóng = from, qián = before)"`
+- `"fireplace (bì = wall, lú = furnace)"`
+
+**Grammar particles** — use parenthetical descriptions that explain function:
+- `"(completed action marker)"` for 了 as aspect marker
+- `"(change of state marker)"` for 了 indicating a new situation
+- `"'s (possession marker)"` for 的 as possessive
+- `"(descriptive particle; links adjective to noun)"` for 的 linking descriptions
+- `"(passive marker; marks receiver of action)"` for 被
+
+**Measure words** — explain what they're used for:
+- `"(measure word for animals)"`
+- `"(measure word for buildings)"`
+- `"(general measure word)"` for 个
+
+**Structural/common words** — add a brief note about general meaning on first occurrence:
+- `"used (indicates using something)"` for 用
+- `"to; toward (directs speech at someone)"` for 对
+- `"but (conjunction)"` for 但是
+- `"again (indicates repetition)"` for 又
+- `"is/was (linking verb, like English 'to be')"` for 是
+
+**Pattern explanations** — when a grammar pattern is important:
+- `"can't blow down (bù between verb+result = impossible)"` for 吹不倒
+- `"never again (with 不, emphasizes 'never')"` for 再也
+
+**Simple words** — don't over-explain. Direct translations are fine:
+- `"pig"`, `"house"`, `"three"`, `"big"`, `"said"`, `"ran"`
+
+**Style notes:**
+- Keep the tone practical, not academic
+- Don't add breakdowns where the components aren't helpful or meaningful
+- Be consistent: the same word should get a similar definition across stories
+- On repeated appearances of a word within a story, the definition can be shorter
 
 ### chinese
 The Chinese characters for this word. Used for per-word text-to-speech. Must exactly correspond to the segment of `chineseText` this word represents.
@@ -116,6 +150,7 @@ Before finalizing a story, verify:
 3. **normalizedPinyin consistency**: Check that common words (他, 她, 了, 的, 是, etc.) use the same `normalizedPinyin` as existing stories.
 4. **Valid JSON**: The file must be parseable as JSON. Run `python3 -c "import json; json.load(open('filename.json'))"` to verify.
 5. **No ASCII quotes inside strings**: Search for patterns where `"` appears inside Chinese text — these will break JSON.
+6. **No smart quotes as JSON delimiters**: Unicode smart quotes (`"` U+201C, `"` U+201D) must ONLY appear inside string values (for Chinese quoted speech), never as JSON structural quotes. All JSON property names and string delimiters must use ASCII `"` (U+0022). This is a common issue when editing these files — always validate after editing.
 
 ## Content Guidelines
 
