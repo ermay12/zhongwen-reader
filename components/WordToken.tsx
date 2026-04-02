@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/hooks/useSettings';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Word } from '@/types/story';
 
@@ -10,6 +11,7 @@ interface WordTokenProps {
 }
 
 export default function WordToken({ word, onPress }: WordTokenProps) {
+  const { settings } = useSettings();
   const { getWordStatus } = useWordStore();
   const isPunctuation = word.normalizedPinyin === '';
   const status = isPunctuation ? 'learned' : getWordStatus(word.normalizedPinyin);
@@ -41,7 +43,7 @@ export default function WordToken({ word, onPress }: WordTokenProps) {
       onPress={handlePress}
       style={[styles.token, backgroundStyle]}
     >
-      <Text style={[styles.text, { color: textColor }]}>
+      <Text style={[styles.text, { color: textColor, fontSize: settings.sentenceFontSize }]}>
         {word.displayPinyin}
       </Text>
     </Pressable>

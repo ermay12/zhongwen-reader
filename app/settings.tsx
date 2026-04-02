@@ -24,6 +24,10 @@ const RATE_MIN = 0.1;
 const RATE_MAX = 1.0;
 const RATE_STEP = 0.05;
 
+const FONT_MIN = 12;
+const FONT_MAX = 32;
+const FONT_STEP = 2;
+
 function roundRate(value: number): number {
   return Math.round(value * 100) / 100;
 }
@@ -117,9 +121,9 @@ export default function SettingsScreen() {
             />
           </Pressable>
 
-          <View style={styles.rateDisplay}>
-            <Text style={styles.rateValue}>{settings.sentencePlaybackRate.toFixed(2)}x</Text>
-            <Text style={styles.rateLabel}>
+          <View style={styles.stepperDisplay}>
+            <Text style={styles.stepperValue}>{settings.sentencePlaybackRate.toFixed(2)}x</Text>
+            <Text style={styles.stepperLabel}>
               {settings.sentencePlaybackRate <= 0.15
                 ? 'Very Slow'
                 : settings.sentencePlaybackRate <= 0.35
@@ -145,6 +149,55 @@ export default function SettingsScreen() {
               name="add"
               size={20}
               color={roundRate(settings.sentencePlaybackRate) >= RATE_MAX ? Colors.border : Colors.primary}
+            />
+          </Pressable>
+        </View>
+      </View>
+
+      {/* Sentence Font Size */}
+      <Text style={styles.sectionHeader}>Sentence Font Size</Text>
+      <View style={styles.card}>
+        <View style={styles.stepperRow}>
+          <Pressable
+            onPress={() => {
+              const next = settings.sentenceFontSize - FONT_STEP;
+              if (next >= FONT_MIN) setSetting('sentenceFontSize', next);
+            }}
+            disabled={settings.sentenceFontSize <= FONT_MIN}
+            style={({ pressed }) => [
+              styles.stepperButton,
+              pressed && styles.stepperPressed,
+              settings.sentenceFontSize <= FONT_MIN && styles.stepperDisabled,
+            ]}
+          >
+            <Ionicons
+              name="remove"
+              size={20}
+              color={settings.sentenceFontSize <= FONT_MIN ? Colors.border : Colors.primary}
+            />
+          </Pressable>
+
+          <View style={styles.stepperDisplay}>
+            <Text style={styles.stepperValue}>{settings.sentenceFontSize}pt</Text>
+            <Text style={[styles.stepperPreview, { fontSize: settings.sentenceFontSize }]}>Āa</Text>
+          </View>
+
+          <Pressable
+            onPress={() => {
+              const next = settings.sentenceFontSize + FONT_STEP;
+              if (next <= FONT_MAX) setSetting('sentenceFontSize', next);
+            }}
+            disabled={settings.sentenceFontSize >= FONT_MAX}
+            style={({ pressed }) => [
+              styles.stepperButton,
+              pressed && styles.stepperPressed,
+              settings.sentenceFontSize >= FONT_MAX && styles.stepperDisabled,
+            ]}
+          >
+            <Ionicons
+              name="add"
+              size={20}
+              color={settings.sentenceFontSize >= FONT_MAX ? Colors.border : Colors.primary}
             />
           </Pressable>
         </View>
@@ -267,19 +320,23 @@ const styles = StyleSheet.create({
   stepperDisabled: {
     borderColor: Colors.border,
   },
-  rateDisplay: {
+  stepperDisplay: {
     alignItems: 'center',
     minWidth: 80,
   },
-  rateValue: {
+  stepperValue: {
     fontSize: 24,
     fontWeight: '700',
     color: Colors.text,
   },
-  rateLabel: {
+  stepperLabel: {
     fontSize: 13,
     color: Colors.textSecondary,
     marginTop: 2,
+  },
+  stepperPreview: {
+    color: Colors.text,
+    marginTop: 4,
   },
 
   // Collapsible voice header

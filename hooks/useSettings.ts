@@ -6,11 +6,13 @@ const SETTINGS_KEY = '@zhongguo/settings';
 interface Settings {
   ttsVoiceIdentifier: string | null;
   sentencePlaybackRate: number;
+  sentenceFontSize: number;
 }
 
 const defaults: Settings = {
   ttsVoiceIdentifier: null,
   sentencePlaybackRate: 0.3,
+  sentenceFontSize: 18,
 };
 
 interface SettingsContextValue {
