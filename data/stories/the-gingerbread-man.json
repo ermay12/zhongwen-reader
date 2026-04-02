@@ -1,0 +1,452 @@
+{
+  "id": "the-gingerbread-man",
+  "title": "Jiāng Bǐng Rén",
+  "titleTranslation": "The Gingerbread Man",
+  "sentences": [
+    {
+      "chineseText": "从前，有一个老奶奶和一个老爷爷。",
+      "englishTranslation": "Once upon a time, there was an old grandmother and an old grandfather.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "lǎo nǎinai ", "normalizedPinyin": "lǎonǎinai", "english": "old grandmother (lǎo = old, nǎinai = grandma)", "chinese": "老奶奶" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "lǎo yéye", "normalizedPinyin": "lǎoyéye", "english": "old grandfather (lǎo = old, yéye = grandpa)", "chinese": "老爷爷" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "老奶奶做了一个姜饼人。",
+      "englishTranslation": "The old grandmother made a gingerbread man.",
+      "words": [
+        { "displayPinyin": "Lǎo nǎinai ", "normalizedPinyin": "lǎonǎinai", "english": "old grandmother", "chinese": "老奶奶" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "made", "chinese": "做" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "jiāng bǐng rén", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man (jiāng = ginger, bǐng = cake, rén = person)", "chinese": "姜饼人" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她把他放进了烤箱。",
+      "englishTranslation": "She put him into the oven.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker; moves object before verb)", "chinese": "把" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "fàng jìn ", "normalizedPinyin": "fàngjìn", "english": "put into (fàng = put, jìn = enter)", "chinese": "放进" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "kǎoxiāng", "normalizedPinyin": "kǎoxiāng", "english": "oven (kǎo = bake, xiāng = box)", "chinese": "烤箱" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "烤好以后，她打开了烤箱。",
+      "englishTranslation": "After it was done baking, she opened the oven.",
+      "words": [
+        { "displayPinyin": "Kǎo ", "normalizedPinyin": "kǎo", "english": "bake", "chinese": "烤" },
+        { "displayPinyin": "hǎo ", "normalizedPinyin": "hǎo", "english": "done; finished (result complement)", "chinese": "好" },
+        { "displayPinyin": "yǐhòu", "normalizedPinyin": "yǐhòu", "english": "after (yǐ = already, hòu = after)", "chinese": "以后" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "dǎ kāi ", "normalizedPinyin": "dǎkāi", "english": "opened (dǎ = hit/do, kāi = open)", "chinese": "打开" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "kǎoxiāng", "normalizedPinyin": "kǎoxiāng", "english": "oven", "chinese": "烤箱" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跳了出来，跑了！",
+      "englishTranslation": "The gingerbread man jumped out and ran away!",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "jumped", "chinese": "跳" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "chū lái", "normalizedPinyin": "chūlái", "english": "out (chū = exit, lái = come)", "chinese": "出来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" }
+      ]
+    },
+    {
+      "chineseText": "他一边跑一边喊：\u201c跑啊，跑啊，你们抓不到我！\u201d",
+      "englishTranslation": "He ran and shouted: \"Run, run, you can't catch me!\"",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "yībiān ", "normalizedPinyin": "yībiān", "english": "while; at the same time", "chinese": "一边" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "yībiān ", "normalizedPinyin": "yībiān", "english": "while (yībiān...yībiān = doing two things at once)", "chinese": "一边" },
+        { "displayPinyin": "hǎn", "normalizedPinyin": "hǎn", "english": "shouted", "chinese": "喊" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "a", "normalizedPinyin": "a", "english": "(exclamation particle)", "chinese": "啊" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "a", "normalizedPinyin": "a", "english": "(exclamation particle)", "chinese": "啊" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "nǐmen ", "normalizedPinyin": "nǐmen", "english": "you (plural)", "chinese": "你们" },
+        { "displayPinyin": "zhuā ", "normalizedPinyin": "zhuā", "english": "catch; grab", "chinese": "抓" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach (result complement)", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "老奶奶和老爷爷追他，但是追不上。",
+      "englishTranslation": "The grandmother and grandfather chased him, but couldn't catch up.",
+      "words": [
+        { "displayPinyin": "Lǎo nǎinai ", "normalizedPinyin": "lǎonǎinai", "english": "old grandmother", "chinese": "老奶奶" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "lǎo yéye ", "normalizedPinyin": "lǎoyéye", "english": "old grandfather", "chinese": "老爷爷" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chased", "chinese": "追" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dànshì ", "normalizedPinyin": "dànshì", "english": "but (conjunction)", "chinese": "但是" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "up (zhuī bù shàng = can't catch up)", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跑过了一头牛。",
+      "englishTranslation": "The gingerbread man ran past a cow.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "pǎo guò ", "normalizedPinyin": "pǎoguò", "english": "ran past (pǎo = run, guò = past)", "chinese": "跑过" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tóu ", "normalizedPinyin": "tóu", "english": "(measure word for large animals)", "chinese": "头" },
+        { "displayPinyin": "niú", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "牛说：\u201c停下来，我要吃你！\u201d",
+      "englishTranslation": "The cow said: \"Stop, I want to eat you!\"",
+      "words": [
+        { "displayPinyin": "Niú ", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "tíng ", "normalizedPinyin": "tíng", "english": "stop", "chinese": "停" },
+        { "displayPinyin": "xià lái", "normalizedPinyin": "xiàlái", "english": "down (tíng xiàlái = stop)", "chinese": "下来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "want to", "chinese": "要" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "eat", "chinese": "吃" },
+        { "displayPinyin": "nǐ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人笑着说：\u201c你抓不到我！\u201d",
+      "englishTranslation": "The gingerbread man laughed and said: \"You can't catch me!\"",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "xiào ", "normalizedPinyin": "xiào", "english": "laughed", "chinese": "笑" },
+        { "displayPinyin": "zhe ", "normalizedPinyin": "zhe", "english": "(ongoing action marker)", "chinese": "着" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "zhuā ", "normalizedPinyin": "zhuā", "english": "catch", "chinese": "抓" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "牛也跟着追，但是也追不上。",
+      "englishTranslation": "The cow also chased after him, but also couldn't catch up.",
+      "words": [
+        { "displayPinyin": "Niú ", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "gēn ", "normalizedPinyin": "gēn", "english": "follow", "chinese": "跟" },
+        { "displayPinyin": "zhe ", "normalizedPinyin": "zhe", "english": "(ongoing action marker)", "chinese": "着" },
+        { "displayPinyin": "zhuī", "normalizedPinyin": "zhuī", "english": "chased", "chinese": "追" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "up", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人又跑过了一匹马。",
+      "englishTranslation": "The gingerbread man then ran past a horse.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "again (indicates repetition)", "chinese": "又" },
+        { "displayPinyin": "pǎo guò ", "normalizedPinyin": "pǎoguò", "english": "ran past", "chinese": "跑过" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "pǐ ", "normalizedPinyin": "pǐ", "english": "(measure word for horses)", "chinese": "匹" },
+        { "displayPinyin": "mǎ", "normalizedPinyin": "mǎ", "english": "horse", "chinese": "马" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "马说：\u201c停下来，我要吃你！\u201d",
+      "englishTranslation": "The horse said: \"Stop, I want to eat you!\"",
+      "words": [
+        { "displayPinyin": "Mǎ ", "normalizedPinyin": "mǎ", "english": "horse", "chinese": "马" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "tíng ", "normalizedPinyin": "tíng", "english": "stop", "chinese": "停" },
+        { "displayPinyin": "xià lái", "normalizedPinyin": "xiàlái", "english": "down", "chinese": "下来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "want to", "chinese": "要" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "eat", "chinese": "吃" },
+        { "displayPinyin": "nǐ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人说：\u201c老奶奶追不到我，老爷爷追不到我，牛追不到我，你也追不到我！\u201d",
+      "englishTranslation": "The gingerbread man said: \"The grandmother can't catch me, the grandfather can't catch me, the cow can't catch me, and you can't catch me either!\"",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "lǎo nǎinai ", "normalizedPinyin": "lǎonǎinai", "english": "old grandmother", "chinese": "老奶奶" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "lǎo yéye ", "normalizedPinyin": "lǎoyéye", "english": "old grandfather", "chinese": "老爷爷" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "niú ", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "able to reach", "chinese": "到" },
+        { "displayPinyin": "wǒ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "马也追不上他。",
+      "englishTranslation": "The horse also couldn't catch up to him.",
+      "words": [
+        { "displayPinyin": "Mǎ ", "normalizedPinyin": "mǎ", "english": "horse", "chinese": "马" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "up", "chinese": "上" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跑到了一条河边。",
+      "englishTranslation": "The gingerbread man ran to the edge of a river.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "pǎo dào ", "normalizedPinyin": "pǎodào", "english": "ran to (pǎo = run, dào = arrive)", "chinese": "跑到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tiáo ", "normalizedPinyin": "tiáo", "english": "(measure word for rivers/roads)", "chinese": "条" },
+        { "displayPinyin": "hé biān", "normalizedPinyin": "hébiān", "english": "riverside (hé = river, biān = side/edge)", "chinese": "河边" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他不会游泳。",
+      "englishTranslation": "He couldn't swim.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "huì ", "normalizedPinyin": "huì", "english": "able to; know how to", "chinese": "会" },
+        { "displayPinyin": "yóu yǒng", "normalizedPinyin": "yóuyǒng", "english": "swim (yóu = swim, yǒng = swim)", "chinese": "游泳" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "一只狐狸走过来说：\u201c我可以帮你过河。\u201d",
+      "englishTranslation": "A fox came over and said: \"I can help you cross the river.\"",
+      "words": [
+        { "displayPinyin": "Yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "zǒu ", "normalizedPinyin": "zǒu", "english": "walked", "chinese": "走" },
+        { "displayPinyin": "guò lái ", "normalizedPinyin": "guòlái", "english": "came over (guò = pass, lái = come)", "chinese": "过来" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "kěyǐ ", "normalizedPinyin": "kěyǐ", "english": "can", "chinese": "可以" },
+        { "displayPinyin": "bāng ", "normalizedPinyin": "bāng", "english": "help", "chinese": "帮" },
+        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "guò ", "normalizedPinyin": "guò", "english": "cross", "chinese": "过" },
+        { "displayPinyin": "hé", "normalizedPinyin": "hé", "english": "river", "chinese": "河" },
+        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+      ]
+    },
+    {
+      "chineseText": "狐狸说：\u201c跳到我的尾巴上吧。\u201d",
+      "englishTranslation": "The fox said: \"Jump onto my tail.\"",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "jump", "chinese": "跳" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "to; onto", "chinese": "到" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "my", "chinese": "我" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "wěiba ", "normalizedPinyin": "wěiba", "english": "tail", "chinese": "尾巴" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on; onto", "chinese": "上" },
+        { "displayPinyin": "ba", "normalizedPinyin": "ba", "english": "(suggestion particle)", "chinese": "吧" },
+        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跳上了狐狸的尾巴。",
+      "englishTranslation": "The gingerbread man jumped onto the fox's tail.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "tiào shàng ", "normalizedPinyin": "tiàoshàng", "english": "jumped onto (tiào = jump, shàng = up/onto)", "chinese": "跳上" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "wěiba", "normalizedPinyin": "wěiba", "english": "tail", "chinese": "尾巴" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸开始游过河。",
+      "englishTranslation": "The fox started swimming across the river.",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "kāishǐ ", "normalizedPinyin": "kāishǐ", "english": "started (kāi = open, shǐ = begin)", "chinese": "开始" },
+        { "displayPinyin": "yóu ", "normalizedPinyin": "yóu", "english": "swim", "chinese": "游" },
+        { "displayPinyin": "guò ", "normalizedPinyin": "guò", "english": "across", "chinese": "过" },
+        { "displayPinyin": "hé", "normalizedPinyin": "hé", "english": "river", "chinese": "河" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸说：\u201c水太深了，跳到我的背上吧。\u201d",
+      "englishTranslation": "The fox said: \"The water is too deep, jump onto my back.\"",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "shuǐ ", "normalizedPinyin": "shuǐ", "english": "water", "chinese": "水" },
+        { "displayPinyin": "tài ", "normalizedPinyin": "tài", "english": "too (excessively)", "chinese": "太" },
+        { "displayPinyin": "shēn ", "normalizedPinyin": "shēn", "english": "deep", "chinese": "深" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(emphasis; indicates excess)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "jump", "chinese": "跳" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "to; onto", "chinese": "到" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "my", "chinese": "我" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "back (body part)", "chinese": "背" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on; onto", "chinese": "上" },
+        { "displayPinyin": "ba", "normalizedPinyin": "ba", "english": "(suggestion particle)", "chinese": "吧" },
+        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跳到了狐狸的背上。",
+      "englishTranslation": "The gingerbread man jumped onto the fox's back.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "tiào dào ", "normalizedPinyin": "tiàodào", "english": "jumped to (tiào = jump, dào = arrive)", "chinese": "跳到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "back", "chinese": "背" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸又说：\u201c水更深了，跳到我的头上吧。\u201d",
+      "englishTranslation": "The fox said again: \"The water is even deeper, jump onto my head.\"",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "again", "chinese": "又" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "shuǐ ", "normalizedPinyin": "shuǐ", "english": "water", "chinese": "水" },
+        { "displayPinyin": "gèng ", "normalizedPinyin": "gèng", "english": "even more", "chinese": "更" },
+        { "displayPinyin": "shēn ", "normalizedPinyin": "shēn", "english": "deep", "chinese": "深" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "jump", "chinese": "跳" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "to; onto", "chinese": "到" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "my", "chinese": "我" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "tóu ", "normalizedPinyin": "tóu", "english": "head", "chinese": "头" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on; onto", "chinese": "上" },
+        { "displayPinyin": "ba", "normalizedPinyin": "ba", "english": "(suggestion particle)", "chinese": "吧" },
+        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人跳到了狐狸的头上。",
+      "englishTranslation": "The gingerbread man jumped onto the fox's head.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "tiào dào ", "normalizedPinyin": "tiàodào", "english": "jumped to", "chinese": "跳到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "tóu ", "normalizedPinyin": "tóu", "english": "head", "chinese": "头" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "狐狸把嘴张开，一口吃掉了姜饼人。",
+      "englishTranslation": "The fox opened its mouth and ate the gingerbread man in one bite.",
+      "words": [
+        { "displayPinyin": "Húli ", "normalizedPinyin": "húli", "english": "fox", "chinese": "狐狸" },
+        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker)", "chinese": "把" },
+        { "displayPinyin": "zuǐ ", "normalizedPinyin": "zuǐ", "english": "mouth", "chinese": "嘴" },
+        { "displayPinyin": "zhāng kāi", "normalizedPinyin": "zhāngkāi", "english": "opened wide (zhāng = open/spread, kāi = open)", "chinese": "张开" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "kǒu ", "normalizedPinyin": "kǒu", "english": "bite (measure word for bites)", "chinese": "口" },
+        { "displayPinyin": "chī diào ", "normalizedPinyin": "chīdiào", "english": "ate up (chī = eat, diào = away/gone)", "chinese": "吃掉" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "jiāng bǐng rén", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "姜饼人再也跑不了了。",
+      "englishTranslation": "The gingerbread man could never run again.",
+      "words": [
+        { "displayPinyin": "Jiāng bǐng rén ", "normalizedPinyin": "jiāngbǐngrén", "english": "gingerbread man", "chinese": "姜饼人" },
+        { "displayPinyin": "zài yě ", "normalizedPinyin": "zàiyě", "english": "never again (with bù/negative, emphasizes 'never')", "chinese": "再也" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "liǎo ", "normalizedPinyin": "liǎo", "english": "(ability complement; indicates possibility)", "chinese": "了" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import goldilocks from './stories/goldilocks.json';
 import mrNanguo from './stories/mr-nanguo.json';
 import littleRedRidingHood from './stories/little-red-riding-hood.json';
 import jackAndTheBeanstalk from './stories/jack-and-the-beanstalk.json';
+import theGingerbreadMan from './stories/the-gingerbread-man.json';
 
 export const stories: Story[] = [
   threeLittlePigs as Story,
@@ -13,6 +14,7 @@ export const stories: Story[] = [
   mrNanguo as Story,
   littleRedRidingHood as Story,
   jackAndTheBeanstalk as Story,
+  theGingerbreadMan as Story,
 ];
 
 export function getStoryById(id: string): Story | undefined {
