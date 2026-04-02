@@ -2,7 +2,6 @@ import { Colors } from '@/constants/theme';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 /** Returns the last `count` dates as YYYY-MM-DD strings, oldest first. */
 function getLastNDays(count: number): string[] {
@@ -78,7 +77,7 @@ export default function ProgressScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         {/* Stats cards */}
         <View style={styles.statsRow}>
@@ -145,7 +144,7 @@ export default function ProgressScreen() {
           )}
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
