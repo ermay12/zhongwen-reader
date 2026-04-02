@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface VoiceOption {
   identifier: string | null;
@@ -94,7 +95,8 @@ export default function SettingsScreen() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
       {/* Sentence Playback Speed */}
       <Text style={styles.sectionHeader}>Sentence Playback Speed</Text>
       <View style={styles.card}>
@@ -198,6 +200,7 @@ export default function SettingsScreen() {
         )}
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -206,8 +209,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.background,
   },
+  scrollView: {
+    flex: 1,
+  },
   content: {
-    paddingBottom: 40,
+    paddingBottom: 24,
   },
   centered: {
     flex: 1,

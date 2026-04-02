@@ -1,4 +1,5 @@
 import SentencePage from '@/components/SentencePage';
+import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { getStoryById } from '@/data/storyIndex';
@@ -9,7 +10,7 @@ import { useLocalSearchParams, useNavigation } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StoryScreen() {
   const { storyId } = useLocalSearchParams<{ storyId: string }>();
@@ -17,7 +18,6 @@ export default function StoryScreen() {
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
   const { settings } = useSettings();
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
@@ -61,6 +61,15 @@ export default function StoryScreen() {
     [storyId, setProgress, story, settings.ttsVoiceIdentifier, settings.sentencePlaybackRate],
   );
 
+  const handleSliderChange = useCallback(
+    (index: number) => {
+      if (index === currentPage) return;
+      flatListRef.current?.scrollToIndex({ index, animated: false });
+      handlePageChange(index);
+    },
+    [currentPage, handlePageChange],
+  );
+
   const handleWordPress = useCallback((word: Word) => {
     setSelectedWord(word);
   }, []);
@@ -88,7 +97,13 @@ export default function StoryScreen() {
   const totalPages = story.sentences.length;
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SentenceSlider
+        currentIndex={currentPage}
+        totalCount={totalPages}
+        onIndexChange={handleSliderChange}
+      />
+
       <FlatList
         ref={flatListRef}
         data={story.sentences}
@@ -112,14 +127,8 @@ export default function StoryScreen() {
         )}
       />
 
-      <View style={[styles.indicator, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-        <Text style={styles.indicatorText}>
-          Sentence {currentPage + 1} of {totalPages}
-        </Text>
-      </View>
-
       <WordModal word={selectedWord} onClose={handleCloseModal} />
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -136,15 +145,6 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 18,
-    color: Colors.textSecondary,
-  },
-  indicator: {
-    paddingVertical: 12,
-    alignItems: 'center',
-    backgroundColor: Colors.background,
-  },
-  indicatorText: {
-    fontSize: 14,
     color: Colors.textSecondary,
   },
 });

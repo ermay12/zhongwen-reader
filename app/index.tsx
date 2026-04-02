@@ -1,4 +1,5 @@
 import { FlatList, View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { stories } from '@/data/storyIndex';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
@@ -17,7 +18,7 @@ export default function HomeScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <FlatList
         data={stories}
         keyExtractor={(item) => item.id}
@@ -33,7 +34,7 @@ export default function HomeScreen() {
           />
         )}
       />
-    </View>
+    </SafeAreaView>
   );
 }
 
