@@ -64,8 +64,8 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: Colors.primaryLight,
-    width: 40,
-    height: 40,
+    width: 60,
+    height: 60,
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',

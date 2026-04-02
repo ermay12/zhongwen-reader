@@ -12,7 +12,7 @@ interface TtsButtonProps {
   rate?: number;
 }
 
-export default function TtsButton({ text, language = 'zh-CN', rate = 0.8, size = 24 }: TtsButtonProps) {
+export default function TtsButton({ text, language = 'zh-CN', rate = 0.3, size = 24 }: TtsButtonProps) {
   const { settings } = useSettings();
 
   const handlePress = () => {

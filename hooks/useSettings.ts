@@ -5,10 +5,12 @@ const SETTINGS_KEY = '@zhongguo/settings';
 
 interface Settings {
   ttsVoiceIdentifier: string | null;
+  sentencePlaybackRate: number;
 }
 
 const defaults: Settings = {
   ttsVoiceIdentifier: null,
+  sentencePlaybackRate: 0.3,
 };
 
 interface SettingsContextValue {

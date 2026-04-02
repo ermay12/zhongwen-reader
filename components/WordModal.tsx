@@ -27,7 +27,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
       Speech.stop();
       Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
     }
-  }, [word]);
+  }, [word, markSeen, settings.ttsVoiceIdentifier]);
 
   return (
     <Modal

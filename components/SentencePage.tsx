@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/hooks/useSettings';
 import { Sentence, Word } from '@/types/story';
 import WordToken from '@/components/WordToken';
 import TtsButton from '@/components/TtsButton';
@@ -12,6 +13,7 @@ interface SentencePageProps {
 }
 
 export default function SentencePage({ sentence, onWordPress }: SentencePageProps) {
+  const { settings } = useSettings();
   const [showTranslation, setShowTranslation] = useState(false);
 
   return (
@@ -41,7 +43,7 @@ export default function SentencePage({ sentence, onWordPress }: SentencePageProp
           </Text>
         )}
 
-        <TtsButton text={sentence.chineseText} />
+        <TtsButton text={sentence.chineseText} rate={settings.sentencePlaybackRate} />
 
         <WordPlaybackControls words={sentence.words} />
       </View>

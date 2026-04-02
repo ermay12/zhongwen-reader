@@ -55,10 +55,10 @@ export default function StoryScreen() {
       // Auto-play TTS for the new sentence
       if (story) {
         Speech.stop();
-        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
+        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: settings.sentencePlaybackRate, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
       }
     },
-    [storyId, setProgress, story, settings.ttsVoiceIdentifier],
+    [storyId, setProgress, story, settings.ttsVoiceIdentifier, settings.sentencePlaybackRate],
   );
 
   const handleWordPress = useCallback((word: Word) => {

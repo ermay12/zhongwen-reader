@@ -71,8 +71,34 @@ export default function SettingsScreen() {
     );
   }
 
+  const RATE_OPTIONS = [
+    { label: 'Very Slow', value: 0.1 },
+    { label: 'Slow', value: 0.3 },
+    { label: 'Normal', value: 0.5 },
+    { label: 'Fast', value: 0.8 },
+    { label: 'Very Fast', value: 1.0 },
+  ];
+
   return (
     <View style={styles.container}>
+      <Text style={styles.sectionHeader}>Sentence Playback Speed</Text>
+      <View style={styles.rateRow}>
+        {RATE_OPTIONS.map((opt) => {
+          const isSelected = settings.sentencePlaybackRate === opt.value;
+          return (
+            <Pressable
+              key={opt.value}
+              onPress={() => setSetting('sentencePlaybackRate', opt.value)}
+              style={[styles.rateChip, isSelected && styles.rateChipSelected]}
+            >
+              <Text style={[styles.rateChipText, isSelected && styles.rateChipTextSelected]}>
+                {opt.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       <Text style={styles.sectionHeader}>Text-to-Speech Voice</Text>
       <FlatList
         data={voices}
@@ -158,5 +184,32 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.primary,
     fontWeight: '500',
+  },
+  rateRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  rateChip: {
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  rateChipSelected: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  rateChipText: {
+    fontSize: 14,
+    color: Colors.text,
+    fontWeight: '500',
+  },
+  rateChipTextSelected: {
+    color: '#fff',
   },
 });
