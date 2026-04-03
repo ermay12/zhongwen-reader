@@ -3,10 +3,25 @@ import { Colors } from '@/constants/theme';
 import { stories } from '@/data/storyIndex';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   const { getProgress, hasProgress, isLoaded } = useStoryProgress();
+
+  const sortedStories = useMemo(() => {
+    return [...stories].sort((a, b) => {
+      const aStarted = hasProgress(a.id);
+      const bStarted = hasProgress(b.id);
+      const aCompleted = aStarted && getProgress(a.id) >= a.sentences.length - 1;
+      const bCompleted = bStarted && getProgress(b.id) >= b.sentences.length - 1;
+
+      // In-progress first, not-started middle, completed last
+      const rank = (started: boolean, completed: boolean) =>
+        completed ? 2 : started ? 0 : 1;
+      return rank(aStarted, aCompleted) - rank(bStarted, bCompleted);
+    });
+  }, [getProgress, hasProgress]);
 
   if (!isLoaded) {
     return (
@@ -19,7 +34,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={stories}
+        data={sortedStories}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
           <Text style={styles.header}>Choose a story</Text>

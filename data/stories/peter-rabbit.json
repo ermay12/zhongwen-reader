@@ -1,0 +1,460 @@
+{
+  "id": "peter-rabbit",
+  "title": "Bǐdé Tù de Gùshi",
+  "titleTranslation": "The Tale of Peter Rabbit",
+  "sentences": [
+    {
+      "chineseText": "从前，有一只兔妈妈和四只小兔子。",
+      "englishTranslation": "Once upon a time, there was a mother rabbit and four little rabbits.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "tù ", "normalizedPinyin": "tù", "english": "rabbit", "chinese": "兔" },
+        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "sì ", "normalizedPinyin": "sì", "english": "four", "chinese": "四" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "tùzi", "normalizedPinyin": "tùzi", "english": "rabbit (tù = rabbit, zi = noun suffix)", "chinese": "兔子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们住在一棵大树下面。",
+      "englishTranslation": "They lived under a big tree.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they (tā = he, men = plural marker)", "chinese": "他们" },
+        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "lived", "chinese": "住" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at; in", "chinese": "在" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "kē ", "normalizedPinyin": "kē", "english": "(measure word for trees)", "chinese": "棵" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "shù ", "normalizedPinyin": "shù", "english": "tree", "chinese": "树" },
+        { "displayPinyin": "xiàmiàn", "normalizedPinyin": "xiàmiàn", "english": "under (xià = below, miàn = side)", "chinese": "下面" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "四只小兔子叫小福、小毛、小白和彼得。",
+      "englishTranslation": "The four little rabbits were called Flopsy, Mopsy, Cottontail, and Peter.",
+      "words": [
+        { "displayPinyin": "Sì ", "normalizedPinyin": "sì", "english": "four", "chinese": "四" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "tùzi ", "normalizedPinyin": "tùzi", "english": "rabbit", "chinese": "兔子" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "were called", "chinese": "叫" },
+        { "displayPinyin": "Xiǎo Fú", "normalizedPinyin": "xiǎofú", "english": "Flopsy (xiǎo = little, fú = fortune)", "chinese": "小福" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "Xiǎo Máo", "normalizedPinyin": "xiǎomáo", "english": "Mopsy (xiǎo = little, máo = fur)", "chinese": "小毛" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "Xiǎo Bái ", "normalizedPinyin": "xiǎobái", "english": "Cottontail (xiǎo = little, bái = white)", "chinese": "小白" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "Bǐdé", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "一天，兔妈妈说：\u201c你们可以出去玩，但是不要去麦格先生的菜园！\u201d",
+      "englishTranslation": "One day, Mother Rabbit said: \"You can go out and play, but don't go to Mr. McGregor's vegetable garden!\"",
+      "words": [
+        { "displayPinyin": "Yī tiān", "normalizedPinyin": "yītiān", "english": "one day", "chinese": "一天" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tù ", "normalizedPinyin": "tù", "english": "rabbit", "chinese": "兔" },
+        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "Nǐmen ", "normalizedPinyin": "nǐmen", "english": "you (plural; men = plural marker)", "chinese": "你们" },
+        { "displayPinyin": "kěyǐ ", "normalizedPinyin": "kěyǐ", "english": "can", "chinese": "可以" },
+        { "displayPinyin": "chūqù ", "normalizedPinyin": "chūqù", "english": "go out (chū = exit, qù = go)", "chinese": "出去" },
+        { "displayPinyin": "wán", "normalizedPinyin": "wán", "english": "play", "chinese": "玩" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dànshì ", "normalizedPinyin": "dànshì", "english": "but (conjunction)", "chinese": "但是" },
+        { "displayPinyin": "búyào ", "normalizedPinyin": "búyào", "english": "don't (bù = not, yào = want/should)", "chinese": "不要" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go to", "chinese": "去" },
+        { "displayPinyin": "Màigé ", "normalizedPinyin": "màigé", "english": "McGregor (surname)", "chinese": "麦格" },
+        { "displayPinyin": "xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr. (xiān = first, shēng = born)", "chinese": "先生" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "càiyuán", "normalizedPinyin": "càiyuán", "english": "vegetable garden (cài = vegetable, yuán = garden)", "chinese": "菜园" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "小福、小毛和小白很听话。",
+      "englishTranslation": "Flopsy, Mopsy, and Cottontail were very obedient.",
+      "words": [
+        { "displayPinyin": "Xiǎo Fú", "normalizedPinyin": "xiǎofú", "english": "Flopsy", "chinese": "小福" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "Xiǎo Máo ", "normalizedPinyin": "xiǎomáo", "english": "Mopsy", "chinese": "小毛" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "Xiǎo Bái ", "normalizedPinyin": "xiǎobái", "english": "Cottontail", "chinese": "小白" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "tīnghuà", "normalizedPinyin": "tīnghuà", "english": "obedient (tīng = listen, huà = words)", "chinese": "听话" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们去田野里摘黑莓。",
+      "englishTranslation": "They went to the fields to pick blackberries.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "went to", "chinese": "去" },
+        { "displayPinyin": "tiányě ", "normalizedPinyin": "tiányě", "english": "fields (tián = field, yě = wild)", "chinese": "田野" },
+        { "displayPinyin": "lǐ ", "normalizedPinyin": "lǐ", "english": "in; inside", "chinese": "里" },
+        { "displayPinyin": "zhāi ", "normalizedPinyin": "zhāi", "english": "pick (fruit/flowers)", "chinese": "摘" },
+        { "displayPinyin": "hēiméi", "normalizedPinyin": "hēiméi", "english": "blackberries (hēi = black, méi = berry)", "chinese": "黑莓" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "但是彼得不听话。",
+      "englishTranslation": "But Peter didn't listen.",
+      "words": [
+        { "displayPinyin": "Dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "tīnghuà", "normalizedPinyin": "tīnghuà", "english": "obedient", "chinese": "听话" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他跑到了麦格先生的菜园。",
+      "englishTranslation": "He ran to Mr. McGregor's vegetable garden.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "pǎo dào ", "normalizedPinyin": "pǎodào", "english": "ran to (pǎo = run, dào = arrive at)", "chinese": "跑到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "Màigé ", "normalizedPinyin": "màigé", "english": "McGregor", "chinese": "麦格" },
+        { "displayPinyin": "xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "càiyuán", "normalizedPinyin": "càiyuán", "english": "vegetable garden", "chinese": "菜园" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他吃了生菜、豆子和萝卜。",
+      "englishTranslation": "He ate lettuce, beans, and radishes.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "ate", "chinese": "吃" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "shēngcài", "normalizedPinyin": "shēngcài", "english": "lettuce (shēng = raw, cài = vegetable)", "chinese": "生菜" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "dòuzi ", "normalizedPinyin": "dòuzi", "english": "beans (dòu = bean, zi = noun suffix)", "chinese": "豆子" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "luóbo", "normalizedPinyin": "luóbo", "english": "radish", "chinese": "萝卜" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他吃得太多了，肚子不舒服。",
+      "englishTranslation": "He ate too much and his stomach didn't feel well.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "ate", "chinese": "吃" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(degree complement marker)", "chinese": "得" },
+        { "displayPinyin": "tài ", "normalizedPinyin": "tài", "english": "too (excessive)", "chinese": "太" },
+        { "displayPinyin": "duō ", "normalizedPinyin": "duō", "english": "much; many", "chinese": "多" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dùzi ", "normalizedPinyin": "dùzi", "english": "stomach; belly (dù = belly, zi = noun suffix)", "chinese": "肚子" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "shūfu", "normalizedPinyin": "shūfu", "english": "comfortable", "chinese": "舒服" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "突然，他看到了麦格先生！",
+      "englishTranslation": "Suddenly, he saw Mr. McGregor!",
+      "words": [
+        { "displayPinyin": "Tūrán", "normalizedPinyin": "tūrán", "english": "suddenly (tū = sudden, rán = so)", "chinese": "突然" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "kàn dào ", "normalizedPinyin": "kàndào", "english": "saw (kàn = look, dào = arrive/achieve)", "chinese": "看到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "Màigé ", "normalizedPinyin": "màigé", "english": "McGregor", "chinese": "麦格" },
+        { "displayPinyin": "xiānshēng", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" }
+      ]
+    },
+    {
+      "chineseText": "麦格先生大叫：\u201c站住，小偷！\u201d",
+      "englishTranslation": "Mr. McGregor shouted: \"Stop, thief!\"",
+      "words": [
+        { "displayPinyin": "Màigé ", "normalizedPinyin": "màigé", "english": "McGregor", "chinese": "麦格" },
+        { "displayPinyin": "xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "dà jiào", "normalizedPinyin": "dàjiào", "english": "shouted (dà = big, jiào = yell)", "chinese": "大叫" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "Zhàn zhù", "normalizedPinyin": "zhànzhù", "english": "stop (zhàn = stand, zhù = stay)", "chinese": "站住" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "xiǎotōu", "normalizedPinyin": "xiǎotōu", "english": "thief (xiǎo = little, tōu = steal)", "chinese": "小偷" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "彼得非常害怕，到处跑。",
+      "englishTranslation": "Peter was very scared and ran everywhere.",
+      "words": [
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very; extremely (fēi = not, cháng = ordinary)", "chinese": "非常" },
+        { "displayPinyin": "hàipà", "normalizedPinyin": "hàipà", "english": "scared (hài = harm, pà = fear)", "chinese": "害怕" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "dàochù ", "normalizedPinyin": "dàochù", "english": "everywhere (dào = to, chù = place)", "chinese": "到处" },
+        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他找不到菜园的门。",
+      "englishTranslation": "He couldn't find the garden gate.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "zhǎo bú dào ", "normalizedPinyin": "zhǎobúdào", "english": "can't find (zhǎo = find, bú dào = unable to reach)", "chinese": "找不到" },
+        { "displayPinyin": "càiyuán ", "normalizedPinyin": "càiyuán", "english": "vegetable garden", "chinese": "菜园" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "mén", "normalizedPinyin": "mén", "english": "gate; door", "chinese": "门" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他跑的时候，丢了两只鞋子。",
+      "englishTranslation": "When he was running, he lost both shoes.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(structural particle)", "chinese": "的" },
+        { "displayPinyin": "shíhou", "normalizedPinyin": "shíhou", "english": "time; when", "chinese": "时候" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "diū ", "normalizedPinyin": "diū", "english": "lost", "chinese": "丢" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "liǎng ", "normalizedPinyin": "liǎng", "english": "two (used with measure words)", "chinese": "两" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for shoes)", "chinese": "只" },
+        { "displayPinyin": "xiézi", "normalizedPinyin": "xiézi", "english": "shoes (xié = shoe, zi = noun suffix)", "chinese": "鞋子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他的外套被一个大网钩住了。",
+      "englishTranslation": "His jacket got caught on a big net.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "wàitào ", "normalizedPinyin": "wàitào", "english": "jacket (wài = outside, tào = cover)", "chinese": "外套" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "(passive marker; marks receiver of action)", "chinese": "被" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "wǎng ", "normalizedPinyin": "wǎng", "english": "net", "chinese": "网" },
+        { "displayPinyin": "gōu zhù ", "normalizedPinyin": "gōuzhù", "english": "caught; hooked (gōu = hook, zhù = stay)", "chinese": "钩住" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "几只小鸟对他说：\u201c快跑！\u201d",
+      "englishTranslation": "Some little birds said to him: \"Run quickly!\"",
+      "words": [
+        { "displayPinyin": "Jǐ ", "normalizedPinyin": "jǐ", "english": "several; some", "chinese": "几" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "niǎo ", "normalizedPinyin": "niǎo", "english": "bird", "chinese": "鸟" },
+        { "displayPinyin": "duì ", "normalizedPinyin": "duì", "english": "to; toward (directs speech at someone)", "chinese": "对" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "Kuài ", "normalizedPinyin": "kuài", "english": "quickly", "chinese": "快" },
+        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+      ]
+    },
+    {
+      "chineseText": "彼得使劲拉，脱掉了外套。",
+      "englishTranslation": "Peter pulled hard and took off his jacket.",
+      "words": [
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "shǐjìn ", "normalizedPinyin": "shǐjìn", "english": "hard; with force (shǐ = use, jìn = strength)", "chinese": "使劲" },
+        { "displayPinyin": "lā", "normalizedPinyin": "lā", "english": "pulled", "chinese": "拉" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tuō diào ", "normalizedPinyin": "tuōdiào", "english": "took off (tuō = remove, diào = fall off)", "chinese": "脱掉" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "wàitào", "normalizedPinyin": "wàitào", "english": "jacket", "chinese": "外套" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他跳进了一个水桶里，水非常冷！",
+      "englishTranslation": "He jumped into a bucket — the water was very cold!",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "tiào jìn ", "normalizedPinyin": "tiàojìn", "english": "jumped into (tiào = jump, jìn = enter)", "chinese": "跳进" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "shuǐtǒng ", "normalizedPinyin": "shuǐtǒng", "english": "bucket (shuǐ = water, tǒng = bucket)", "chinese": "水桶" },
+        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "shuǐ ", "normalizedPinyin": "shuǐ", "english": "water", "chinese": "水" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very", "chinese": "非常" },
+        { "displayPinyin": "lěng", "normalizedPinyin": "lěng", "english": "cold", "chinese": "冷" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" }
+      ]
+    },
+    {
+      "chineseText": "麦格先生听到声音，跑过来找他。",
+      "englishTranslation": "Mr. McGregor heard a sound and came running to find him.",
+      "words": [
+        { "displayPinyin": "Màigé ", "normalizedPinyin": "màigé", "english": "McGregor", "chinese": "麦格" },
+        { "displayPinyin": "xiānshēng ", "normalizedPinyin": "xiānshēng", "english": "Mr.", "chinese": "先生" },
+        { "displayPinyin": "tīng dào ", "normalizedPinyin": "tīngdào", "english": "heard (tīng = listen, dào = arrive/achieve)", "chinese": "听到" },
+        { "displayPinyin": "shēngyīn", "normalizedPinyin": "shēngyīn", "english": "sound; noise", "chinese": "声音" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "pǎo guòlái ", "normalizedPinyin": "pǎoguòlái", "english": "came running over (pǎo = run, guòlái = come over)", "chinese": "跑过来" },
+        { "displayPinyin": "zhǎo ", "normalizedPinyin": "zhǎo", "english": "to find; to look for", "chinese": "找" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "彼得从水桶里跳出来，拼命跑。",
+      "englishTranslation": "Peter jumped out of the bucket and ran for his life.",
+      "words": [
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "cóng ", "normalizedPinyin": "cóng", "english": "from", "chinese": "从" },
+        { "displayPinyin": "shuǐtǒng ", "normalizedPinyin": "shuǐtǒng", "english": "bucket", "chinese": "水桶" },
+        { "displayPinyin": "lǐ ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "tiào chūlái", "normalizedPinyin": "tiàochūlái", "english": "jumped out (tiào = jump, chū = exit, lái = come)", "chinese": "跳出来" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "pīnmìng ", "normalizedPinyin": "pīnmìng", "english": "desperately; for one's life (pīn = risk, mìng = life)", "chinese": "拼命" },
+        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "终于，他看到了菜园的门！",
+      "englishTranslation": "Finally, he saw the garden gate!",
+      "words": [
+        { "displayPinyin": "Zhōngyú", "normalizedPinyin": "zhōngyú", "english": "finally (zhōng = end, yú = at)", "chinese": "终于" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "kàn dào ", "normalizedPinyin": "kàndào", "english": "saw", "chinese": "看到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "càiyuán ", "normalizedPinyin": "càiyuán", "english": "vegetable garden", "chinese": "菜园" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "mén", "normalizedPinyin": "mén", "english": "gate", "chinese": "门" },
+        { "displayPinyin": "！", "normalizedPinyin": "", "english": "!", "chinese": "！" }
+      ]
+    },
+    {
+      "chineseText": "他从门下面钻了出去。",
+      "englishTranslation": "He squeezed out under the gate.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "cóng ", "normalizedPinyin": "cóng", "english": "from", "chinese": "从" },
+        { "displayPinyin": "mén ", "normalizedPinyin": "mén", "english": "gate", "chinese": "门" },
+        { "displayPinyin": "xiàmiàn ", "normalizedPinyin": "xiàmiàn", "english": "under; below", "chinese": "下面" },
+        { "displayPinyin": "zuān ", "normalizedPinyin": "zuān", "english": "squeezed through; crawled through", "chinese": "钻" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "chūqù", "normalizedPinyin": "chūqù", "english": "out (chū = exit, qù = go)", "chinese": "出去" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他一直跑，跑回了家。",
+      "englishTranslation": "He kept running, all the way home.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "yīzhí ", "normalizedPinyin": "yīzhí", "english": "continuously; all the way (yī = one, zhí = straight)", "chinese": "一直" },
+        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "pǎo huí ", "normalizedPinyin": "pǎohuí", "english": "ran back (pǎo = run, huí = return)", "chinese": "跑回" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "兔妈妈问他：\u201c你的外套和鞋子呢？\u201d",
+      "englishTranslation": "Mother Rabbit asked him: \"Where are your jacket and shoes?\"",
+      "words": [
+        { "displayPinyin": "Tù ", "normalizedPinyin": "tù", "english": "rabbit", "chinese": "兔" },
+        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
+        { "displayPinyin": "wèn ", "normalizedPinyin": "wèn", "english": "asked", "chinese": "问" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
+        { "displayPinyin": "Nǐ ", "normalizedPinyin": "nǐ", "english": "your", "chinese": "你" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "wàitào ", "normalizedPinyin": "wàitào", "english": "jacket", "chinese": "外套" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "xiézi ", "normalizedPinyin": "xiézi", "english": "shoes", "chinese": "鞋子" },
+        { "displayPinyin": "ne", "normalizedPinyin": "ne", "english": "(question particle; 'what about...?')", "chinese": "呢" },
+        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+      ]
+    },
+    {
+      "chineseText": "那天晚上，兔妈妈给彼得喝了热茶，让他去睡觉。",
+      "englishTranslation": "That evening, Mother Rabbit gave Peter hot tea and told him to go to sleep.",
+      "words": [
+        { "displayPinyin": "Nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "wǎnshàng", "normalizedPinyin": "wǎnshàng", "english": "evening (wǎn = late, shàng = on)", "chinese": "晚上" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tù ", "normalizedPinyin": "tù", "english": "rabbit", "chinese": "兔" },
+        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
+        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "gave", "chinese": "给" },
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "hē ", "normalizedPinyin": "hē", "english": "drink", "chinese": "喝" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "rè ", "normalizedPinyin": "rè", "english": "hot", "chinese": "热" },
+        { "displayPinyin": "chá", "normalizedPinyin": "chá", "english": "tea", "chinese": "茶" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "told; made (someone do something)", "chinese": "让" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
+        { "displayPinyin": "shuìjiào", "normalizedPinyin": "shuìjiào", "english": "sleep (shuì = sleep, jiào = sleep)", "chinese": "睡觉" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小福、小毛和小白吃了面包、牛奶和黑莓。",
+      "englishTranslation": "Flopsy, Mopsy, and Cottontail ate bread, milk, and blackberries.",
+      "words": [
+        { "displayPinyin": "Xiǎo Fú", "normalizedPinyin": "xiǎofú", "english": "Flopsy", "chinese": "小福" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "Xiǎo Máo ", "normalizedPinyin": "xiǎomáo", "english": "Mopsy", "chinese": "小毛" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "Xiǎo Bái ", "normalizedPinyin": "xiǎobái", "english": "Cottontail", "chinese": "小白" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "ate", "chinese": "吃" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "miànbāo", "normalizedPinyin": "miànbāo", "english": "bread (miàn = flour, bāo = bun)", "chinese": "面包" },
+        { "displayPinyin": "、", "normalizedPinyin": "", "english": ",", "chinese": "、" },
+        { "displayPinyin": "niúnǎi ", "normalizedPinyin": "niúnǎi", "english": "milk (niú = cow, nǎi = milk)", "chinese": "牛奶" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "hēiméi", "normalizedPinyin": "hēiméi", "english": "blackberries", "chinese": "黑莓" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "但是彼得什么都没吃，因为他的肚子还不舒服。",
+      "englishTranslation": "But Peter didn't eat anything, because his stomach still didn't feel well.",
+      "words": [
+        { "displayPinyin": "Dànshì ", "normalizedPinyin": "dànshì", "english": "but", "chinese": "但是" },
+        { "displayPinyin": "Bǐdé ", "normalizedPinyin": "bǐdé", "english": "Peter", "chinese": "彼得" },
+        { "displayPinyin": "shénme ", "normalizedPinyin": "shénme", "english": "anything (what)", "chinese": "什么" },
+        { "displayPinyin": "dōu ", "normalizedPinyin": "dōu", "english": "all (with 什么: nothing at all)", "chinese": "都" },
+        { "displayPinyin": "méi ", "normalizedPinyin": "méi", "english": "not; didn't", "chinese": "没" },
+        { "displayPinyin": "chī", "normalizedPinyin": "chī", "english": "eat", "chinese": "吃" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yīnwèi ", "normalizedPinyin": "yīnwèi", "english": "because (yīn = cause, wèi = for)", "chinese": "因为" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "his", "chinese": "他" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "dùzi ", "normalizedPinyin": "dùzi", "english": "stomach", "chinese": "肚子" },
+        { "displayPinyin": "hái ", "normalizedPinyin": "hái", "english": "still", "chinese": "还" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "shūfu", "normalizedPinyin": "shūfu", "english": "comfortable", "chinese": "舒服" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}

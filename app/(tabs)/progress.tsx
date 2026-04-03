@@ -132,9 +132,9 @@ export default function ProgressScreen() {
                             ]}
                           />
                         </View>
-                        {labelIndices.has(i) && (
-                          <Text style={styles.xLabel}>{formatDateLabel(days[i])}</Text>
-                        )}
+                        <Text style={[styles.xLabel, !labelIndices.has(i) && styles.xLabelHidden]}>
+                          {labelIndices.has(i) ? formatDateLabel(days[i]) : ' '}
+                        </Text>
                       </View>
                     );
                   })}
@@ -252,7 +252,11 @@ const styles = StyleSheet.create({
   },
   xLabel: {
     fontSize: 9,
+    height: 30,
     color: Colors.textSecondary,
     marginTop: 4,
+  },
+  xLabelHidden: {
+    opacity: 0,
   },
 });
