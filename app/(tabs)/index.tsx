@@ -17,7 +17,7 @@ export default function HomeScreen() {
   }
 
   return (
-    <View style={styles.container} edges={['bottom']}>
+    <View style={styles.container}>
       <FlatList
         data={stories}
         keyExtractor={(item) => item.id}
