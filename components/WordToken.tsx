@@ -8,9 +8,10 @@ import { Word } from '@/types/story';
 interface WordTokenProps {
   word: Word;
   onPress: (word: Word) => void;
+  isFamiliar?: boolean;
 }
 
-export default function WordToken({ word, onPress }: WordTokenProps) {
+export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps) {
   const { settings } = useSettings();
   const { getWordStatus } = useWordStore();
   const isPunctuation = word.normalizedPinyin === '';
@@ -29,7 +30,7 @@ export default function WordToken({ word, onPress }: WordTokenProps) {
     : status === 'new'
       ? Colors.wordNewText
       : status === 'seen'
-        ? Colors.wordSeenText
+        ? (isFamiliar ? Colors.wordFamiliarText : Colors.wordSeenText)
         : Colors.text;
 
   const handlePress = () => {

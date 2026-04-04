@@ -7,12 +7,14 @@ interface Settings {
   ttsVoiceIdentifier: string | null;
   sentencePlaybackRate: number;
   sentenceFontSize: number;
+  familiarThreshold: number;
 }
 
 const defaults: Settings = {
   ttsVoiceIdentifier: null,
   sentencePlaybackRate: 0.3,
   sentenceFontSize: 18,
+  familiarThreshold: 5,
 };
 
 interface SettingsContextValue {

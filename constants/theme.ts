@@ -11,6 +11,7 @@ export const Colors = {
   wordSeen: '#F5C842',
   wordNewText: '#FFFFFF',
   wordSeenText: '#1A1A1A',
+  wordFamiliarText: '#2E7D32',
   translationBg: '#F0EDE5',
   accent: '#E74C3C',
 };

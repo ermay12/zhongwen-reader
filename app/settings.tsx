@@ -28,6 +28,10 @@ const FONT_MIN = 12;
 const FONT_MAX = 32;
 const FONT_STEP = 2;
 
+const FAMILIAR_MIN = 0;
+const FAMILIAR_MAX = 20;
+const FAMILIAR_STEP = 1;
+
 function roundRate(value: number): number {
   return Math.round(value * 100) / 100;
 }
@@ -203,6 +207,64 @@ export default function SettingsScreen() {
         </View>
       </View>
 
+      {/* Familiar Word Threshold */}
+      <Text style={styles.sectionHeader}>Familiar Word Threshold</Text>
+      <View style={styles.card}>
+        <View style={styles.stepperRow}>
+          <Pressable
+            onPress={() => {
+              const next = settings.familiarThreshold - FAMILIAR_STEP;
+              if (next >= FAMILIAR_MIN) setSetting('familiarThreshold', next);
+            }}
+            disabled={settings.familiarThreshold <= FAMILIAR_MIN}
+            style={({ pressed }) => [
+              styles.stepperButton,
+              pressed && styles.stepperPressed,
+              settings.familiarThreshold <= FAMILIAR_MIN && styles.stepperDisabled,
+            ]}
+          >
+            <Ionicons
+              name="remove"
+              size={20}
+              color={settings.familiarThreshold <= FAMILIAR_MIN ? Colors.border : Colors.primary}
+            />
+          </Pressable>
+
+          <View style={styles.stepperDisplay}>
+            <Text style={styles.stepperValue}>
+              {settings.familiarThreshold === 0 ? 'Off' : settings.familiarThreshold}
+            </Text>
+            <Text style={styles.stepperLabel}>
+              {settings.familiarThreshold === 0
+                ? 'Disabled'
+                : `sentence${settings.familiarThreshold === 1 ? '' : 's'} seen`}
+            </Text>
+          </View>
+
+          <Pressable
+            onPress={() => {
+              const next = settings.familiarThreshold + FAMILIAR_STEP;
+              if (next <= FAMILIAR_MAX) setSetting('familiarThreshold', next);
+            }}
+            disabled={settings.familiarThreshold >= FAMILIAR_MAX}
+            style={({ pressed }) => [
+              styles.stepperButton,
+              pressed && styles.stepperPressed,
+              settings.familiarThreshold >= FAMILIAR_MAX && styles.stepperDisabled,
+            ]}
+          >
+            <Ionicons
+              name="add"
+              size={20}
+              color={settings.familiarThreshold >= FAMILIAR_MAX ? Colors.border : Colors.primary}
+            />
+          </Pressable>
+        </View>
+        <Text style={styles.familiarHint}>
+          Learning words turn green after appearing in this many sentences
+        </Text>
+      </View>
+
       {/* Voice Selection */}
       <Text style={styles.sectionHeader}>Text-to-Speech Voice</Text>
       <View style={styles.card}>
@@ -337,6 +399,13 @@ const styles = StyleSheet.create({
   stepperPreview: {
     color: Colors.text,
     marginTop: 4,
+  },
+  familiarHint: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    paddingHorizontal: 16,
+    paddingBottom: 12,
   },
 
   // Collapsible voice header
