@@ -13,7 +13,11 @@ A Chinese language learning app built with Expo/React Native. Users learn by rea
 ```
 app/
   _layout.tsx              Root layout: wraps Stack in WordStoreProvider + StoryProgressProvider
-  index.tsx                Home screen: FlatList of story cards with progress
+  (tabs)/
+    _layout.tsx            Tab navigator: Stories, Vocab, Progress
+    index.tsx              Home screen: FlatList of story cards with progress
+    vocab.tsx              Vocab review: learning words sorted by frequency, expandable sentences
+    progress.tsx           Progress stats and daily chart
   story/[storyId].tsx      Story reader: horizontal FlatList pager, auto-TTS, word modal
 
 components/
@@ -46,6 +50,7 @@ data/
 - **Persistence keys**: `@zhongguo/seenWords`, `@zhongguo/learnedWords` (JSON arrays), `@zhongguo/storyProgress` (JSON object mapping storyId -> sentence index).
 - **TTS**: `expo-speech` with `language: 'zh-CN'`. Auto-plays on sentence swipe and word tap. Uses Chinese characters (not pinyin) for accurate pronunciation.
 - **Story paging**: Horizontal `FlatList` with `pagingEnabled` (not react-native-pager-view, for web compatibility).
+- **Vocab review**: Shows "learning" words (seen but not learned) from finished stories, sorted by frequency. Tapping a word expands to show all sentences it appears in, with highlighted pinyin, translations, and TTS. A story is "finished" when progress >= last sentence index.
 
 ## Adding Stories
 
