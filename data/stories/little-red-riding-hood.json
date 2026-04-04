@@ -7,425 +7,1794 @@
       "chineseText": "从前，有一个小女孩叫小红帽。",
       "englishTranslation": "Once upon a time, there was a little girl called Little Red Riding Hood.",
       "words": [
-        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time (cóng = from, qián = before)", "chinese": "从前" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
-        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
-        { "displayPinyin": "nǚhái ", "normalizedPinyin": "nǚhái", "english": "girl (nǚ = female, hái = child)", "chinese": "女孩" },
-        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "called", "chinese": "叫" },
-        { "displayPinyin": "Xiǎo Hóng Mào", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood (xiǎo = little, hóng = red, mào = hat)", "chinese": "小红帽" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Cóngqián",
+          "normalizedPinyin": "cóngqián",
+          "english": "once upon a time (cóng = from, qián = before)",
+          "chinese": "从前"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "little",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "nǚhái ",
+          "normalizedPinyin": "nǚhái",
+          "english": "girl (nǚ = female, hái = child)",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "called",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Xiǎo Hóng Mào",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood (xiǎo = little, hóng = red, mào = hat)",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "她总是戴着一顶红色的帽子。",
       "englishTranslation": "She always wore a red hat.",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
-        { "displayPinyin": "zǒngshì ", "normalizedPinyin": "zǒngshì", "english": "always (zǒng = always, shì = is)", "chinese": "总是" },
-        { "displayPinyin": "dài ", "normalizedPinyin": "dài", "english": "to wear (hats, glasses, accessories)", "chinese": "戴" },
-        { "displayPinyin": "zhe ", "normalizedPinyin": "zhe", "english": "(ongoing state marker)", "chinese": "着" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "dǐng ", "normalizedPinyin": "dǐng", "english": "(measure word for hats)", "chinese": "顶" },
-        { "displayPinyin": "hóngsè ", "normalizedPinyin": "hóngsè", "english": "red (hóng = red, sè = color)", "chinese": "红色" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to noun)", "chinese": "的" },
-        { "displayPinyin": "màozi", "normalizedPinyin": "màozi", "english": "hat (mào = hat, zi = suffix)", "chinese": "帽子" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "zǒngshì ",
+          "normalizedPinyin": "zǒngshì",
+          "english": "always (zǒng = always, shì = is)",
+          "chinese": "总是"
+        },
+        {
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "to wear (hats, glasses, accessories)",
+          "chinese": "戴"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(ongoing state marker)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "dǐng ",
+          "normalizedPinyin": "dǐng",
+          "english": "(measure word for hats)",
+          "chinese": "顶"
+        },
+        {
+          "displayPinyin": "hóngsè ",
+          "normalizedPinyin": "hóngsè",
+          "english": "red (hóng = red, sè = color)",
+          "chinese": "红色"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle; links adjective to noun)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "màozi",
+          "normalizedPinyin": "màozi",
+          "english": "hat (mào = hat, zi = suffix)",
+          "chinese": "帽子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "有一天，妈妈告诉她奶奶生病了。",
       "englishTranslation": "One day, Mom told her that grandma was sick.",
       "words": [
-        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "tiān", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mom", "chinese": "妈妈" },
-        { "displayPinyin": "gàosu ", "normalizedPinyin": "gàosu", "english": "told (gào = tell, su = inform)", "chinese": "告诉" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "shēngbìng ", "normalizedPinyin": "shēngbìng", "english": "got sick (shēng = grow, bìng = illness)", "chinese": "生病" },
-        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "tiān",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "māma ",
+          "normalizedPinyin": "māma",
+          "english": "mom",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "gàosu ",
+          "normalizedPinyin": "gàosu",
+          "english": "told (gào = tell, su = inform)",
+          "chinese": "告诉"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "shēngbìng ",
+          "normalizedPinyin": "shēngbìng",
+          "english": "got sick (shēng = grow, bìng = illness)",
+          "chinese": "生病"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "妈妈让她带一些吃的去看奶奶。",
       "englishTranslation": "Mom asked her to bring some food to visit grandma.",
       "words": [
-        { "displayPinyin": "Māma ", "normalizedPinyin": "māma", "english": "mom", "chinese": "妈妈" },
-        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "asked; had (someone do something)", "chinese": "让" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
-        { "displayPinyin": "dài ", "normalizedPinyin": "dài", "english": "to bring; to carry", "chinese": "带" },
-        { "displayPinyin": "yīxiē ", "normalizedPinyin": "yīxiē", "english": "some (yī = one, xiē = some)", "chinese": "一些" },
-        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "eat", "chinese": "吃" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(turns verb into noun: 'things to eat')", "chinese": "的" },
-        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
-        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "to visit; to see", "chinese": "看" },
-        { "displayPinyin": "nǎinai", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Māma ",
+          "normalizedPinyin": "māma",
+          "english": "mom",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "asked; had (someone do something)",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "to bring; to carry",
+          "chinese": "带"
+        },
+        {
+          "displayPinyin": "yīxiē ",
+          "normalizedPinyin": "yīxiē",
+          "english": "some (yī = one, xiē = some)",
+          "chinese": "一些"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(turns verb into noun: 'things to eat')",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "to visit; to see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "nǎinai",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "妈妈说：\u201c路上小心，不要跟陌生人说话。\u201d",
+      "chineseText": "妈妈说：“路上小心，不要跟陌生人说话。”",
       "englishTranslation": "Mom said: \"Be careful on the road, don't talk to strangers.\"",
       "words": [
-        { "displayPinyin": "Māma ", "normalizedPinyin": "māma", "english": "mom", "chinese": "妈妈" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Lù ", "normalizedPinyin": "lù", "english": "road", "chinese": "路" },
-        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on (direction word)", "chinese": "上" },
-        { "displayPinyin": "xiǎoxīn", "normalizedPinyin": "xiǎoxīn", "english": "be careful (xiǎo = small, xīn = heart)", "chinese": "小心" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "bùyào ", "normalizedPinyin": "bùyào", "english": "don't; must not (bù = not, yào = want)", "chinese": "不要" },
-        { "displayPinyin": "gēn ", "normalizedPinyin": "gēn", "english": "with", "chinese": "跟" },
-        { "displayPinyin": "mòshēngrén ", "normalizedPinyin": "mòshēngrén", "english": "stranger (mò = unfamiliar, shēng = unknown, rén = person)", "chinese": "陌生人" },
-        { "displayPinyin": "shuōhuà", "normalizedPinyin": "shuōhuà", "english": "talk; speak (shuō = say, huà = words)", "chinese": "说话" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Māma ",
+          "normalizedPinyin": "māma",
+          "english": "mom",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Lù ",
+          "normalizedPinyin": "lù",
+          "english": "road",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "on (direction word)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "xiǎoxīn",
+          "normalizedPinyin": "xiǎoxīn",
+          "english": "be careful (xiǎo = small, xīn = heart)",
+          "chinese": "小心"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bùyào ",
+          "normalizedPinyin": "bùyào",
+          "english": "don't; must not (bù = not, yào = want)",
+          "chinese": "不要"
+        },
+        {
+          "displayPinyin": "gēn ",
+          "normalizedPinyin": "gēn",
+          "english": "with",
+          "chinese": "跟"
+        },
+        {
+          "displayPinyin": "mòshēngrén ",
+          "normalizedPinyin": "mòshēngrén",
+          "english": "stranger (mò = unfamiliar, shēng = unknown, rén = person)",
+          "chinese": "陌生人"
+        },
+        {
+          "displayPinyin": "shuōhuà",
+          "normalizedPinyin": "shuōhuà",
+          "english": "talk; speak (shuō = say, huà = words)",
+          "chinese": "说话"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     },
     {
-      "chineseText": "小红帽说：\u201c好的，妈妈！\u201d",
+      "chineseText": "小红帽说：“好的，妈妈！”",
       "englishTranslation": "Little Red Riding Hood said: \"OK, Mom!\"",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Hǎo ", "normalizedPinyin": "hǎo", "english": "good; OK", "chinese": "好" },
-        { "displayPinyin": "de", "normalizedPinyin": "de", "english": "(affirmative particle)", "chinese": "的" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "māma", "normalizedPinyin": "māma", "english": "mom", "chinese": "妈妈" },
-        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "good; OK",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(affirmative particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "māma",
+          "normalizedPinyin": "māma",
+          "english": "mom",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
       ]
     },
     {
       "chineseText": "小红帽走进了森林。",
       "englishTranslation": "Little Red Riding Hood walked into the forest.",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "zǒujìn ", "normalizedPinyin": "zǒujìn", "english": "walked into (zǒu = walk, jìn = enter)", "chinese": "走进" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "sēnlín", "normalizedPinyin": "sēnlín", "english": "forest (sēn = forest, lín = woods)", "chinese": "森林" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "zǒujìn ",
+          "normalizedPinyin": "zǒujìn",
+          "english": "walked into (zǒu = walk, jìn = enter)",
+          "chinese": "走进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "sēnlín",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest (sēn = forest, lín = woods)",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "在森林里，她遇到了一只大灰狼。",
       "englishTranslation": "In the forest, she met a big gray wolf.",
       "words": [
-        { "displayPinyin": "Zài ", "normalizedPinyin": "zài", "english": "in/at (indicates location)", "chinese": "在" },
-        { "displayPinyin": "sēnlín ", "normalizedPinyin": "sēnlín", "english": "forest", "chinese": "森林" },
-        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
-        { "displayPinyin": "yùdào ", "normalizedPinyin": "yùdào", "english": "met; encountered (yù = encounter, dào = reach)", "chinese": "遇到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
-        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng", "normalizedPinyin": "huīláng", "english": "gray wolf (huī = gray, láng = wolf)", "chinese": "灰狼" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Zài ",
+          "normalizedPinyin": "zài",
+          "english": "in/at (indicates location)",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yùdào ",
+          "normalizedPinyin": "yùdào",
+          "english": "met; encountered (yù = encounter, dào = reach)",
+          "chinese": "遇到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "zhī ",
+          "normalizedPinyin": "zhī",
+          "english": "(measure word for animals)",
+          "chinese": "只"
+        },
+        {
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf (huī = gray, láng = wolf)",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "大灰狼问她：\u201c小女孩，你去哪里？\u201d",
+      "chineseText": "大灰狼问她：“小女孩，你去哪里？”",
       "englishTranslation": "The wolf asked her: \"Little girl, where are you going?\"",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "wèn ", "normalizedPinyin": "wèn", "english": "asked", "chinese": "问" },
-        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
-        { "displayPinyin": "nǚhái", "normalizedPinyin": "nǚhái", "english": "girl", "chinese": "女孩" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
-        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
-        { "displayPinyin": "nǎlǐ", "normalizedPinyin": "nǎlǐ", "english": "where (nǎ = which, lǐ = place)", "chinese": "哪里" },
-        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "wèn ",
+          "normalizedPinyin": "wèn",
+          "english": "asked",
+          "chinese": "问"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "little",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "nǚhái",
+          "normalizedPinyin": "nǚhái",
+          "english": "girl",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "nǎlǐ",
+          "normalizedPinyin": "nǎlǐ",
+          "english": "where (nǎ = which, lǐ = place)",
+          "chinese": "哪里"
+        },
+        {
+          "displayPinyin": "？”",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？”"
+        }
       ]
     },
     {
-      "chineseText": "小红帽说：\u201c我去看奶奶，她生病了。\u201d",
+      "chineseText": "小红帽说：“我去看奶奶，她生病了。”",
       "englishTranslation": "Little Red Riding Hood said: \"I'm going to see grandma, she's sick.\"",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
-        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
-        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "visit; see", "chinese": "看" },
-        { "displayPinyin": "nǎinai", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
-        { "displayPinyin": "shēngbìng ", "normalizedPinyin": "shēngbìng", "english": "got sick", "chinese": "生病" },
-        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "visit; see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "nǎinai",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shēngbìng ",
+          "normalizedPinyin": "shēngbìng",
+          "english": "got sick",
+          "chinese": "生病"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     },
     {
-      "chineseText": "大灰狼心里想：\u201c我可以先去奶奶家。\u201d",
+      "chineseText": "大灰狼心里想：“我可以先去奶奶家。”",
       "englishTranslation": "The wolf thought to himself: \"I can go to grandma's house first.\"",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "xīnlǐ ", "normalizedPinyin": "xīnlǐ", "english": "in one's heart; to oneself (xīn = heart, lǐ = inside)", "chinese": "心里" },
-        { "displayPinyin": "xiǎng", "normalizedPinyin": "xiǎng", "english": "thought", "chinese": "想" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
-        { "displayPinyin": "kěyǐ ", "normalizedPinyin": "kěyǐ", "english": "can", "chinese": "可以" },
-        { "displayPinyin": "xiān ", "normalizedPinyin": "xiān", "english": "first", "chinese": "先" },
-        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go to", "chinese": "去" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma's", "chinese": "奶奶" },
-        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home; house", "chinese": "家" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "xīnlǐ ",
+          "normalizedPinyin": "xīnlǐ",
+          "english": "in one's heart; to oneself (xīn = heart, lǐ = inside)",
+          "chinese": "心里"
+        },
+        {
+          "displayPinyin": "xiǎng",
+          "normalizedPinyin": "xiǎng",
+          "english": "thought",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "kěyǐ ",
+          "normalizedPinyin": "kěyǐ",
+          "english": "can",
+          "chinese": "可以"
+        },
+        {
+          "displayPinyin": "xiān ",
+          "normalizedPinyin": "xiān",
+          "english": "first",
+          "chinese": "先"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go to",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma's",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home; house",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     },
     {
       "chineseText": "大灰狼跑得很快，先到了奶奶家。",
       "englishTranslation": "The wolf ran very fast and arrived at grandma's house first.",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking verb to its degree)", "chinese": "得" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "kuài", "normalizedPinyin": "kuài", "english": "fast", "chinese": "快" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "xiān ", "normalizedPinyin": "xiān", "english": "first", "chinese": "先" },
-        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "arrived at", "chinese": "到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma's", "chinese": "奶奶" },
-        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home; house", "chinese": "家" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(particle linking verb to its degree)",
+          "chinese": "得"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "kuài",
+          "normalizedPinyin": "kuài",
+          "english": "fast",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "xiān ",
+          "normalizedPinyin": "xiān",
+          "english": "first",
+          "chinese": "先"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrived at",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma's",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home; house",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "他把奶奶藏在柜子里，穿上了奶奶的衣服。",
       "englishTranslation": "He hid grandma in the closet and put on her clothes.",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker; moves object before verb)", "chinese": "把" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "cáng ", "normalizedPinyin": "cáng", "english": "hid", "chinese": "藏" },
-        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in/at", "chinese": "在" },
-        { "displayPinyin": "guìzi ", "normalizedPinyin": "guìzi", "english": "closet; cabinet (guì = cabinet, zi = suffix)", "chinese": "柜子" },
-        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "chuānshàng ", "normalizedPinyin": "chuānshàng", "english": "put on (chuān = wear, shàng = up/on)", "chinese": "穿上" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma's", "chinese": "奶奶" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
-        { "displayPinyin": "yīfu", "normalizedPinyin": "yīfu", "english": "clothes", "chinese": "衣服" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker; moves object before verb)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "cáng ",
+          "normalizedPinyin": "cáng",
+          "english": "hid",
+          "chinese": "藏"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "in/at",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "guìzi ",
+          "normalizedPinyin": "guìzi",
+          "english": "closet; cabinet (guì = cabinet, zi = suffix)",
+          "chinese": "柜子"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "chuānshàng ",
+          "normalizedPinyin": "chuānshàng",
+          "english": "put on (chuān = wear, shàng = up/on)",
+          "chinese": "穿上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma's",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possessive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yīfu",
+          "normalizedPinyin": "yīfu",
+          "english": "clothes",
+          "chinese": "衣服"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "然后他躺在床上，等小红帽来。",
       "englishTranslation": "Then he lay on the bed, waiting for Little Red Riding Hood.",
       "words": [
-        { "displayPinyin": "Ránhòu ", "normalizedPinyin": "ránhòu", "english": "then; after that (rán = so, hòu = after)", "chinese": "然后" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "tǎng ", "normalizedPinyin": "tǎng", "english": "lay down", "chinese": "躺" },
-        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "on/at", "chinese": "在" },
-        { "displayPinyin": "chuáng ", "normalizedPinyin": "chuáng", "english": "bed", "chinese": "床" },
-        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on (direction word)", "chinese": "上" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "děng ", "normalizedPinyin": "děng", "english": "waited for", "chinese": "等" },
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "lái", "normalizedPinyin": "lái", "english": "to come", "chinese": "来" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Ránhòu ",
+          "normalizedPinyin": "ránhòu",
+          "english": "then; after that (rán = so, hòu = after)",
+          "chinese": "然后"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "tǎng ",
+          "normalizedPinyin": "tǎng",
+          "english": "lay down",
+          "chinese": "躺"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "on/at",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "chuáng ",
+          "normalizedPinyin": "chuáng",
+          "english": "bed",
+          "chinese": "床"
+        },
+        {
+          "displayPinyin": "shàng",
+          "normalizedPinyin": "shàng",
+          "english": "on (direction word)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "děng ",
+          "normalizedPinyin": "děng",
+          "english": "waited for",
+          "chinese": "等"
+        },
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "to come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "小红帽到了奶奶家，走进了房间。",
       "englishTranslation": "Little Red Riding Hood arrived at grandma's house and walked into the room.",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "arrived at", "chinese": "到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "nǎinai ", "normalizedPinyin": "nǎinai", "english": "grandma's", "chinese": "奶奶" },
-        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home; house", "chinese": "家" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "zǒujìn ", "normalizedPinyin": "zǒujìn", "english": "walked into", "chinese": "走进" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "fángjiān", "normalizedPinyin": "fángjiān", "english": "room (fáng = house, jiān = room/space)", "chinese": "房间" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrived at",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nǎinai ",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma's",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home; house",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zǒujìn ",
+          "normalizedPinyin": "zǒujìn",
+          "english": "walked into",
+          "chinese": "走进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "fángjiān",
+          "normalizedPinyin": "fángjiān",
+          "english": "room (fáng = house, jiān = room/space)",
+          "chinese": "房间"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "她说：\u201c奶奶，你的眼睛怎么这么大？\u201d",
+      "chineseText": "她说：“奶奶，你的眼睛怎么这么大？”",
       "englishTranslation": "She said: \"Grandma, why are your eyes so big?\"",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Nǎinai", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "your", "chinese": "你" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
-        { "displayPinyin": "yǎnjing ", "normalizedPinyin": "yǎnjing", "english": "eyes (yǎn = eye, jing = eyeball)", "chinese": "眼睛" },
-        { "displayPinyin": "zěnme ", "normalizedPinyin": "zěnme", "english": "how; why", "chinese": "怎么" },
-        { "displayPinyin": "zhème ", "normalizedPinyin": "zhème", "english": "so; this (indicates degree)", "chinese": "这么" },
-        { "displayPinyin": "dà", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Nǎinai",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "your",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possessive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yǎnjing ",
+          "normalizedPinyin": "yǎnjing",
+          "english": "eyes (yǎn = eye, jing = eyeball)",
+          "chinese": "眼睛"
+        },
+        {
+          "displayPinyin": "zěnme ",
+          "normalizedPinyin": "zěnme",
+          "english": "how; why",
+          "chinese": "怎么"
+        },
+        {
+          "displayPinyin": "zhème ",
+          "normalizedPinyin": "zhème",
+          "english": "so; this (indicates degree)",
+          "chinese": "这么"
+        },
+        {
+          "displayPinyin": "dà",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "？”",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？”"
+        }
       ]
     },
     {
-      "chineseText": "大灰狼说：\u201c为了更好地看你呀！\u201d",
+      "chineseText": "大灰狼说：“为了更好地看你呀！”",
       "englishTranslation": "The wolf said: \"To see you better!\"",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wèile ", "normalizedPinyin": "wèile", "english": "in order to (wèi = for, le = particle)", "chinese": "为了" },
-        { "displayPinyin": "gèng ", "normalizedPinyin": "gèng", "english": "even more", "chinese": "更" },
-        { "displayPinyin": "hǎo ", "normalizedPinyin": "hǎo", "english": "well", "chinese": "好" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking adverb to verb)", "chinese": "地" },
-        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "to see", "chinese": "看" },
-        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
-        { "displayPinyin": "ya", "normalizedPinyin": "ya", "english": "(exclamatory particle; adds warmth)", "chinese": "呀" },
-        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wèile ",
+          "normalizedPinyin": "wèile",
+          "english": "in order to (wèi = for, le = particle)",
+          "chinese": "为了"
+        },
+        {
+          "displayPinyin": "gèng ",
+          "normalizedPinyin": "gèng",
+          "english": "even more",
+          "chinese": "更"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "well",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(particle linking adverb to verb)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "to see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "ya",
+          "normalizedPinyin": "ya",
+          "english": "(exclamatory particle; adds warmth)",
+          "chinese": "呀"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
       ]
     },
     {
-      "chineseText": "小红帽又问：\u201c你的耳朵怎么这么大？\u201d",
+      "chineseText": "小红帽又问：“你的耳朵怎么这么大？”",
       "englishTranslation": "Little Red Riding Hood asked again: \"Why are your ears so big?\"",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "again (indicates repetition)", "chinese": "又" },
-        { "displayPinyin": "wèn", "normalizedPinyin": "wèn", "english": "asked", "chinese": "问" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Nǐ ", "normalizedPinyin": "nǐ", "english": "your", "chinese": "你" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
-        { "displayPinyin": "ěrduo ", "normalizedPinyin": "ěrduo", "english": "ears (ěr = ear, duo = suffix)", "chinese": "耳朵" },
-        { "displayPinyin": "zěnme ", "normalizedPinyin": "zěnme", "english": "how; why", "chinese": "怎么" },
-        { "displayPinyin": "zhème ", "normalizedPinyin": "zhème", "english": "so; this", "chinese": "这么" },
-        { "displayPinyin": "dà", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again (indicates repetition)",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "wèn",
+          "normalizedPinyin": "wèn",
+          "english": "asked",
+          "chinese": "问"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "your",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possessive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "ěrduo ",
+          "normalizedPinyin": "ěrduo",
+          "english": "ears (ěr = ear, duo = suffix)",
+          "chinese": "耳朵"
+        },
+        {
+          "displayPinyin": "zěnme ",
+          "normalizedPinyin": "zěnme",
+          "english": "how; why",
+          "chinese": "怎么"
+        },
+        {
+          "displayPinyin": "zhème ",
+          "normalizedPinyin": "zhème",
+          "english": "so; this",
+          "chinese": "这么"
+        },
+        {
+          "displayPinyin": "dà",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "？”",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？”"
+        }
       ]
     },
     {
-      "chineseText": "大灰狼说：\u201c为了更好地听你说话呀！\u201d",
+      "chineseText": "大灰狼说：“为了更好地听你说话呀！”",
       "englishTranslation": "The wolf said: \"To hear you speak better!\"",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wèile ", "normalizedPinyin": "wèile", "english": "in order to", "chinese": "为了" },
-        { "displayPinyin": "gèng ", "normalizedPinyin": "gèng", "english": "even more", "chinese": "更" },
-        { "displayPinyin": "hǎo ", "normalizedPinyin": "hǎo", "english": "well", "chinese": "好" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(particle linking adverb to verb)", "chinese": "地" },
-        { "displayPinyin": "tīng ", "normalizedPinyin": "tīng", "english": "to hear", "chinese": "听" },
-        { "displayPinyin": "nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
-        { "displayPinyin": "shuōhuà ", "normalizedPinyin": "shuōhuà", "english": "speak; talk", "chinese": "说话" },
-        { "displayPinyin": "ya", "normalizedPinyin": "ya", "english": "(exclamatory particle)", "chinese": "呀" },
-        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wèile ",
+          "normalizedPinyin": "wèile",
+          "english": "in order to",
+          "chinese": "为了"
+        },
+        {
+          "displayPinyin": "gèng ",
+          "normalizedPinyin": "gèng",
+          "english": "even more",
+          "chinese": "更"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "well",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(particle linking adverb to verb)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "tīng ",
+          "normalizedPinyin": "tīng",
+          "english": "to hear",
+          "chinese": "听"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "shuōhuà ",
+          "normalizedPinyin": "shuōhuà",
+          "english": "speak; talk",
+          "chinese": "说话"
+        },
+        {
+          "displayPinyin": "ya",
+          "normalizedPinyin": "ya",
+          "english": "(exclamatory particle)",
+          "chinese": "呀"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
       ]
     },
     {
-      "chineseText": "小红帽又问：\u201c你的嘴巴怎么这么大？\u201d",
+      "chineseText": "小红帽又问：“你的嘴巴怎么这么大？”",
       "englishTranslation": "Little Red Riding Hood asked again: \"Why is your mouth so big?\"",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "yòu ", "normalizedPinyin": "yòu", "english": "again", "chinese": "又" },
-        { "displayPinyin": "wèn", "normalizedPinyin": "wèn", "english": "asked", "chinese": "问" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Nǐ ", "normalizedPinyin": "nǐ", "english": "your", "chinese": "你" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possessive particle)", "chinese": "的" },
-        { "displayPinyin": "zuǐba ", "normalizedPinyin": "zuǐba", "english": "mouth (zuǐ = mouth, ba = suffix)", "chinese": "嘴巴" },
-        { "displayPinyin": "zěnme ", "normalizedPinyin": "zěnme", "english": "how; why", "chinese": "怎么" },
-        { "displayPinyin": "zhème ", "normalizedPinyin": "zhème", "english": "so; this", "chinese": "这么" },
-        { "displayPinyin": "dà", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "wèn",
+          "normalizedPinyin": "wèn",
+          "english": "asked",
+          "chinese": "问"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "your",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possessive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "zuǐba ",
+          "normalizedPinyin": "zuǐba",
+          "english": "mouth (zuǐ = mouth, ba = suffix)",
+          "chinese": "嘴巴"
+        },
+        {
+          "displayPinyin": "zěnme ",
+          "normalizedPinyin": "zěnme",
+          "english": "how; why",
+          "chinese": "怎么"
+        },
+        {
+          "displayPinyin": "zhème ",
+          "normalizedPinyin": "zhème",
+          "english": "so; this",
+          "chinese": "这么"
+        },
+        {
+          "displayPinyin": "dà",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "？”",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？”"
+        }
       ]
     },
     {
-      "chineseText": "大灰狼大叫：\u201c为了吃掉你！\u201d",
+      "chineseText": "大灰狼大叫：“为了吃掉你！”",
       "englishTranslation": "The wolf shouted: \"To eat you up!\"",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "dàjiào", "normalizedPinyin": "dàjiào", "english": "shouted (dà = big, jiào = yell)", "chinese": "大叫" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wèile ", "normalizedPinyin": "wèile", "english": "in order to", "chinese": "为了" },
-        { "displayPinyin": "chīdiào ", "normalizedPinyin": "chīdiào", "english": "eat up (chī = eat, diào = away/gone)", "chinese": "吃掉" },
-        { "displayPinyin": "nǐ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
-        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "dàjiào",
+          "normalizedPinyin": "dàjiào",
+          "english": "shouted (dà = big, jiào = yell)",
+          "chinese": "大叫"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wèile ",
+          "normalizedPinyin": "wèile",
+          "english": "in order to",
+          "chinese": "为了"
+        },
+        {
+          "displayPinyin": "chīdiào ",
+          "normalizedPinyin": "chīdiào",
+          "english": "eat up (chī = eat, diào = away/gone)",
+          "chinese": "吃掉"
+        },
+        {
+          "displayPinyin": "nǐ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
       ]
     },
     {
       "chineseText": "大灰狼跳起来，抓住了小红帽。",
       "englishTranslation": "The wolf jumped up and grabbed Little Red Riding Hood.",
       "words": [
-        { "displayPinyin": "Dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng ", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "jumped", "chinese": "跳" },
-        { "displayPinyin": "qǐlái", "normalizedPinyin": "qǐlái", "english": "up (direction complement: upward motion)", "chinese": "起来" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "zhuāzhù ", "normalizedPinyin": "zhuāzhù", "english": "grabbed; caught (zhuā = grab, zhù = hold)", "chinese": "抓住" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "Xiǎo Hóng Mào", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng ",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "tiào qǐlái",
+          "normalizedPinyin": "tiàoqǐlái",
+          "english": "jumped up (tiào = jump, qǐlái = get up)",
+          "chinese": "跳起来"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zhuāzhù ",
+          "normalizedPinyin": "zhuāzhù",
+          "english": "grabbed; caught (zhuā = grab, zhù = hold)",
+          "chinese": "抓住"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "Xiǎo Hóng Mào",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "这时候，一个猎人听到了叫声，跑了进来。",
       "englishTranslation": "Just then, a hunter heard the shouts and ran in.",
       "words": [
-        { "displayPinyin": "Zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
-        { "displayPinyin": "shíhou", "normalizedPinyin": "shíhou", "english": "time; moment", "chinese": "时候" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
-        { "displayPinyin": "lièrén ", "normalizedPinyin": "lièrén", "english": "hunter (liè = hunt, rén = person)", "chinese": "猎人" },
-        { "displayPinyin": "tīngdào ", "normalizedPinyin": "tīngdào", "english": "heard (tīng = listen, dào = arrive/reach)", "chinese": "听到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "jiàoshēng", "normalizedPinyin": "jiàoshēng", "english": "shouts; cries (jiào = yell, shēng = sound)", "chinese": "叫声" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "jìnlái", "normalizedPinyin": "jìnlái", "english": "in; came in (jìn = enter, lái = come)", "chinese": "进来" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "shíhou",
+          "normalizedPinyin": "shíhou",
+          "english": "time; moment",
+          "chinese": "时候"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "lièrén ",
+          "normalizedPinyin": "lièrén",
+          "english": "hunter (liè = hunt, rén = person)",
+          "chinese": "猎人"
+        },
+        {
+          "displayPinyin": "tīngdào ",
+          "normalizedPinyin": "tīngdào",
+          "english": "heard (tīng = listen, dào = arrive/reach)",
+          "chinese": "听到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jiàoshēng",
+          "normalizedPinyin": "jiàoshēng",
+          "english": "shouts; cries (jiào = yell, shēng = sound)",
+          "chinese": "叫声"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jìnlái",
+          "normalizedPinyin": "jìnlái",
+          "english": "in; came in (jìn = enter, lái = come)",
+          "chinese": "进来"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "猎人赶走了大灰狼，救出了奶奶。",
       "englishTranslation": "The hunter chased away the wolf and rescued grandma.",
       "words": [
-        { "displayPinyin": "Lièrén ", "normalizedPinyin": "lièrén", "english": "hunter", "chinese": "猎人" },
-        { "displayPinyin": "gǎnzǒu ", "normalizedPinyin": "gǎnzǒu", "english": "chased away (gǎn = chase, zǒu = leave/go)", "chinese": "赶走" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "huīláng", "normalizedPinyin": "huīláng", "english": "gray wolf", "chinese": "灰狼" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "jiùchū ", "normalizedPinyin": "jiùchū", "english": "rescued (jiù = save, chū = out)", "chinese": "救出" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "nǎinai", "normalizedPinyin": "nǎinai", "english": "grandma", "chinese": "奶奶" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Lièrén ",
+          "normalizedPinyin": "lièrén",
+          "english": "hunter",
+          "chinese": "猎人"
+        },
+        {
+          "displayPinyin": "gǎnzǒu ",
+          "normalizedPinyin": "gǎnzǒu",
+          "english": "chased away (gǎn = chase, zǒu = leave/go)",
+          "chinese": "赶走"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "huīláng",
+          "normalizedPinyin": "huīláng",
+          "english": "gray wolf",
+          "chinese": "灰狼"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jiùchū ",
+          "normalizedPinyin": "jiùchū",
+          "english": "rescued (jiù = save, chū = out)",
+          "chinese": "救出"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nǎinai",
+          "normalizedPinyin": "nǎinai",
+          "english": "grandma",
+          "chinese": "奶奶"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "小红帽说：\u201c我以后再也不跟陌生人说话了。\u201d",
+      "chineseText": "小红帽说：“我以后再也不跟陌生人说话了。”",
       "englishTranslation": "Little Red Riding Hood said: \"I will never talk to strangers again.\"",
       "words": [
-        { "displayPinyin": "Xiǎo Hóng Mào ", "normalizedPinyin": "xiǎohóngmào", "english": "Little Red Riding Hood", "chinese": "小红帽" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "Wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
-        { "displayPinyin": "yǐhòu ", "normalizedPinyin": "yǐhòu", "english": "from now on; in the future (yǐ = with, hòu = after)", "chinese": "以后" },
-        { "displayPinyin": "zàiyě ", "normalizedPinyin": "zàiyě", "english": "never again (with 不, emphasizes 'never')", "chinese": "再也" },
-        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
-        { "displayPinyin": "gēn ", "normalizedPinyin": "gēn", "english": "with", "chinese": "跟" },
-        { "displayPinyin": "mòshēngrén ", "normalizedPinyin": "mòshēngrén", "english": "stranger", "chinese": "陌生人" },
-        { "displayPinyin": "shuōhuà ", "normalizedPinyin": "shuōhuà", "english": "talk", "chinese": "说话" },
-        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Xiǎo Hóng Mào ",
+          "normalizedPinyin": "xiǎohóngmào",
+          "english": "Little Red Riding Hood",
+          "chinese": "小红帽"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "Wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "yǐhòu ",
+          "normalizedPinyin": "yǐhòu",
+          "english": "from now on; in the future (yǐ = with, hòu = after)",
+          "chinese": "以后"
+        },
+        {
+          "displayPinyin": "zàiyě ",
+          "normalizedPinyin": "zàiyě",
+          "english": "never again (with 不, emphasizes 'never')",
+          "chinese": "再也"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "gēn ",
+          "normalizedPinyin": "gēn",
+          "english": "with",
+          "chinese": "跟"
+        },
+        {
+          "displayPinyin": "mòshēngrén ",
+          "normalizedPinyin": "mòshēngrén",
+          "english": "stranger",
+          "chinese": "陌生人"
+        },
+        {
+          "displayPinyin": "shuōhuà ",
+          "normalizedPinyin": "shuōhuà",
+          "english": "talk",
+          "chinese": "说话"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     }
   ]

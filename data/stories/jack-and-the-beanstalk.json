@@ -7,381 +7,1530 @@
       "chineseText": "从前，有一个男孩叫杰克。",
       "englishTranslation": "Once upon a time, there was a boy named Jack.",
       "words": [
-        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time", "chinese": "从前" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
-        { "displayPinyin": "nánhái ", "normalizedPinyin": "nánhái", "english": "boy (nán = male, hái = child)", "chinese": "男孩" },
-        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "named; called", "chinese": "叫" },
-        { "displayPinyin": "Jié Kè", "normalizedPinyin": "jiékè", "english": "Jack (transliterated name)", "chinese": "杰克" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Cóngqián",
+          "normalizedPinyin": "cóngqián",
+          "english": "once upon a time",
+          "chinese": "从前"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "nánhái ",
+          "normalizedPinyin": "nánhái",
+          "english": "boy (nán = male, hái = child)",
+          "chinese": "男孩"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "named; called",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Jié Kè",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack (transliterated name)",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "他和妈妈住在一起，他们很穷。",
       "englishTranslation": "He lived with his mother, and they were very poor.",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and; with", "chinese": "和" },
-        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
-        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "lived", "chinese": "住" },
-        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at (indicates location)", "chinese": "在" },
-        { "displayPinyin": "yīqǐ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "qióng", "normalizedPinyin": "qióng", "english": "poor", "chinese": "穷" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and; with",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "māma ",
+          "normalizedPinyin": "māma",
+          "english": "mama",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "zhù ",
+          "normalizedPinyin": "zhù",
+          "english": "lived",
+          "chinese": "住"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at (indicates location)",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "yīqǐ",
+          "normalizedPinyin": "yīqǐ",
+          "english": "together",
+          "chinese": "一起"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "qióng",
+          "normalizedPinyin": "qióng",
+          "english": "poor",
+          "chinese": "穷"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "他们只有一头老牛。",
       "englishTranslation": "They only had one old cow.",
       "words": [
-        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
-        { "displayPinyin": "zhǐ ", "normalizedPinyin": "zhǐ", "english": "only", "chinese": "只" },
-        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "had", "chinese": "有" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "tóu ", "normalizedPinyin": "tóu", "english": "(measure word for large animals)", "chinese": "头" },
-        { "displayPinyin": "lǎo ", "normalizedPinyin": "lǎo", "english": "old", "chinese": "老" },
-        { "displayPinyin": "niú", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zhǐyǒu ",
+          "normalizedPinyin": "zhǐyǒu",
+          "english": "only had (zhǐ = only, yǒu = have)",
+          "chinese": "只有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "tóu ",
+          "normalizedPinyin": "tóu",
+          "english": "(measure word for large animals)",
+          "chinese": "头"
+        },
+        {
+          "displayPinyin": "lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "niú",
+          "normalizedPinyin": "niú",
+          "english": "cow",
+          "chinese": "牛"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "妈妈说：\u201c去把牛卖了吧。\u201d",
+      "chineseText": "妈妈说：“去把牛卖了吧。”",
       "englishTranslation": "Mother said: \"Go sell the cow.\"",
       "words": [
-        { "displayPinyin": "Māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
-        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker; moves object before verb)", "chinese": "把" },
-        { "displayPinyin": "niú ", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
-        { "displayPinyin": "mài ", "normalizedPinyin": "mài", "english": "sell", "chinese": "卖" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "ba", "normalizedPinyin": "ba", "english": "(suggestion particle; softens a command)", "chinese": "吧" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Māma ",
+          "normalizedPinyin": "māma",
+          "english": "mama",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker; moves object before verb)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "niú ",
+          "normalizedPinyin": "niú",
+          "english": "cow",
+          "chinese": "牛"
+        },
+        {
+          "displayPinyin": "mài ",
+          "normalizedPinyin": "mài",
+          "english": "sell",
+          "chinese": "卖"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "ba",
+          "normalizedPinyin": "ba",
+          "english": "(suggestion particle; softens a command)",
+          "chinese": "吧"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     },
     {
       "chineseText": "在路上，杰克遇到了一个老人。",
       "englishTranslation": "On the road, Jack met an old man.",
       "words": [
-        { "displayPinyin": "Zài ", "normalizedPinyin": "zài", "english": "on; at", "chinese": "在" },
-        { "displayPinyin": "lù shàng", "normalizedPinyin": "lùshàng", "english": "on the road (lù = road, shàng = on)", "chinese": "路上" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "yù dào ", "normalizedPinyin": "yùdào", "english": "met (yù = encounter, dào = arrive)", "chinese": "遇到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
-        { "displayPinyin": "lǎo rén", "normalizedPinyin": "lǎorén", "english": "old man (lǎo = old, rén = person)", "chinese": "老人" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Zài ",
+          "normalizedPinyin": "zài",
+          "english": "on; at",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "lù shàng",
+          "normalizedPinyin": "lùshàng",
+          "english": "on the road (lù = road, shàng = on)",
+          "chinese": "路上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "yù dào ",
+          "normalizedPinyin": "yùdào",
+          "english": "met (yù = encounter, dào = arrive)",
+          "chinese": "遇到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "lǎo rén",
+          "normalizedPinyin": "lǎorén",
+          "english": "old man (lǎo = old, rén = person)",
+          "chinese": "老人"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "老人给了他五颗魔豆。",
       "englishTranslation": "The old man gave him five magic beans.",
       "words": [
-        { "displayPinyin": "Lǎo rén ", "normalizedPinyin": "lǎorén", "english": "old man", "chinese": "老人" },
-        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "gave", "chinese": "给" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
-        { "displayPinyin": "wǔ ", "normalizedPinyin": "wǔ", "english": "five", "chinese": "五" },
-        { "displayPinyin": "kē ", "normalizedPinyin": "kē", "english": "(measure word for small round things)", "chinese": "颗" },
-        { "displayPinyin": "mó dòu", "normalizedPinyin": "módòu", "english": "magic beans (mó = magic, dòu = bean)", "chinese": "魔豆" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Lǎo rén ",
+          "normalizedPinyin": "lǎorén",
+          "english": "old man",
+          "chinese": "老人"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "gave",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "him",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "wǔ ",
+          "normalizedPinyin": "wǔ",
+          "english": "five",
+          "chinese": "五"
+        },
+        {
+          "displayPinyin": "kē ",
+          "normalizedPinyin": "kē",
+          "english": "(measure word for small round things)",
+          "chinese": "颗"
+        },
+        {
+          "displayPinyin": "mó dòu",
+          "normalizedPinyin": "módòu",
+          "english": "magic beans (mó = magic, dòu = bean)",
+          "chinese": "魔豆"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "老人说：\u201c这些豆子是神奇的。\u201d",
+      "chineseText": "老人说：“这些豆子是神奇的。”",
       "englishTranslation": "The old man said: \"These beans are magical.\"",
       "words": [
-        { "displayPinyin": "Lǎo rén ", "normalizedPinyin": "lǎorén", "english": "old man", "chinese": "老人" },
-        { "displayPinyin": "shuō", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "zhè xiē ", "normalizedPinyin": "zhèxiē", "english": "these (zhè = this, xiē = some)", "chinese": "这些" },
-        { "displayPinyin": "dòuzi ", "normalizedPinyin": "dòuzi", "english": "beans (dòu = bean, zi = noun suffix)", "chinese": "豆子" },
-        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "are (linking verb)", "chinese": "是" },
-        { "displayPinyin": "shénqí ", "normalizedPinyin": "shénqí", "english": "magical (shén = spirit, qí = strange)", "chinese": "神奇" },
-        { "displayPinyin": "de", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
-        { "displayPinyin": "。\u201d", "normalizedPinyin": "", "english": ".", "chinese": "。\u201d" }
+        {
+          "displayPinyin": "Lǎo rén ",
+          "normalizedPinyin": "lǎorén",
+          "english": "old man",
+          "chinese": "老人"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "zhè xiē ",
+          "normalizedPinyin": "zhèxiē",
+          "english": "these (zhè = this, xiē = some)",
+          "chinese": "这些"
+        },
+        {
+          "displayPinyin": "dòuzi ",
+          "normalizedPinyin": "dòuzi",
+          "english": "beans (dòu = bean, zi = noun suffix)",
+          "chinese": "豆子"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "are (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "shénqí ",
+          "normalizedPinyin": "shénqí",
+          "english": "magical (shén = spirit, qí = strange)",
+          "chinese": "神奇"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
       ]
     },
     {
       "chineseText": "杰克用牛换了魔豆。",
       "englishTranslation": "Jack traded the cow for the magic beans.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used", "chinese": "用" },
-        { "displayPinyin": "niú ", "normalizedPinyin": "niú", "english": "cow", "chinese": "牛" },
-        { "displayPinyin": "huàn ", "normalizedPinyin": "huàn", "english": "traded; exchanged", "chinese": "换" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "mó dòu", "normalizedPinyin": "módòu", "english": "magic beans", "chinese": "魔豆" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "used",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "niú ",
+          "normalizedPinyin": "niú",
+          "english": "cow",
+          "chinese": "牛"
+        },
+        {
+          "displayPinyin": "huàn ",
+          "normalizedPinyin": "huàn",
+          "english": "traded; exchanged",
+          "chinese": "换"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "mó dòu",
+          "normalizedPinyin": "módòu",
+          "english": "magic beans",
+          "chinese": "魔豆"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "妈妈很生气，把魔豆扔出了窗户。",
       "englishTranslation": "Mother was very angry and threw the beans out the window.",
       "words": [
-        { "displayPinyin": "Māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "shēngqì", "normalizedPinyin": "shēngqì", "english": "angry (shēng = produce, qì = anger)", "chinese": "生气" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(object marker)", "chinese": "把" },
-        { "displayPinyin": "mó dòu ", "normalizedPinyin": "módòu", "english": "magic beans", "chinese": "魔豆" },
-        { "displayPinyin": "rēng chū ", "normalizedPinyin": "rēngchū", "english": "threw out (rēng = throw, chū = out)", "chinese": "扔出" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "chuānghu", "normalizedPinyin": "chuānghu", "english": "window", "chinese": "窗户" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Māma ",
+          "normalizedPinyin": "māma",
+          "english": "mama",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "shēngqì",
+          "normalizedPinyin": "shēngqì",
+          "english": "angry (shēng = produce, qì = anger)",
+          "chinese": "生气"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "mó dòu ",
+          "normalizedPinyin": "módòu",
+          "english": "magic beans",
+          "chinese": "魔豆"
+        },
+        {
+          "displayPinyin": "rēng chū ",
+          "normalizedPinyin": "rēngchū",
+          "english": "threw out (rēng = throw, chū = out)",
+          "chinese": "扔出"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "chuānghu",
+          "normalizedPinyin": "chuānghu",
+          "english": "window",
+          "chinese": "窗户"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "第二天早上，窗外长出了一棵巨大的豆茎。",
       "englishTranslation": "The next morning, a giant beanstalk had grown outside the window.",
       "words": [
-        { "displayPinyin": "Dì èr ", "normalizedPinyin": "dìèr", "english": "second", "chinese": "第二" },
-        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
-        { "displayPinyin": "zǎoshang", "normalizedPinyin": "zǎoshang", "english": "morning", "chinese": "早上" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "chuāng wài ", "normalizedPinyin": "chuāngwài", "english": "outside the window (chuāng = window, wài = outside)", "chinese": "窗外" },
-        { "displayPinyin": "zhǎng chū ", "normalizedPinyin": "zhǎngchū", "english": "grew out (zhǎng = grow, chū = out)", "chinese": "长出" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "kē ", "normalizedPinyin": "kē", "english": "(measure word for plants/trees)", "chinese": "棵" },
-        { "displayPinyin": "jùdà ", "normalizedPinyin": "jùdà", "english": "giant; huge (jù = enormous, dà = big)", "chinese": "巨大" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
-        { "displayPinyin": "dòu jīng", "normalizedPinyin": "dòujīng", "english": "beanstalk (dòu = bean, jīng = stalk)", "chinese": "豆茎" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Dì èr ",
+          "normalizedPinyin": "dìèr",
+          "english": "second",
+          "chinese": "第二"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "zǎoshang",
+          "normalizedPinyin": "zǎoshang",
+          "english": "morning",
+          "chinese": "早上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "chuāng wài ",
+          "normalizedPinyin": "chuāngwài",
+          "english": "outside the window (chuāng = window, wài = outside)",
+          "chinese": "窗外"
+        },
+        {
+          "displayPinyin": "zhǎng chū ",
+          "normalizedPinyin": "zhǎngchū",
+          "english": "grew out (zhǎng = grow, chū = out)",
+          "chinese": "长出"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "kē ",
+          "normalizedPinyin": "kē",
+          "english": "(measure word for plants/trees)",
+          "chinese": "棵"
+        },
+        {
+          "displayPinyin": "jùdà ",
+          "normalizedPinyin": "jùdà",
+          "english": "giant; huge (jù = enormous, dà = big)",
+          "chinese": "巨大"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "dòu jīng",
+          "normalizedPinyin": "dòujīng",
+          "english": "beanstalk (dòu = bean, jīng = stalk)",
+          "chinese": "豆茎"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "豆茎一直长到了天上。",
       "englishTranslation": "The beanstalk grew all the way up to the sky.",
       "words": [
-        { "displayPinyin": "Dòu jīng ", "normalizedPinyin": "dòujīng", "english": "beanstalk", "chinese": "豆茎" },
-        { "displayPinyin": "yīzhí ", "normalizedPinyin": "yīzhí", "english": "all the way; continuously", "chinese": "一直" },
-        { "displayPinyin": "zhǎng ", "normalizedPinyin": "zhǎng", "english": "grew", "chinese": "长" },
-        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "to; reached", "chinese": "到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "tiān shàng", "normalizedPinyin": "tiānshàng", "english": "the sky (tiān = sky, shàng = above)", "chinese": "天上" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Dòu jīng ",
+          "normalizedPinyin": "dòujīng",
+          "english": "beanstalk",
+          "chinese": "豆茎"
+        },
+        {
+          "displayPinyin": "yīzhí ",
+          "normalizedPinyin": "yīzhí",
+          "english": "all the way; continuously",
+          "chinese": "一直"
+        },
+        {
+          "displayPinyin": "zhǎng ",
+          "normalizedPinyin": "zhǎng",
+          "english": "grew",
+          "chinese": "长"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "to; reached",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "tiān shàng",
+          "normalizedPinyin": "tiānshàng",
+          "english": "the sky (tiān = sky, shàng = above)",
+          "chinese": "天上"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "杰克爬上了豆茎。",
       "englishTranslation": "Jack climbed up the beanstalk.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "pá shàng ", "normalizedPinyin": "páshàng", "english": "climbed up (pá = climb, shàng = up)", "chinese": "爬上" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "dòu jīng", "normalizedPinyin": "dòujīng", "english": "beanstalk", "chinese": "豆茎" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "pá shàng ",
+          "normalizedPinyin": "páshàng",
+          "english": "climbed up (pá = climb, shàng = up)",
+          "chinese": "爬上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "dòu jīng",
+          "normalizedPinyin": "dòujīng",
+          "english": "beanstalk",
+          "chinese": "豆茎"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "在天上，他看到了一座很大的城堡。",
       "englishTranslation": "In the sky, he saw a very big castle.",
       "words": [
-        { "displayPinyin": "Zài ", "normalizedPinyin": "zài", "english": "at; in", "chinese": "在" },
-        { "displayPinyin": "tiān shàng", "normalizedPinyin": "tiānshàng", "english": "the sky", "chinese": "天上" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "kàn dào ", "normalizedPinyin": "kàndào", "english": "saw (kàn = look, dào = arrive/result)", "chinese": "看到" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "(measure word for buildings)", "chinese": "座" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
-        { "displayPinyin": "chéngbǎo", "normalizedPinyin": "chéngbǎo", "english": "castle (chéng = city, bǎo = fortress)", "chinese": "城堡" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Zài ",
+          "normalizedPinyin": "zài",
+          "english": "at; in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "tiān shàng",
+          "normalizedPinyin": "tiānshàng",
+          "english": "the sky",
+          "chinese": "天上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "kàn dào ",
+          "normalizedPinyin": "kàndào",
+          "english": "saw (kàn = look, dào = arrive/result)",
+          "chinese": "看到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "(measure word for buildings)",
+          "chinese": "座"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "chéngbǎo",
+          "normalizedPinyin": "chéngbǎo",
+          "english": "castle (chéng = city, bǎo = fortress)",
+          "chinese": "城堡"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "城堡里住着一个巨人。",
       "englishTranslation": "A giant lived in the castle.",
       "words": [
-        { "displayPinyin": "Chéngbǎo ", "normalizedPinyin": "chéngbǎo", "english": "castle", "chinese": "城堡" },
-        { "displayPinyin": "lǐ ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
-        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "lived", "chinese": "住" },
-        { "displayPinyin": "zhe ", "normalizedPinyin": "zhe", "english": "(ongoing state marker)", "chinese": "着" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
-        { "displayPinyin": "jùrén", "normalizedPinyin": "jùrén", "english": "giant (jù = enormous, rén = person)", "chinese": "巨人" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Chéngbǎo ",
+          "normalizedPinyin": "chéngbǎo",
+          "english": "castle",
+          "chinese": "城堡"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "zhù ",
+          "normalizedPinyin": "zhù",
+          "english": "lived",
+          "chinese": "住"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(ongoing state marker)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "jùrén",
+          "normalizedPinyin": "jùrén",
+          "english": "giant (jù = enormous, rén = person)",
+          "chinese": "巨人"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "巨人有很多金子。",
       "englishTranslation": "The giant had a lot of gold.",
       "words": [
-        { "displayPinyin": "Jùrén ", "normalizedPinyin": "jùrén", "english": "giant", "chinese": "巨人" },
-        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "had", "chinese": "有" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "duō ", "normalizedPinyin": "duō", "english": "many; much", "chinese": "多" },
-        { "displayPinyin": "jīnzi", "normalizedPinyin": "jīnzi", "english": "gold (jīn = gold, zi = noun suffix)", "chinese": "金子" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jùrén ",
+          "normalizedPinyin": "jùrén",
+          "english": "giant",
+          "chinese": "巨人"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "had",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many; much",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "jīnzi",
+          "normalizedPinyin": "jīnzi",
+          "english": "gold (jīn = gold, zi = noun suffix)",
+          "chinese": "金子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "杰克悄悄地走进了城堡。",
       "englishTranslation": "Jack quietly sneaked into the castle.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "qiāoqiāo ", "normalizedPinyin": "qiāoqiāo", "english": "quietly; secretly", "chinese": "悄悄" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(adverb particle; links to verb)", "chinese": "地" },
-        { "displayPinyin": "zǒu jìn ", "normalizedPinyin": "zǒujìn", "english": "walked into (zǒu = walk, jìn = enter)", "chinese": "走进" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "chéngbǎo", "normalizedPinyin": "chéngbǎo", "english": "castle", "chinese": "城堡" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "qiāoqiāo ",
+          "normalizedPinyin": "qiāoqiāo",
+          "english": "quietly; secretly",
+          "chinese": "悄悄"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverb particle; links to verb)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "zǒu jìn ",
+          "normalizedPinyin": "zǒujìn",
+          "english": "walked into (zǒu = walk, jìn = enter)",
+          "chinese": "走进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "chéngbǎo",
+          "normalizedPinyin": "chéngbǎo",
+          "english": "castle",
+          "chinese": "城堡"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "他看到桌子上有一只会下金蛋的母鸡。",
       "englishTranslation": "He saw a hen on the table that could lay golden eggs.",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "kàn dào ", "normalizedPinyin": "kàndào", "english": "saw", "chinese": "看到" },
-        { "displayPinyin": "zhuōzi ", "normalizedPinyin": "zhuōzi", "english": "table (zhuō = table, zi = noun suffix)", "chinese": "桌子" },
-        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on; above", "chinese": "上" },
-        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
-        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
-        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
-        { "displayPinyin": "huì ", "normalizedPinyin": "huì", "english": "can; able to", "chinese": "会" },
-        { "displayPinyin": "xià ", "normalizedPinyin": "xià", "english": "lay (eggs)", "chinese": "下" },
-        { "displayPinyin": "jīn ", "normalizedPinyin": "jīn", "english": "gold; golden", "chinese": "金" },
-        { "displayPinyin": "dàn ", "normalizedPinyin": "dàn", "english": "egg", "chinese": "蛋" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links description to noun)", "chinese": "的" },
-        { "displayPinyin": "mǔjī", "normalizedPinyin": "mǔjī", "english": "hen (mǔ = female, jī = chicken)", "chinese": "母鸡" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "kàn dào ",
+          "normalizedPinyin": "kàndào",
+          "english": "saw",
+          "chinese": "看到"
+        },
+        {
+          "displayPinyin": "zhuōzi ",
+          "normalizedPinyin": "zhuōzi",
+          "english": "table (zhuō = table, zi = noun suffix)",
+          "chinese": "桌子"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "on; above",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "zhī ",
+          "normalizedPinyin": "zhī",
+          "english": "(measure word for animals)",
+          "chinese": "只"
+        },
+        {
+          "displayPinyin": "huì ",
+          "normalizedPinyin": "huì",
+          "english": "can; able to",
+          "chinese": "会"
+        },
+        {
+          "displayPinyin": "xià ",
+          "normalizedPinyin": "xià",
+          "english": "lay (eggs)",
+          "chinese": "下"
+        },
+        {
+          "displayPinyin": "jīn ",
+          "normalizedPinyin": "jīn",
+          "english": "gold; golden",
+          "chinese": "金"
+        },
+        {
+          "displayPinyin": "dàn ",
+          "normalizedPinyin": "dàn",
+          "english": "egg",
+          "chinese": "蛋"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle; links description to noun)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "mǔjī",
+          "normalizedPinyin": "mǔjī",
+          "english": "hen (mǔ = female, jī = chicken)",
+          "chinese": "母鸡"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "杰克拿起了母鸡就跑。",
       "englishTranslation": "Jack grabbed the hen and ran.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "ná qǐ ", "normalizedPinyin": "náqǐ", "english": "picked up (ná = take, qǐ = up)", "chinese": "拿起" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "mǔjī ", "normalizedPinyin": "mǔjī", "english": "hen", "chinese": "母鸡" },
-        { "displayPinyin": "jiù ", "normalizedPinyin": "jiù", "english": "then; immediately", "chinese": "就" },
-        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "ná qǐ ",
+          "normalizedPinyin": "náqǐ",
+          "english": "picked up (ná = take, qǐ = up)",
+          "chinese": "拿起"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "mǔjī ",
+          "normalizedPinyin": "mǔjī",
+          "english": "hen",
+          "chinese": "母鸡"
+        },
+        {
+          "displayPinyin": "jiù ",
+          "normalizedPinyin": "jiù",
+          "english": "then; immediately",
+          "chinese": "就"
+        },
+        {
+          "displayPinyin": "pǎo",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "巨人醒了，大声喊道：\u201c谁偷了我的东西？\u201d",
+      "chineseText": "巨人醒了，大声喊道：“谁偷了我的东西？”",
       "englishTranslation": "The giant woke up and shouted loudly: \"Who stole my things?\"",
       "words": [
-        { "displayPinyin": "Jùrén ", "normalizedPinyin": "jùrén", "english": "giant", "chinese": "巨人" },
-        { "displayPinyin": "xǐng ", "normalizedPinyin": "xǐng", "english": "woke up", "chinese": "醒" },
-        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "dà shēng ", "normalizedPinyin": "dàshēng", "english": "loudly (dà = big, shēng = sound)", "chinese": "大声" },
-        { "displayPinyin": "hǎn dào", "normalizedPinyin": "hǎndào", "english": "shouted (hǎn = shout, dào = indicates completion)", "chinese": "喊道" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "shéi ", "normalizedPinyin": "shéi", "english": "who", "chinese": "谁" },
-        { "displayPinyin": "tōu ", "normalizedPinyin": "tōu", "english": "stole", "chinese": "偷" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "my", "chinese": "我" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
-        { "displayPinyin": "dōngxi", "normalizedPinyin": "dōngxi", "english": "things; stuff", "chinese": "东西" },
-        { "displayPinyin": "？\u201d", "normalizedPinyin": "", "english": "?", "chinese": "？\u201d" }
+        {
+          "displayPinyin": "Jùrén ",
+          "normalizedPinyin": "jùrén",
+          "english": "giant",
+          "chinese": "巨人"
+        },
+        {
+          "displayPinyin": "xǐng ",
+          "normalizedPinyin": "xǐng",
+          "english": "woke up",
+          "chinese": "醒"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "dà shēng ",
+          "normalizedPinyin": "dàshēng",
+          "english": "loudly (dà = big, shēng = sound)",
+          "chinese": "大声"
+        },
+        {
+          "displayPinyin": "hǎn dào",
+          "normalizedPinyin": "hǎndào",
+          "english": "shouted (hǎn = shout, dào = indicates completion)",
+          "chinese": "喊道"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "shéi ",
+          "normalizedPinyin": "shéi",
+          "english": "who",
+          "chinese": "谁"
+        },
+        {
+          "displayPinyin": "tōu ",
+          "normalizedPinyin": "tōu",
+          "english": "stole",
+          "chinese": "偷"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "my",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "dōngxi",
+          "normalizedPinyin": "dōngxi",
+          "english": "things; stuff",
+          "chinese": "东西"
+        },
+        {
+          "displayPinyin": "？”",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？”"
+        }
       ]
     },
     {
       "chineseText": "巨人追着杰克跑。",
       "englishTranslation": "The giant chased after Jack.",
       "words": [
-        { "displayPinyin": "Jùrén ", "normalizedPinyin": "jùrén", "english": "giant", "chinese": "巨人" },
-        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chased", "chinese": "追" },
-        { "displayPinyin": "zhe ", "normalizedPinyin": "zhe", "english": "(ongoing action marker)", "chinese": "着" },
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "pǎo", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jùrén ",
+          "normalizedPinyin": "jùrén",
+          "english": "giant",
+          "chinese": "巨人"
+        },
+        {
+          "displayPinyin": "zhuī ",
+          "normalizedPinyin": "zhuī",
+          "english": "chased",
+          "chinese": "追"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(ongoing action marker)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "pǎo",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "杰克很快地爬下了豆茎。",
       "englishTranslation": "Jack quickly climbed down the beanstalk.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
-        { "displayPinyin": "kuài ", "normalizedPinyin": "kuài", "english": "fast; quickly", "chinese": "快" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(adverb particle)", "chinese": "地" },
-        { "displayPinyin": "pá xià ", "normalizedPinyin": "páxià", "english": "climbed down (pá = climb, xià = down)", "chinese": "爬下" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "dòu jīng", "normalizedPinyin": "dòujīng", "english": "beanstalk", "chinese": "豆茎" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "kuài ",
+          "normalizedPinyin": "kuài",
+          "english": "fast; quickly",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverb particle)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "pá xià ",
+          "normalizedPinyin": "páxià",
+          "english": "climbed down (pá = climb, xià = down)",
+          "chinese": "爬下"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "dòu jīng",
+          "normalizedPinyin": "dòujīng",
+          "english": "beanstalk",
+          "chinese": "豆茎"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
-      "chineseText": "他喊道：\u201c妈妈，快给我斧头！\u201d",
+      "chineseText": "他喊道：“妈妈，快给我斧头！”",
       "englishTranslation": "He shouted: \"Mom, quickly give me the axe!\"",
       "words": [
-        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
-        { "displayPinyin": "hǎn dào", "normalizedPinyin": "hǎndào", "english": "shouted", "chinese": "喊道" },
-        { "displayPinyin": "：\u201c", "normalizedPinyin": "", "english": ":", "chinese": "：\u201c" },
-        { "displayPinyin": "māma", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "kuài ", "normalizedPinyin": "kuài", "english": "quickly", "chinese": "快" },
-        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "give", "chinese": "给" },
-        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "me", "chinese": "我" },
-        { "displayPinyin": "fǔtou", "normalizedPinyin": "fǔtou", "english": "axe (fǔ = axe, tou = noun suffix)", "chinese": "斧头" },
-        { "displayPinyin": "！\u201d", "normalizedPinyin": "", "english": "!", "chinese": "！\u201d" }
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "hǎn dào",
+          "normalizedPinyin": "hǎndào",
+          "english": "shouted",
+          "chinese": "喊道"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "māma",
+          "normalizedPinyin": "māma",
+          "english": "mama",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "kuài ",
+          "normalizedPinyin": "kuài",
+          "english": "quickly",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "give",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "me",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "fǔtou",
+          "normalizedPinyin": "fǔtou",
+          "english": "axe (fǔ = axe, tou = noun suffix)",
+          "chinese": "斧头"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
       ]
     },
     {
       "chineseText": "杰克用斧头砍倒了豆茎。",
       "englishTranslation": "Jack chopped down the beanstalk with the axe.",
       "words": [
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used", "chinese": "用" },
-        { "displayPinyin": "fǔtou ", "normalizedPinyin": "fǔtou", "english": "axe", "chinese": "斧头" },
-        { "displayPinyin": "kǎn dǎo ", "normalizedPinyin": "kǎndǎo", "english": "chopped down (kǎn = chop, dǎo = fall over)", "chinese": "砍倒" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "dòu jīng", "normalizedPinyin": "dòujīng", "english": "beanstalk", "chinese": "豆茎" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "used",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "fǔtou ",
+          "normalizedPinyin": "fǔtou",
+          "english": "axe",
+          "chinese": "斧头"
+        },
+        {
+          "displayPinyin": "kǎn dǎo ",
+          "normalizedPinyin": "kǎndǎo",
+          "english": "chopped down (kǎn = chop, dǎo = fall over)",
+          "chinese": "砍倒"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "dòu jīng",
+          "normalizedPinyin": "dòujīng",
+          "english": "beanstalk",
+          "chinese": "豆茎"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "巨人掉了下来，再也不能来了。",
       "englishTranslation": "The giant fell down and could never come again.",
       "words": [
-        { "displayPinyin": "Jùrén ", "normalizedPinyin": "jùrén", "english": "giant", "chinese": "巨人" },
-        { "displayPinyin": "diào ", "normalizedPinyin": "diào", "english": "fell", "chinese": "掉" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "xià lái", "normalizedPinyin": "xiàlái", "english": "down (xià = down, lái = come)", "chinese": "下来" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "zài yě ", "normalizedPinyin": "zàiyě", "english": "never again (with bù, emphasizes 'never')", "chinese": "再也" },
-        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
-        { "displayPinyin": "néng ", "normalizedPinyin": "néng", "english": "can; able to", "chinese": "能" },
-        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come", "chinese": "来" },
-        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Jùrén ",
+          "normalizedPinyin": "jùrén",
+          "english": "giant",
+          "chinese": "巨人"
+        },
+        {
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "fell",
+          "chinese": "掉"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "xià lái",
+          "normalizedPinyin": "xiàlái",
+          "english": "down (xià = down, lái = come)",
+          "chinese": "下来"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zài yě ",
+          "normalizedPinyin": "zàiyě",
+          "english": "never again (with bù, emphasizes 'never')",
+          "chinese": "再也"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "néng ",
+          "normalizedPinyin": "néng",
+          "english": "can; able to",
+          "chinese": "能"
+        },
+        {
+          "displayPinyin": "lái ",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     },
     {
       "chineseText": "从那以后，杰克和妈妈过上了幸福的生活。",
       "englishTranslation": "From then on, Jack and his mother lived a happy life.",
       "words": [
-        { "displayPinyin": "Cóng ", "normalizedPinyin": "cóng", "english": "from", "chinese": "从" },
-        { "displayPinyin": "nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
-        { "displayPinyin": "yǐhòu", "normalizedPinyin": "yǐhòu", "english": "after; from then on (yǐ = already, hòu = after)", "chinese": "以后" },
-        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
-        { "displayPinyin": "Jié Kè ", "normalizedPinyin": "jiékè", "english": "Jack", "chinese": "杰克" },
-        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
-        { "displayPinyin": "māma ", "normalizedPinyin": "māma", "english": "mama", "chinese": "妈妈" },
-        { "displayPinyin": "guò shàng ", "normalizedPinyin": "guòshàng", "english": "began living (guò = live/pass, shàng = indicates start)", "chinese": "过上" },
-        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
-        { "displayPinyin": "xìngfú ", "normalizedPinyin": "xìngfú", "english": "happy; blessed (xìng = good fortune, fú = happiness)", "chinese": "幸福" },
-        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
-        { "displayPinyin": "shēnghuó", "normalizedPinyin": "shēnghuó", "english": "life (shēng = live, huó = live)", "chinese": "生活" },
-        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+        {
+          "displayPinyin": "Cóng ",
+          "normalizedPinyin": "cóng",
+          "english": "from",
+          "chinese": "从"
+        },
+        {
+          "displayPinyin": "nà ",
+          "normalizedPinyin": "nà",
+          "english": "that",
+          "chinese": "那"
+        },
+        {
+          "displayPinyin": "yǐhòu",
+          "normalizedPinyin": "yǐhòu",
+          "english": "after; from then on (yǐ = already, hòu = after)",
+          "chinese": "以后"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "Jié Kè ",
+          "normalizedPinyin": "jiékè",
+          "english": "Jack",
+          "chinese": "杰克"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "māma ",
+          "normalizedPinyin": "māma",
+          "english": "mama",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "guò shàng ",
+          "normalizedPinyin": "guòshàng",
+          "english": "began living (guò = live/pass, shàng = indicates start)",
+          "chinese": "过上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "xìngfú ",
+          "normalizedPinyin": "xìngfú",
+          "english": "happy; blessed (xìng = good fortune, fú = happiness)",
+          "chinese": "幸福"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shēnghuó",
+          "normalizedPinyin": "shēnghuó",
+          "english": "life (shēng = live, huó = live)",
+          "chinese": "生活"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
       ]
     }
   ]
