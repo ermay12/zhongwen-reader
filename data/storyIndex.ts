@@ -1,12 +1,13 @@
-import { Story } from '@/types/story';
-import threeLittlePigs from './stories/three-little-pigs.json';
-import chickenLittle from './stories/chicken-little.json';
-import goldilocks from './stories/goldilocks.json';
-import mrNanguo from './stories/mr-nanguo.json';
-import littleRedRidingHood from './stories/little-red-riding-hood.json';
-import jackAndTheBeanstalk from './stories/jack-and-the-beanstalk.json';
-import theGingerbreadMan from './stories/the-gingerbread-man.json';
-import peterRabbit from './stories/peter-rabbit.json';
+import { Story } from "@/types/story";
+import chickenLittle from "./stories/chicken-little.json";
+import goldilocks from "./stories/goldilocks.json";
+import hanselAndGretel from "./stories/hansel-and-gretel.json";
+import jackAndTheBeanstalk from "./stories/jack-and-the-beanstalk.json";
+import littleRedRidingHood from "./stories/little-red-riding-hood.json";
+import mrNanguo from "./stories/mr-nanguo.json";
+import peterRabbit from "./stories/peter-rabbit.json";
+import theGingerbreadMan from "./stories/the-gingerbread-man.json";
+import threeLittlePigs from "./stories/three-little-pigs.json";
 
 export const stories: Story[] = [
   threeLittlePigs as Story,
@@ -17,8 +18,9 @@ export const stories: Story[] = [
   jackAndTheBeanstalk as Story,
   theGingerbreadMan as Story,
   peterRabbit as Story,
+  hanselAndGretel as Story,
 ];
 
 export function getStoryById(id: string): Story | undefined {
-  return stories.find(s => s.id === id);
+  return stories.find((s) => s.id === id);
 }

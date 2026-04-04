@@ -1,0 +1,5233 @@
+{
+  "id": "hansel-and-gretel",
+  "title": "Hán sài ěr hé Gé lái tè",
+  "titleTranslation": "Hansel and Gretel",
+  "sentences": [
+    {
+      "chineseText": "从前，有一个穷樵夫，他和两个孩子住在森林旁边。",
+      "englishTranslation": "Once upon a time, there was a poor woodcutter who lived near the forest with his two children.",
+      "words": [
+        {
+          "displayPinyin": "Cóngqián",
+          "normalizedPinyin": "cóngqián",
+          "english": "once upon a time (cóng = from, qián = before)",
+          "chinese": "从前"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "qióng ",
+          "normalizedPinyin": "qióng",
+          "english": "poor",
+          "chinese": "穷"
+        },
+        {
+          "displayPinyin": "qiáofū",
+          "normalizedPinyin": "qiáofū",
+          "english": "woodcutter (qiáo = firewood, fū = man)",
+          "chinese": "樵夫"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "liǎng ",
+          "normalizedPinyin": "liǎng",
+          "english": "two",
+          "chinese": "两"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "zhù ",
+          "normalizedPinyin": "zhù",
+          "english": "lived",
+          "chinese": "住"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at (location preposition)",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest (sēn = dense trees, lín = forest)",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "pángbiān",
+          "normalizedPinyin": "pángbiān",
+          "english": "beside (páng = side, biān = edge)",
+          "chinese": "旁边"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "男孩叫韩塞尔，女孩叫格莱特。",
+      "englishTranslation": "The boy was called Hansel, and the girl was called Gretel.",
+      "words": [
+        {
+          "displayPinyin": "Nán ",
+          "normalizedPinyin": "nán",
+          "english": "male",
+          "chinese": "男"
+        },
+        {
+          "displayPinyin": "hái ",
+          "normalizedPinyin": "hái",
+          "english": "child",
+          "chinese": "孩"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "called (named)",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Hán sài ěr",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel (name)",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǚ ",
+          "normalizedPinyin": "nǚ",
+          "english": "female",
+          "chinese": "女"
+        },
+        {
+          "displayPinyin": "hái ",
+          "normalizedPinyin": "hái",
+          "english": "child",
+          "chinese": "孩"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "called (named)",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Gé lái tè",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel (name)",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们的妈妈已经去世了，爸爸又娶了一个新妻子。",
+      "englishTranslation": "Their mother had already passed away, and their father married a new wife.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "their",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "māma ",
+          "normalizedPinyin": "māma",
+          "english": "mother",
+          "chinese": "妈妈"
+        },
+        {
+          "displayPinyin": "yǐjīng ",
+          "normalizedPinyin": "yǐjīng",
+          "english": "already (yǐ = already, jīng = pass through)",
+          "chinese": "已经"
+        },
+        {
+          "displayPinyin": "qùshì ",
+          "normalizedPinyin": "qùshì",
+          "english": "passed away (qù = go, shì = world)",
+          "chinese": "去世"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bàba ",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again (indicates repetition)",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "qǔ ",
+          "normalizedPinyin": "qǔ",
+          "english": "married",
+          "chinese": "娶"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "xīn ",
+          "normalizedPinyin": "xīn",
+          "english": "new",
+          "chinese": "新"
+        },
+        {
+          "displayPinyin": "qīzi",
+          "normalizedPinyin": "qīzi",
+          "english": "wife",
+          "chinese": "妻子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "这个继母是一个很坏的女人。",
+      "englishTranslation": "This stepmother was a very bad woman.",
+      "words": [
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother (jì = continue, mǔ = mother)",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "huài ",
+          "normalizedPinyin": "huài",
+          "english": "bad; evil",
+          "chinese": "坏"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "nǚrén",
+          "normalizedPinyin": "nǚrén",
+          "english": "woman",
+          "chinese": "女人"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "有一天，家里没有吃的了。",
+      "englishTranslation": "One day, there was no food left at home.",
+      "words": [
+        {
+          "displayPinyin": "Yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "tiān",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home; family",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "méiyǒu ",
+          "normalizedPinyin": "méiyǒu",
+          "english": "don't have; there is no",
+          "chinese": "没有"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(nominalizing particle; turns verb into noun)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "继母对爸爸说：\u201c我们养不起这两个孩子了。\u201d",
+      "englishTranslation": "The stepmother said to the father: \"We can't afford to raise these two children anymore.\"",
+      "words": [
+        {
+          "displayPinyin": "Jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "duì ",
+          "normalizedPinyin": "duì",
+          "english": "to; toward (directs speech at someone)",
+          "chinese": "对"
+        },
+        {
+          "displayPinyin": "bàba ",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "wǒmen ",
+          "normalizedPinyin": "wǒmen",
+          "english": "we",
+          "chinese": "我们"
+        },
+        {
+          "displayPinyin": "yǎng ",
+          "normalizedPinyin": "yǎng",
+          "english": "raise; feed",
+          "chinese": "养"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "qǐ ",
+          "normalizedPinyin": "qǐ",
+          "english": "(afford complement)",
+          "chinese": "起"
+        },
+        {
+          "displayPinyin": "zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "these",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "liǎng ",
+          "normalizedPinyin": "liǎng",
+          "english": "two",
+          "chinese": "两"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "她说：\u201c我们把他们带到森林里去，让他们自己走吧。\u201d",
+      "englishTranslation": "She said: \"Let's take them into the forest and let them go on their own.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "wǒmen ",
+          "normalizedPinyin": "wǒmen",
+          "english": "we",
+          "chinese": "我们"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker; moves object before verb)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "take; bring",
+          "chinese": "带"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "to (result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "qù",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "let; allow",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zìjǐ ",
+          "normalizedPinyin": "zìjǐ",
+          "english": "themselves",
+          "chinese": "自己"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walk; leave",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "ba",
+          "normalizedPinyin": "ba",
+          "english": "(suggestion particle)",
+          "chinese": "吧"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "爸爸很难过，但是他不敢反对继母。",
+      "englishTranslation": "The father was very sad, but he didn't dare to oppose the stepmother.",
+      "words": [
+        {
+          "displayPinyin": "Bàba ",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "nánguò",
+          "normalizedPinyin": "nánguò",
+          "english": "sad (nán = difficult, guò = pass)",
+          "chinese": "难过"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "dànshì ",
+          "normalizedPinyin": "dànshì",
+          "english": "but (conjunction)",
+          "chinese": "但是"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "gǎn ",
+          "normalizedPinyin": "gǎn",
+          "english": "dare",
+          "chinese": "敢"
+        },
+        {
+          "displayPinyin": "fǎnduì ",
+          "normalizedPinyin": "fǎnduì",
+          "english": "oppose (fǎn = reverse, duì = correct)",
+          "chinese": "反对"
+        },
+        {
+          "displayPinyin": "jìmǔ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "韩塞尔在门后面听到了他们说的话。",
+      "englishTranslation": "Hansel heard what they said from behind the door.",
+      "words": [
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel (name)",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at (location preposition)",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "mén ",
+          "normalizedPinyin": "mén",
+          "english": "door",
+          "chinese": "门"
+        },
+        {
+          "displayPinyin": "hòumiàn ",
+          "normalizedPinyin": "hòumiàn",
+          "english": "behind (hòu = back, miàn = face/side)",
+          "chinese": "后面"
+        },
+        {
+          "displayPinyin": "tīng ",
+          "normalizedPinyin": "tīng",
+          "english": "heard",
+          "chinese": "听"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "their",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "shuō ",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(nominalizing particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "huà",
+          "normalizedPinyin": "huà",
+          "english": "words; speech",
+          "chinese": "话"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "那天晚上，他悄悄地出去捡了很多白色的小石头。",
+      "englishTranslation": "That night, he quietly went out and collected many small white pebbles.",
+      "words": [
+        {
+          "displayPinyin": "Nà ",
+          "normalizedPinyin": "nà",
+          "english": "that",
+          "chinese": "那"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "wǎnshang",
+          "normalizedPinyin": "wǎnshang",
+          "english": "evening; night",
+          "chinese": "晚上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "qiāoqiāo ",
+          "normalizedPinyin": "qiāoqiāo",
+          "english": "quietly; secretly",
+          "chinese": "悄悄"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverbial particle; links manner to verb)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "go out",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go (direction complement)",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "jiǎn ",
+          "normalizedPinyin": "jiǎn",
+          "english": "picked up; collected",
+          "chinese": "捡"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "bái ",
+          "normalizedPinyin": "bái",
+          "english": "white",
+          "chinese": "白"
+        },
+        {
+          "displayPinyin": "sè ",
+          "normalizedPinyin": "sè",
+          "english": "colored",
+          "chinese": "色"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "small",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "shítou",
+          "normalizedPinyin": "shítou",
+          "english": "stone; pebble",
+          "chinese": "石头"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "第二天，继母带他们走进了森林。",
+      "englishTranslation": "The next day, the stepmother led them into the forest.",
+      "words": [
+        {
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "ordinal prefix (makes numbers into 'first, second...')",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two; second",
+          "chinese": "二"
+        },
+        {
+          "displayPinyin": "tiān",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "led; brought",
+          "chinese": "带"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walked",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into (direction complement)",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "sēnlín",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "韩塞尔偷偷地把石头一个一个丢在路上。",
+      "englishTranslation": "Hansel secretly dropped the pebbles one by one along the path.",
+      "words": [
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "tōutōu ",
+          "normalizedPinyin": "tōutōu",
+          "english": "secretly; stealthily",
+          "chinese": "偷偷"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverbial particle)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "shítou ",
+          "normalizedPinyin": "shítou",
+          "english": "stones",
+          "chinese": "石头"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "diū ",
+          "normalizedPinyin": "diū",
+          "english": "dropped; tossed",
+          "chinese": "丢"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "on; at",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "lù ",
+          "normalizedPinyin": "lù",
+          "english": "road; path",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "shang",
+          "normalizedPinyin": "shang",
+          "english": "on (location suffix)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "继母把他们留在森林里，自己回家了。",
+      "englishTranslation": "The stepmother left them in the forest and went home by herself.",
+      "words": [
+        {
+          "displayPinyin": "Jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "liú ",
+          "normalizedPinyin": "liú",
+          "english": "left (behind)",
+          "chinese": "留"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "in (location)",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zìjǐ ",
+          "normalizedPinyin": "zìjǐ",
+          "english": "herself",
+          "chinese": "自己"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "returned",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "到了晚上，白色的石头在月光下闪闪发亮。",
+      "englishTranslation": "When night came, the white pebbles glittered in the moonlight.",
+      "words": [
+        {
+          "displayPinyin": "Dào ",
+          "normalizedPinyin": "dào",
+          "english": "when; arrived at",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "wǎnshang",
+          "normalizedPinyin": "wǎnshang",
+          "english": "evening; night",
+          "chinese": "晚上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bái ",
+          "normalizedPinyin": "bái",
+          "english": "white",
+          "chinese": "白"
+        },
+        {
+          "displayPinyin": "sè ",
+          "normalizedPinyin": "sè",
+          "english": "colored",
+          "chinese": "色"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shítou ",
+          "normalizedPinyin": "shítou",
+          "english": "stones",
+          "chinese": "石头"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "yuèguāng ",
+          "normalizedPinyin": "yuèguāng",
+          "english": "moonlight (yuè = moon, guāng = light)",
+          "chinese": "月光"
+        },
+        {
+          "displayPinyin": "xià ",
+          "normalizedPinyin": "xià",
+          "english": "under",
+          "chinese": "下"
+        },
+        {
+          "displayPinyin": "shǎnshǎn ",
+          "normalizedPinyin": "shǎnshǎn",
+          "english": "sparkling; glittering",
+          "chinese": "闪闪"
+        },
+        {
+          "displayPinyin": "fā ",
+          "normalizedPinyin": "fā",
+          "english": "emit",
+          "chinese": "发"
+        },
+        {
+          "displayPinyin": "liàng",
+          "normalizedPinyin": "liàng",
+          "english": "light; brightness",
+          "chinese": "亮"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "韩塞尔和格莱特跟着石头走回了家。",
+      "englishTranslation": "Hansel and Gretel followed the pebbles and walked back home.",
+      "words": [
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "gēn ",
+          "normalizedPinyin": "gēn",
+          "english": "follow",
+          "chinese": "跟"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(continuous action marker)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "shítou ",
+          "normalizedPinyin": "shítou",
+          "english": "stones",
+          "chinese": "石头"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walked",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "back; returned",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "爸爸看到他们回来了，非常高兴。",
+      "englishTranslation": "The father was very happy to see them come back.",
+      "words": [
+        {
+          "displayPinyin": "Bàba ",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "returned",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "lái ",
+          "normalizedPinyin": "lái",
+          "english": "come (direction complement)",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "fēicháng ",
+          "normalizedPinyin": "fēicháng",
+          "english": "extremely; very (fēi = not, cháng = ordinary)",
+          "chinese": "非常"
+        },
+        {
+          "displayPinyin": "gāoxìng",
+          "normalizedPinyin": "gāoxìng",
+          "english": "happy (gāo = high, xìng = mood)",
+          "chinese": "高兴"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "可是继母很生气，她又想把孩子们送走。",
+      "englishTranslation": "But the stepmother was very angry, and she again wanted to send the children away.",
+      "words": [
+        {
+          "displayPinyin": "Kěshì ",
+          "normalizedPinyin": "kěshì",
+          "english": "but; however",
+          "chinese": "可是"
+        },
+        {
+          "displayPinyin": "jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "shēngqì",
+          "normalizedPinyin": "shēngqì",
+          "english": "angry (shēng = produce, qì = anger)",
+          "chinese": "生气"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "wanted",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "men ",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "sòng ",
+          "normalizedPinyin": "sòng",
+          "english": "send",
+          "chinese": "送"
+        },
+        {
+          "displayPinyin": "zǒu",
+          "normalizedPinyin": "zǒu",
+          "english": "away",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "这次，她把门锁上了，韩塞尔出不去。",
+      "englishTranslation": "This time, she locked the door, and Hansel couldn't get out.",
+      "words": [
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "cì",
+          "normalizedPinyin": "cì",
+          "english": "time (occasion)",
+          "chinese": "次"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "mén ",
+          "normalizedPinyin": "mén",
+          "english": "door",
+          "chinese": "门"
+        },
+        {
+          "displayPinyin": "suǒ ",
+          "normalizedPinyin": "suǒ",
+          "english": "locked",
+          "chinese": "锁"
+        },
+        {
+          "displayPinyin": "shang ",
+          "normalizedPinyin": "shang",
+          "english": "up (result complement)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "go out",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "qù",
+          "normalizedPinyin": "qù",
+          "english": "go (can't go out)",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他只好用面包代替石头。",
+      "englishTranslation": "He had no choice but to use bread instead of pebbles.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "zhǐhǎo ",
+          "normalizedPinyin": "zhǐhǎo",
+          "english": "had no choice but to (zhǐ = only, hǎo = good)",
+          "chinese": "只好"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "use",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "miànbāo ",
+          "normalizedPinyin": "miànbāo",
+          "english": "bread (miàn = flour, bāo = wrap)",
+          "chinese": "面包"
+        },
+        {
+          "displayPinyin": "dàitì ",
+          "normalizedPinyin": "dàitì",
+          "english": "replace; substitute (dài = replace, tì = for)",
+          "chinese": "代替"
+        },
+        {
+          "displayPinyin": "shítou",
+          "normalizedPinyin": "shítou",
+          "english": "stones",
+          "chinese": "石头"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "继母又带他们进了森林，韩塞尔沿路撒面包屑。",
+      "englishTranslation": "The stepmother again led them into the forest, and Hansel scattered breadcrumbs along the way.",
+      "words": [
+        {
+          "displayPinyin": "Jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "led",
+          "chinese": "带"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "entered",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "sēnlín",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "yán ",
+          "normalizedPinyin": "yán",
+          "english": "along",
+          "chinese": "沿"
+        },
+        {
+          "displayPinyin": "lù ",
+          "normalizedPinyin": "lù",
+          "english": "road",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "sā ",
+          "normalizedPinyin": "sā",
+          "english": "scattered; sprinkled",
+          "chinese": "撒"
+        },
+        {
+          "displayPinyin": "miànbāo ",
+          "normalizedPinyin": "miànbāo",
+          "english": "bread",
+          "chinese": "面包"
+        },
+        {
+          "displayPinyin": "xiè",
+          "normalizedPinyin": "xiè",
+          "english": "crumbs; bits",
+          "chinese": "屑"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "可是森林里的鸟把面包屑都吃掉了。",
+      "englishTranslation": "But the birds in the forest ate all the breadcrumbs.",
+      "words": [
+        {
+          "displayPinyin": "Kěshì ",
+          "normalizedPinyin": "kěshì",
+          "english": "but",
+          "chinese": "可是"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "niǎo ",
+          "normalizedPinyin": "niǎo",
+          "english": "birds",
+          "chinese": "鸟"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "miànbāo ",
+          "normalizedPinyin": "miànbāo",
+          "english": "bread",
+          "chinese": "面包"
+        },
+        {
+          "displayPinyin": "xiè ",
+          "normalizedPinyin": "xiè",
+          "english": "crumbs",
+          "chinese": "屑"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all; entirely",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "ate",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "away (result complement; gone)",
+          "chinese": "掉"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "这一次，两个孩子找不到回家的路了。",
+      "englishTranslation": "This time, the two children couldn't find the way home.",
+      "words": [
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "cì",
+          "normalizedPinyin": "cì",
+          "english": "time (occasion)",
+          "chinese": "次"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "liǎng ",
+          "normalizedPinyin": "liǎng",
+          "english": "two",
+          "chinese": "两"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "zhǎo ",
+          "normalizedPinyin": "zhǎo",
+          "english": "find",
+          "chinese": "找"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement; can't find)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "lù ",
+          "normalizedPinyin": "lù",
+          "english": "road; way",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们在森林里走了很久，又累又饿。",
+      "englishTranslation": "They walked in the forest for a long time, tired and hungry.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "sēnlín ",
+          "normalizedPinyin": "sēnlín",
+          "english": "forest",
+          "chinese": "森林"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walked",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "jiǔ",
+          "normalizedPinyin": "jiǔ",
+          "english": "long (time)",
+          "chinese": "久"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "both...and...",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "lèi ",
+          "normalizedPinyin": "lèi",
+          "english": "tired",
+          "chinese": "累"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "both...and...",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "è",
+          "normalizedPinyin": "è",
+          "english": "hungry",
+          "chinese": "饿"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "突然，他们看到了一座小房子。",
+      "englishTranslation": "Suddenly, they saw a small house.",
+      "words": [
+        {
+          "displayPinyin": "Tūrán",
+          "normalizedPinyin": "tūrán",
+          "english": "suddenly (tū = sudden, rán = so)",
+          "chinese": "突然"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "(measure word for buildings)",
+          "chinese": "座"
+        },
+        {
+          "displayPinyin": "xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "small",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "fángzi",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "这座房子是用糖果和饼干做的！",
+      "englishTranslation": "This house was made of candy and cookies!",
+      "words": [
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "(measure word for buildings)",
+          "chinese": "座"
+        },
+        {
+          "displayPinyin": "fángzi ",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "using; made with",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "tángguǒ ",
+          "normalizedPinyin": "tángguǒ",
+          "english": "candy (táng = sugar, guǒ = fruit)",
+          "chinese": "糖果"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "bǐnggān ",
+          "normalizedPinyin": "bǐnggān",
+          "english": "cookies; biscuits (bǐng = cake, gān = dry)",
+          "chinese": "饼干"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "made",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(structural particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "！",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！"
+        }
+      ]
+    },
+    {
+      "chineseText": "墙是巧克力的，屋顶是蛋糕做的。",
+      "englishTranslation": "The walls were made of chocolate, and the roof was made of cake.",
+      "words": [
+        {
+          "displayPinyin": "Qiáng ",
+          "normalizedPinyin": "qiáng",
+          "english": "wall",
+          "chinese": "墙"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "qiǎokèlì ",
+          "normalizedPinyin": "qiǎokèlì",
+          "english": "chocolate",
+          "chinese": "巧克力"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(structural particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "wūdǐng ",
+          "normalizedPinyin": "wūdǐng",
+          "english": "roof (wū = house, dǐng = top)",
+          "chinese": "屋顶"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "dàngāo ",
+          "normalizedPinyin": "dàngāo",
+          "english": "cake (dàn = egg, gāo = cake)",
+          "chinese": "蛋糕"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "made",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(structural particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "两个孩子太饿了，他们开始吃这座房子。",
+      "englishTranslation": "The two children were so hungry, they started eating the house.",
+      "words": [
+        {
+          "displayPinyin": "Liǎng ",
+          "normalizedPinyin": "liǎng",
+          "english": "two",
+          "chinese": "两"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "tài ",
+          "normalizedPinyin": "tài",
+          "english": "too (excessively)",
+          "chinese": "太"
+        },
+        {
+          "displayPinyin": "è ",
+          "normalizedPinyin": "è",
+          "english": "hungry",
+          "chinese": "饿"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "kāishǐ ",
+          "normalizedPinyin": "kāishǐ",
+          "english": "started (kāi = open, shǐ = begin)",
+          "chinese": "开始"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "(measure word for buildings)",
+          "chinese": "座"
+        },
+        {
+          "displayPinyin": "fángzi",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "这时候，门开了，一个老太太走了出来。",
+      "englishTranslation": "Just then, the door opened, and an old woman came out.",
+      "words": [
+        {
+          "displayPinyin": "Zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "shíhou",
+          "normalizedPinyin": "shíhou",
+          "english": "time; moment",
+          "chinese": "时候"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "mén ",
+          "normalizedPinyin": "mén",
+          "english": "door",
+          "chinese": "门"
+        },
+        {
+          "displayPinyin": "kāi ",
+          "normalizedPinyin": "kāi",
+          "english": "opened",
+          "chinese": "开"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "tàitai ",
+          "normalizedPinyin": "tàitai",
+          "english": "old lady",
+          "chinese": "太太"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walked",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come (direction complement)",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她笑着说：\u201c可爱的孩子们，进来吧，我给你们做好吃的。\u201d",
+      "englishTranslation": "She smiled and said: \"Dear children, come in, I'll make you something delicious.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "xiào ",
+          "normalizedPinyin": "xiào",
+          "english": "smiled",
+          "chinese": "笑"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(continuous action marker)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "kě'ài ",
+          "normalizedPinyin": "kěài",
+          "english": "cute; dear (kě = can, ài = love)",
+          "chinese": "可爱"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "men",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "lái ",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "ba",
+          "normalizedPinyin": "ba",
+          "english": "(suggestion particle)",
+          "chinese": "吧"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "for; give",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "nǐmen ",
+          "normalizedPinyin": "nǐmen",
+          "english": "you (plural)",
+          "chinese": "你们"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "make",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "good",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "de",
+          "normalizedPinyin": "de",
+          "english": "(nominalizing particle; 'things to eat')",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "孩子们不知道，这个老太太其实是一个坏女巫。",
+      "englishTranslation": "The children didn't know that this old woman was actually an evil witch.",
+      "words": [
+        {
+          "displayPinyin": "Háizi ",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "men ",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "zhīdào",
+          "normalizedPinyin": "zhīdào",
+          "english": "know (zhī = know, dào = way)",
+          "chinese": "知道"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "tàitai ",
+          "normalizedPinyin": "tàitai",
+          "english": "old lady",
+          "chinese": "太太"
+        },
+        {
+          "displayPinyin": "qíshí ",
+          "normalizedPinyin": "qíshí",
+          "english": "actually; in fact",
+          "chinese": "其实"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "huài ",
+          "normalizedPinyin": "huài",
+          "english": "bad; evil",
+          "chinese": "坏"
+        },
+        {
+          "displayPinyin": "nǚwū",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch (nǚ = female, wū = sorcerer)",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫喜欢吃小孩子。",
+      "englishTranslation": "The witch liked to eat little children.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "xǐhuan ",
+          "normalizedPinyin": "xǐhuan",
+          "english": "liked",
+          "chinese": "喜欢"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "little",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "háizi",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她用糖果做的房子来吸引孩子。",
+      "englishTranslation": "She used the candy house to attract children.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "used",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "tángguǒ ",
+          "normalizedPinyin": "tángguǒ",
+          "english": "candy",
+          "chinese": "糖果"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "made",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(structural particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "fángzi ",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "lái ",
+          "normalizedPinyin": "lái",
+          "english": "to (purpose marker)",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "xīyǐn ",
+          "normalizedPinyin": "xīyǐn",
+          "english": "attract; lure (xī = absorb, yǐn = draw)",
+          "chinese": "吸引"
+        },
+        {
+          "displayPinyin": "háizi",
+          "normalizedPinyin": "háizi",
+          "english": "children",
+          "chinese": "孩子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫把韩塞尔关进了一个铁笼子里。",
+      "englishTranslation": "The witch locked Hansel in an iron cage.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "guān ",
+          "normalizedPinyin": "guān",
+          "english": "locked up; confined",
+          "chinese": "关"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into (direction complement)",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "tiě ",
+          "normalizedPinyin": "tiě",
+          "english": "iron",
+          "chinese": "铁"
+        },
+        {
+          "displayPinyin": "lóngzi ",
+          "normalizedPinyin": "lóngzi",
+          "english": "cage",
+          "chinese": "笼子"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她对格莱特说：\u201c你每天给你哥哥做很多饭吃。\u201d",
+      "englishTranslation": "She said to Gretel: \"You must cook a lot of food for your brother every day.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "duì ",
+          "normalizedPinyin": "duì",
+          "english": "to; toward",
+          "chinese": "对"
+        },
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "for; give",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "your",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "gēge ",
+          "normalizedPinyin": "gēge",
+          "english": "older brother",
+          "chinese": "哥哥"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "make; cook",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "much; a lot of",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "fàn ",
+          "normalizedPinyin": "fàn",
+          "english": "food; meal",
+          "chinese": "饭"
+        },
+        {
+          "displayPinyin": "chī",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫想把韩塞尔养胖了再吃掉他。",
+      "englishTranslation": "The witch wanted to fatten Hansel up and then eat him.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "wanted",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "yǎng ",
+          "normalizedPinyin": "yǎng",
+          "english": "raise; feed",
+          "chinese": "养"
+        },
+        {
+          "displayPinyin": "pàng ",
+          "normalizedPinyin": "pàng",
+          "english": "fat",
+          "chinese": "胖"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "then (sequence)",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "away (result complement)",
+          "chinese": "掉"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "him",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "格莱特每天都要做饭和打扫房子。",
+      "englishTranslation": "Every day, Gretel had to cook and clean the house.",
+      "words": [
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all; every time",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "had to; must",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "cook; make",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "fàn ",
+          "normalizedPinyin": "fàn",
+          "english": "food",
+          "chinese": "饭"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "dǎsǎo ",
+          "normalizedPinyin": "dǎsǎo",
+          "english": "clean; sweep (dǎ = strike, sǎo = sweep)",
+          "chinese": "打扫"
+        },
+        {
+          "displayPinyin": "fángzi",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "每天早上，女巫都会去看韩塞尔胖了没有。",
+      "englishTranslation": "Every morning, the witch would go check if Hansel had gotten fat.",
+      "words": [
+        {
+          "displayPinyin": "Měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "zǎoshang",
+          "normalizedPinyin": "zǎoshang",
+          "english": "morning",
+          "chinese": "早上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "always; every time",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "huì ",
+          "normalizedPinyin": "huì",
+          "english": "would",
+          "chinese": "会"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "check; look at",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "pàng ",
+          "normalizedPinyin": "pàng",
+          "english": "fat",
+          "chinese": "胖"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "méiyǒu",
+          "normalizedPinyin": "méiyǒu",
+          "english": "or not (question form)",
+          "chinese": "没有"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她说：\u201c把你的手指伸出来，让我摸摸。\u201d",
+      "englishTranslation": "She said: \"Stick out your finger and let me feel it.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "your",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shǒuzhǐ ",
+          "normalizedPinyin": "shǒuzhǐ",
+          "english": "finger (shǒu = hand, zhǐ = finger)",
+          "chinese": "手指"
+        },
+        {
+          "displayPinyin": "shēn ",
+          "normalizedPinyin": "shēn",
+          "english": "stretch out",
+          "chinese": "伸"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out (direction complement)",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "let",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I; me",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "mō ",
+          "normalizedPinyin": "mō",
+          "english": "feel; touch",
+          "chinese": "摸"
+        },
+        {
+          "displayPinyin": "mo",
+          "normalizedPinyin": "mo",
+          "english": "(softening particle)",
+          "chinese": "摸"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "但是韩塞尔很聪明，他每次都伸出一根小骨头。",
+      "englishTranslation": "But Hansel was very clever; each time he stuck out a small bone instead.",
+      "words": [
+        {
+          "displayPinyin": "Dànshì ",
+          "normalizedPinyin": "dànshì",
+          "english": "but",
+          "chinese": "但是"
+        },
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "cōngmíng",
+          "normalizedPinyin": "cōngmíng",
+          "english": "clever; smart (cōng = sharp ears, míng = bright)",
+          "chinese": "聪明"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "cì ",
+          "normalizedPinyin": "cì",
+          "english": "time (occasion)",
+          "chinese": "次"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "always",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "shēn ",
+          "normalizedPinyin": "shēn",
+          "english": "stretch out",
+          "chinese": "伸"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gēn ",
+          "normalizedPinyin": "gēn",
+          "english": "(measure word for thin things)",
+          "chinese": "根"
+        },
+        {
+          "displayPinyin": "xiǎo ",
+          "normalizedPinyin": "xiǎo",
+          "english": "small",
+          "chinese": "小"
+        },
+        {
+          "displayPinyin": "gǔtou",
+          "normalizedPinyin": "gǔtou",
+          "english": "bone",
+          "chinese": "骨头"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫的眼睛不好，摸到骨头以为是手指。",
+      "englishTranslation": "The witch had bad eyesight; she felt the bone and thought it was a finger.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yǎnjīng ",
+          "normalizedPinyin": "yǎnjīng",
+          "english": "eyes (yǎn = eye, jīng = eyeball)",
+          "chinese": "眼睛"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "hǎo",
+          "normalizedPinyin": "hǎo",
+          "english": "good",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "mō ",
+          "normalizedPinyin": "mō",
+          "english": "felt; touched",
+          "chinese": "摸"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "gǔtou ",
+          "normalizedPinyin": "gǔtou",
+          "english": "bone",
+          "chinese": "骨头"
+        },
+        {
+          "displayPinyin": "yǐwéi ",
+          "normalizedPinyin": "yǐwéi",
+          "english": "thought (mistakenly)",
+          "chinese": "以为"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "shǒuzhǐ",
+          "normalizedPinyin": "shǒuzhǐ",
+          "english": "finger",
+          "chinese": "手指"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她觉得很奇怪：\u201c为什么他还是这么瘦？\u201d",
+      "englishTranslation": "She thought it was very strange: \"Why is he still so thin?\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "juéde ",
+          "normalizedPinyin": "juéde",
+          "english": "felt; thought",
+          "chinese": "觉得"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "qíguài",
+          "normalizedPinyin": "qíguài",
+          "english": "strange (qí = odd, guài = weird)",
+          "chinese": "奇怪"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "wèishénme ",
+          "normalizedPinyin": "wèishénme",
+          "english": "why",
+          "chinese": "为什么"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "háishì ",
+          "normalizedPinyin": "háishì",
+          "english": "still",
+          "chinese": "还是"
+        },
+        {
+          "displayPinyin": "zhème ",
+          "normalizedPinyin": "zhème",
+          "english": "so; this much",
+          "chinese": "这么"
+        },
+        {
+          "displayPinyin": "shòu",
+          "normalizedPinyin": "shòu",
+          "english": "thin",
+          "chinese": "瘦"
+        },
+        {
+          "displayPinyin": "？\u201d",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "过了很多天，女巫等不及了。",
+      "englishTranslation": "After many days, the witch couldn't wait any longer.",
+      "words": [
+        {
+          "displayPinyin": "Guò ",
+          "normalizedPinyin": "guò",
+          "english": "passed",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "tiān",
+          "normalizedPinyin": "tiān",
+          "english": "days",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "děng ",
+          "normalizedPinyin": "děng",
+          "english": "wait",
+          "chinese": "等"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "jí ",
+          "normalizedPinyin": "jí",
+          "english": "urgent (can't wait)",
+          "chinese": "及"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她说：\u201c不管胖不胖，今天我就要吃了他！\u201d",
+      "englishTranslation": "She said: \"Fat or not, today I'm going to eat him!\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "bùguǎn ",
+          "normalizedPinyin": "bùguǎn",
+          "english": "regardless of; no matter",
+          "chinese": "不管"
+        },
+        {
+          "displayPinyin": "pàng ",
+          "normalizedPinyin": "pàng",
+          "english": "fat",
+          "chinese": "胖"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "pàng",
+          "normalizedPinyin": "pàng",
+          "english": "fat",
+          "chinese": "胖"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jīntiān ",
+          "normalizedPinyin": "jīntiān",
+          "english": "today",
+          "chinese": "今天"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "jiù ",
+          "normalizedPinyin": "jiù",
+          "english": "then; right now (emphasis)",
+          "chinese": "就"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "going to; must",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "him",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "！\u201d",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫让格莱特去烧火，把烤炉烧热。",
+      "englishTranslation": "The witch told Gretel to light a fire and heat up the oven.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "told; let",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "shāo ",
+          "normalizedPinyin": "shāo",
+          "english": "burn; light",
+          "chinese": "烧"
+        },
+        {
+          "displayPinyin": "huǒ",
+          "normalizedPinyin": "huǒ",
+          "english": "fire",
+          "chinese": "火"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "kǎolú ",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven (kǎo = bake, lú = furnace)",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "shāo ",
+          "normalizedPinyin": "shāo",
+          "english": "heat up",
+          "chinese": "烧"
+        },
+        {
+          "displayPinyin": "rè",
+          "normalizedPinyin": "rè",
+          "english": "hot",
+          "chinese": "热"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "然后她对格莱特说：\u201c你进去看看烤炉够不够热。\u201d",
+      "englishTranslation": "Then she said to Gretel: \"Go inside and check if the oven is hot enough.\"",
+      "words": [
+        {
+          "displayPinyin": "Ránhòu ",
+          "normalizedPinyin": "ránhòu",
+          "english": "then; after that",
+          "chinese": "然后"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "duì ",
+          "normalizedPinyin": "duì",
+          "english": "to; toward",
+          "chinese": "对"
+        },
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go (direction complement)",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "look; check",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "kan ",
+          "normalizedPinyin": "kan",
+          "english": "(brief action particle)",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "kǎolú ",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "gòu ",
+          "normalizedPinyin": "gòu",
+          "english": "enough",
+          "chinese": "够"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "gòu ",
+          "normalizedPinyin": "gòu",
+          "english": "enough",
+          "chinese": "够"
+        },
+        {
+          "displayPinyin": "rè",
+          "normalizedPinyin": "rè",
+          "english": "hot",
+          "chinese": "热"
+        },
+        {
+          "displayPinyin": "。\u201d",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "格莱特知道女巫想把她也推进烤炉里。",
+      "englishTranslation": "Gretel knew the witch wanted to push her into the oven too.",
+      "words": [
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "zhīdào ",
+          "normalizedPinyin": "zhīdào",
+          "english": "knew",
+          "chinese": "知道"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "wanted",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also; too",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "tuī ",
+          "normalizedPinyin": "tuī",
+          "english": "push",
+          "chinese": "推"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "kǎolú ",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "格莱特说：\u201c我不知道怎么进去，你能给我看看吗？\u201d",
+      "englishTranslation": "Gretel said: \"I don't know how to get in, can you show me?\"",
+      "words": [
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：\u201c",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：\u201c"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "zhīdào ",
+          "normalizedPinyin": "zhīdào",
+          "english": "know",
+          "chinese": "知道"
+        },
+        {
+          "displayPinyin": "zěnme ",
+          "normalizedPinyin": "zěnme",
+          "english": "how",
+          "chinese": "怎么"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "qù",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "néng ",
+          "normalizedPinyin": "néng",
+          "english": "can",
+          "chinese": "能"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "for; give",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "me",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "show; look",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "kan ",
+          "normalizedPinyin": "kan",
+          "english": "(brief action particle)",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "ma",
+          "normalizedPinyin": "ma",
+          "english": "(question particle)",
+          "chinese": "吗"
+        },
+        {
+          "displayPinyin": "？\u201d",
+          "normalizedPinyin": "",
+          "english": "?",
+          "chinese": "？\u201d"
+        }
+      ]
+    },
+    {
+      "chineseText": "女巫弯下腰，把头伸进了烤炉。",
+      "englishTranslation": "The witch bent down and stuck her head into the oven.",
+      "words": [
+        {
+          "displayPinyin": "Nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "wān ",
+          "normalizedPinyin": "wān",
+          "english": "bent",
+          "chinese": "弯"
+        },
+        {
+          "displayPinyin": "xià ",
+          "normalizedPinyin": "xià",
+          "english": "down (direction complement)",
+          "chinese": "下"
+        },
+        {
+          "displayPinyin": "yāo",
+          "normalizedPinyin": "yāo",
+          "english": "waist",
+          "chinese": "腰"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tóu ",
+          "normalizedPinyin": "tóu",
+          "english": "head",
+          "chinese": "头"
+        },
+        {
+          "displayPinyin": "shēn ",
+          "normalizedPinyin": "shēn",
+          "english": "stretched",
+          "chinese": "伸"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "kǎolú",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "格莱特用力一推，把女巫推进了烤炉里！",
+      "englishTranslation": "Gretel gave a hard push and shoved the witch into the oven!",
+      "words": [
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "yòng ",
+          "normalizedPinyin": "yòng",
+          "english": "use",
+          "chinese": "用"
+        },
+        {
+          "displayPinyin": "lì ",
+          "normalizedPinyin": "lì",
+          "english": "strength; force",
+          "chinese": "力"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one (sudden action)",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "tuī",
+          "normalizedPinyin": "tuī",
+          "english": "push",
+          "chinese": "推"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "tuī ",
+          "normalizedPinyin": "tuī",
+          "english": "pushed",
+          "chinese": "推"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "kǎolú ",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "！",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！"
+        }
+      ]
+    },
+    {
+      "chineseText": "然后她快快地关上了烤炉的门。",
+      "englishTranslation": "Then she quickly shut the oven door.",
+      "words": [
+        {
+          "displayPinyin": "Ránhòu ",
+          "normalizedPinyin": "ránhòu",
+          "english": "then",
+          "chinese": "然后"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "kuài ",
+          "normalizedPinyin": "kuài",
+          "english": "quickly",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "kuài ",
+          "normalizedPinyin": "kuài",
+          "english": "quickly (repeated for emphasis)",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverbial particle)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "guān ",
+          "normalizedPinyin": "guān",
+          "english": "closed; shut",
+          "chinese": "关"
+        },
+        {
+          "displayPinyin": "shang ",
+          "normalizedPinyin": "shang",
+          "english": "up (result complement)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "kǎolú ",
+          "normalizedPinyin": "kǎolú",
+          "english": "oven",
+          "chinese": "烤炉"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "mén",
+          "normalizedPinyin": "mén",
+          "english": "door",
+          "chinese": "门"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "坏女巫再也不能伤害别人了。",
+      "englishTranslation": "The evil witch could never hurt anyone again.",
+      "words": [
+        {
+          "displayPinyin": "Huài ",
+          "normalizedPinyin": "huài",
+          "english": "bad; evil",
+          "chinese": "坏"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "again",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also (with 再, means 'never again')",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "néng ",
+          "normalizedPinyin": "néng",
+          "english": "can",
+          "chinese": "能"
+        },
+        {
+          "displayPinyin": "shānghài ",
+          "normalizedPinyin": "shānghài",
+          "english": "hurt; harm (shāng = wound, hài = harm)",
+          "chinese": "伤害"
+        },
+        {
+          "displayPinyin": "biérén ",
+          "normalizedPinyin": "biérén",
+          "english": "others; other people",
+          "chinese": "别人"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "格莱特跑去打开了笼子的门。",
+      "englishTranslation": "Gretel ran to open the cage door.",
+      "words": [
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go (direction complement)",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "dǎ ",
+          "normalizedPinyin": "dǎ",
+          "english": "hit; open",
+          "chinese": "打"
+        },
+        {
+          "displayPinyin": "kāi ",
+          "normalizedPinyin": "kāi",
+          "english": "open (result complement)",
+          "chinese": "开"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "lóngzi ",
+          "normalizedPinyin": "lóngzi",
+          "english": "cage",
+          "chinese": "笼子"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "mén",
+          "normalizedPinyin": "mén",
+          "english": "door",
+          "chinese": "门"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "韩塞尔跑了出来，两个人抱在一起哭了。",
+      "englishTranslation": "Hansel ran out, and the two of them hugged each other and cried.",
+      "words": [
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "liǎng ",
+          "normalizedPinyin": "liǎng",
+          "english": "two",
+          "chinese": "两"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "rén ",
+          "normalizedPinyin": "rén",
+          "english": "people",
+          "chinese": "人"
+        },
+        {
+          "displayPinyin": "bào ",
+          "normalizedPinyin": "bào",
+          "english": "hugged",
+          "chinese": "抱"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "yīqǐ ",
+          "normalizedPinyin": "yīqǐ",
+          "english": "together",
+          "chinese": "一起"
+        },
+        {
+          "displayPinyin": "kū ",
+          "normalizedPinyin": "kū",
+          "english": "cried",
+          "chinese": "哭"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们在女巫的房子里找到了很多珠宝。",
+      "englishTranslation": "They found a lot of jewels in the witch's house.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "nǚwū ",
+          "normalizedPinyin": "nǚwū",
+          "english": "witch",
+          "chinese": "女巫"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "fángzi ",
+          "normalizedPinyin": "fángzi",
+          "english": "house",
+          "chinese": "房子"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "zhǎo ",
+          "normalizedPinyin": "zhǎo",
+          "english": "found",
+          "chinese": "找"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "zhūbǎo",
+          "normalizedPinyin": "zhūbǎo",
+          "english": "jewels; treasure (zhū = pearl, bǎo = treasure)",
+          "chinese": "珠宝"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们把珠宝装进口袋里，开始找回家的路。",
+      "englishTranslation": "They put the jewels in their pockets and started looking for the way home.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "zhūbǎo ",
+          "normalizedPinyin": "zhūbǎo",
+          "english": "jewels",
+          "chinese": "珠宝"
+        },
+        {
+          "displayPinyin": "zhuāng ",
+          "normalizedPinyin": "zhuāng",
+          "english": "put; packed",
+          "chinese": "装"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "kǒudài ",
+          "normalizedPinyin": "kǒudài",
+          "english": "pocket (kǒu = mouth, dài = bag)",
+          "chinese": "口袋"
+        },
+        {
+          "displayPinyin": "lǐ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "kāishǐ ",
+          "normalizedPinyin": "kāishǐ",
+          "english": "started",
+          "chinese": "开始"
+        },
+        {
+          "displayPinyin": "zhǎo ",
+          "normalizedPinyin": "zhǎo",
+          "english": "look for; find",
+          "chinese": "找"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "lù",
+          "normalizedPinyin": "lù",
+          "english": "road; way",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "走了很长时间，他们终于看到了自己的家。",
+      "englishTranslation": "After walking for a long time, they finally saw their home.",
+      "words": [
+        {
+          "displayPinyin": "Zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walked",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "cháng ",
+          "normalizedPinyin": "cháng",
+          "english": "long",
+          "chinese": "长"
+        },
+        {
+          "displayPinyin": "shíjiān",
+          "normalizedPinyin": "shíjiān",
+          "english": "time",
+          "chinese": "时间"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "zhōngyú ",
+          "normalizedPinyin": "zhōngyú",
+          "english": "finally (zhōng = end, yú = at)",
+          "chinese": "终于"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "saw",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "zìjǐ ",
+          "normalizedPinyin": "zìjǐ",
+          "english": "their own",
+          "chinese": "自己"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "爸爸看到他们，高兴地跑了过来。",
+      "englishTranslation": "Their father saw them and happily ran over to them.",
+      "words": [
+        {
+          "displayPinyin": "Bàba ",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "saw",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "tāmen",
+          "normalizedPinyin": "tāmen",
+          "english": "them",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "gāoxìng ",
+          "normalizedPinyin": "gāoxìng",
+          "english": "happy",
+          "chinese": "高兴"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(adverbial particle)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "ran",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "over (direction complement)",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "继母已经不在了，她离开了这个家。",
+      "englishTranslation": "The stepmother was already gone; she had left the home.",
+      "words": [
+        {
+          "displayPinyin": "Jìmǔ ",
+          "normalizedPinyin": "jìmǔ",
+          "english": "stepmother",
+          "chinese": "继母"
+        },
+        {
+          "displayPinyin": "yǐjīng ",
+          "normalizedPinyin": "yǐjīng",
+          "english": "already",
+          "chinese": "已经"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "here; present",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "líkāi ",
+          "normalizedPinyin": "líkāi",
+          "english": "left; departed (lí = leave, kāi = open)",
+          "chinese": "离开"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "韩塞尔和格莱特把珠宝给了爸爸。",
+      "englishTranslation": "Hansel and Gretel gave the jewels to their father.",
+      "words": [
+        {
+          "displayPinyin": "Hán sài ěr ",
+          "normalizedPinyin": "hánsàiěr",
+          "english": "Hansel",
+          "chinese": "韩塞尔"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "Gé lái tè ",
+          "normalizedPinyin": "géláitè",
+          "english": "Gretel",
+          "chinese": "格莱特"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(object marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "zhūbǎo ",
+          "normalizedPinyin": "zhūbǎo",
+          "english": "jewels",
+          "chinese": "珠宝"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "gave",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "bàba",
+          "normalizedPinyin": "bàba",
+          "english": "father",
+          "chinese": "爸爸"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "从那以后，他们一家人再也不穷了。",
+      "englishTranslation": "From then on, their family was never poor again.",
+      "words": [
+        {
+          "displayPinyin": "Cóng ",
+          "normalizedPinyin": "cóng",
+          "english": "from",
+          "chinese": "从"
+        },
+        {
+          "displayPinyin": "nà ",
+          "normalizedPinyin": "nà",
+          "english": "that",
+          "chinese": "那"
+        },
+        {
+          "displayPinyin": "yǐhòu",
+          "normalizedPinyin": "yǐhòu",
+          "english": "after; from then on (yǐ = by, hòu = after)",
+          "chinese": "以后"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "their",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "family",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "rén ",
+          "normalizedPinyin": "rén",
+          "english": "people",
+          "chinese": "人"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "again",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also (with 再, means 'never again')",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "qióng ",
+          "normalizedPinyin": "qióng",
+          "english": "poor",
+          "chinese": "穷"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们过上了幸福快乐的生活。",
+      "englishTranslation": "They lived a happy and joyful life.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "live; spend (life)",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "shang ",
+          "normalizedPinyin": "shang",
+          "english": "up (result complement; started living)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "xìngfú ",
+          "normalizedPinyin": "xìngfú",
+          "english": "happy; blessed (xìng = fortunate, fú = fortune)",
+          "chinese": "幸福"
+        },
+        {
+          "displayPinyin": "kuàilè ",
+          "normalizedPinyin": "kuàilè",
+          "english": "joyful (kuài = fast/happy, lè = joy)",
+          "chinese": "快乐"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shēnghuó",
+          "normalizedPinyin": "shēnghuó",
+          "english": "life (shēng = live, huó = alive)",
+          "chinese": "生活"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    }
+  ]
+}
