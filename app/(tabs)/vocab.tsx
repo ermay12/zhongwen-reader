@@ -10,6 +10,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Modal,
   Pressable,
   StyleSheet,
   Text,
@@ -31,13 +32,14 @@ interface VocabEntry {
 }
 
 export default function VocabScreen() {
-  const { seenWordsSet, learnedWordsSet, isLoaded: wordsLoaded } = useWordStore();
+  const { seenWordsSet, learnedWordsSet, markLearned, isLoaded: wordsLoaded } = useWordStore();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
 
   const [vocabList, setVocabList] = useState<VocabEntry[]>([]);
   const [isVocabLoading, setIsVocabLoading] = useState(true);
   const [expandedWord, setExpandedWord] = useState<string | null>(null);
+  const [confirmWord, setConfirmWord] = useState<VocabEntry | null>(null);
 
   useEffect(() => {
     if (!wordsLoaded || !progressLoaded || !dictionaryReady) return;
@@ -229,6 +231,18 @@ export default function VocabScreen() {
               <View style={styles.frequencyBadge}>
                 <Text style={styles.frequencyText}>x{item.frequency}</Text>
               </View>
+              <Pressable
+                onPress={(e) => {
+                  e.stopPropagation();
+                  setConfirmWord(item);
+                }}
+                style={({ pressed }) => [
+                  styles.learnedIconButton,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Ionicons name="checkmark-circle-outline" size={22} color={Colors.primary} />
+              </Pressable>
               <Ionicons
                 name={isExpanded ? 'chevron-up' : 'chevron-down'}
                 size={18}
@@ -278,6 +292,43 @@ export default function VocabScreen() {
         }
         contentContainerStyle={styles.listContent}
       />
+
+      {/* Confirmation modal for marking a word as learned */}
+      <Modal
+        visible={confirmWord !== null}
+        transparent
+        animationType="none"
+        onRequestClose={() => setConfirmWord(null)}
+      >
+        <Pressable style={styles.modalBackdrop} onPress={() => setConfirmWord(null)}>
+          <Pressable style={styles.modalCard} onPress={() => {}}>
+            {confirmWord && (
+              <>
+                <Text style={styles.modalChinese}>{confirmWord.chinese}</Text>
+                <Text style={styles.modalPinyin}>{confirmWord.displayPinyin.trim()}</Text>
+                <Text style={styles.modalMessage}>Mark this word as learned?</Text>
+                <View style={styles.modalButtons}>
+                  <Pressable
+                    onPress={() => setConfirmWord(null)}
+                    style={({ pressed }) => [styles.modalCancelButton, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.modalCancelText}>Cancel</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      markLearned(confirmWord.normalizedPinyin);
+                      setConfirmWord(null);
+                    }}
+                    style={({ pressed }) => [styles.modalConfirmButton, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.modalConfirmText}>I know this word</Text>
+                  </Pressable>
+                </View>
+              </>
+            )}
+          </Pressable>
+        </Pressable>
+      </Modal>
     </View>
   );
 }
@@ -410,5 +461,77 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.textSecondary,
     opacity: 0.7,
+  },
+  learnedIconButton: {
+    padding: 2,
+  },
+  pressed: {
+    opacity: 0.6,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalCard: {
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
+    padding: 24,
+    width: '80%',
+    maxWidth: 300,
+    alignItems: 'center',
+    gap: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  modalChinese: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: Colors.text,
+  },
+  modalPinyin: {
+    fontSize: 18,
+    color: Colors.textSecondary,
+  },
+  modalMessage: {
+    fontSize: 16,
+    color: Colors.text,
+    marginTop: 8,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 16,
+    width: '100%',
+  },
+  modalCancelButton: {
+    flex: 1,
+    backgroundColor: Colors.translationBg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  modalCancelText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: Colors.text,
+  },
+  modalConfirmButton: {
+    flex: 1,
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  modalConfirmText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: Colors.textLight,
   },
 });
