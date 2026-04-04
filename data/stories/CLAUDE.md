@@ -31,15 +31,16 @@ export const stories: Story[] = [
   "titleTranslation": "Story Name", // English title
   "sentences": [
     {
-      "chineseText": "中文句子。", // Full sentence in Chinese characters (used for TTS)
-      "englishTranslation": "Chinese sentence.", // Natural English translation
+      "chineseText": "她看到了他。", // Full sentence in Chinese characters (used for TTS)
+      "englishTranslation": "She saw him.", // Natural English translation
       "words": [
-        {
-          "displayPinyin": "Zhōngwén ", // Pinyin as displayed to user (see rules below)
-          "normalizedPinyin": "zhōngwén", // Lowercase, no spaces, no punctuation
-          "english": "Chinese language", // Contextual English meaning
-          "chinese": "中文", // Chinese characters for this word (used for TTS)
-        },
+        // Each word is one tappable token — no spaces inside displayPinyin
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "look", "chinese": "看" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement)", "chinese": "到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "him", "chinese": "他" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
       ],
     },
   ],
@@ -48,10 +49,38 @@ export const stories: Story[] = [
 
 ## Word Formatting Rules
 
+### Word boundaries
+
+Each entry in the `words` array becomes a single tappable token in the app. **A word entry's `displayPinyin` must never contain an internal space** — if there would be a space, that signals two separate words that each need their own entry.
+
+#### One word per syllable group
+
+Split on every natural pinyin space. Each Chinese character (or tight multi-character compound with no internal pinyin space) gets its own word entry:
+
+- **Verb + complement** → separate entries: 看 `kàn` + 到 `dào`, not ~~看到 `kàn dào`~~
+- **Adjective + noun pairs** → separate entries: 大 `dà` + 声 `shēng`, not ~~大声 `dà shēng`~~
+- **Ordinal prefix + number** → separate entries: 第 `dì` + 一 `yī`, not ~~第一 `dì yī`~~
+- **Tight compounds** (no space in pinyin) stay as one entry: 从前 `cóngqián`, 森林 `sēnlín`, 告诉 `gàosù`
+
+#### Names are the exception
+
+Proper nouns (character names, place names, historical titles) remain a single word entry even though their pinyin has spaces. This keeps names as one tappable unit:
+
+- `小红帽` → `Xiǎo Hóng Mào` (one entry)
+- `杰克` → `Jié Kè` (one entry)
+- `齐宣王` → `Qí Xuān Wáng` (one entry)
+- `姜饼人` → `Jiāng bǐng rén` (one entry)
+- `老奶奶` → `Lǎo nǎinai` (one entry, character title)
+
+#### Aspect particles are separate
+
+Per standard pinyin orthography, the particles 了, 着, 过, 的, 地, 得 are always their own word entry, separate from the preceding verb or adjective.
+
 ### displayPinyin
 
 This is exactly what the user sees. The concatenation of all `displayPinyin` values in a sentence must produce a properly spaced, readable pinyin sentence.
 
+- **No internal spaces** (except for names, see above).
 - **Include tone marks**: Use proper Unicode tone marks (ā á ǎ à, ē é ě è, ī í ǐ ì, ō ó ǒ ò, ū ú ǔ ù, ǖ ǘ ǚ ǜ).
 - **Capitalize** the first word of each sentence.
 - **Trailing space**: Add a trailing space after each word that should be visually separated from the next. Do NOT add a trailing space before punctuation.
@@ -61,7 +90,8 @@ Examples:
 
 ```
 "Tāmen "  — trailing space, capitalized (sentence start)
-"zhǎng dà " — multi-syllable word with internal space, trailing space
+"zhǎng "  — single-syllable word, trailing space
+"dà "     — separate word (was part of 长大, now split)
 "le"      — no trailing space (punctuation follows)
 "，"      — punctuation token, no space
 "。"      — sentence-ending punctuation
@@ -73,7 +103,9 @@ This is the dictionary key used to track word learning status across the entire 
 
 - Lowercase, with tone marks preserved
 - No spaces, no punctuation
-- Multi-syllable words are joined: `zhǎngdà` (not `zhǎng dà`)
+- For single-character words, this is just the syllable: `kàn`, `dào`, `le`
+- For multi-character non-name words (tight compounds), syllables are joined: `cóngqián`, `sēnlín`
+- For names, all syllables are joined: `xiǎohóngmào`, `jiékè`
 - Punctuation tokens use `""` (empty string)
 - **Be consistent**: the same Chinese word must always use the same `normalizedPinyin` across all stories
 
@@ -81,12 +113,13 @@ This is the dictionary key used to track word learning status across the entire 
 
 A contextual translation aimed at first-time Chinese learners. Most definitions should be brief (1-4 words), but important words deserve more detail. The goal is to help a learner understand _why_ a word means what it means.
 
-**Compound words** — break down the components when it aids understanding:
+**Tight compound words** (multi-character, no pinyin space) — break down the components when it aids understanding:
 
-- `"grew up (zhǎng = grow, dà = big)"`
-- `"ran to (pǎo = run, dào = arrive at)"`
-- `"once upon a time (cóng = from, qián = before)"`
-- `"fireplace (bì = wall, lú = furnace)"`
+- `"once upon a time (cóng = from, qián = before)"` for 从前
+- `"fireplace (bì = wall, lú = furnace)"` for 壁炉
+- `"stranger (mò = unfamiliar, shēng = unknown, rén = person)"` for 陌生人
+
+Since verb+complement pairs are now separate word entries, each gets its own simple english. For example, 看到 is split into 看 `"look"` and 到 `"(result complement)"`.
 
 **Grammar particles** — use parenthetical descriptions that explain function:
 
@@ -159,10 +192,11 @@ Before finalizing a story, verify:
 
 1. **chineseText reconstruction**: Concatenating all `word.chinese` values in a sentence should exactly equal `chineseText`.
 2. **displayPinyin readability**: Concatenating all `word.displayPinyin` values should produce a natural, readable pinyin sentence.
-3. **normalizedPinyin consistency**: Check that common words (他, 她, 了, 的, 是, etc.) use the same `normalizedPinyin` as existing stories.
-4. **Valid JSON**: The file must be parseable as JSON. Run `python3 -c "import json; json.load(open('filename.json'))"` to verify.
-5. **No ASCII quotes inside strings**: Search for patterns where `"` appears inside Chinese text — these will break JSON.
-6. **No smart quotes as JSON delimiters**: Unicode smart quotes (`"` U+201C, `"` U+201D) must ONLY appear inside string values (for Chinese quoted speech), never as JSON structural quotes. All JSON property names and string delimiters must use ASCII `"` (U+0022). This is a common issue when editing these files — always validate after editing.
+3. **No internal spaces in displayPinyin**: Every non-name word's `displayPinyin` (after stripping trailing space) must contain no spaces. If it does, split it into separate word entries.
+4. **normalizedPinyin consistency**: Check that common words (他, 她, 了, 的, 是, etc.) use the same `normalizedPinyin` as existing stories.
+5. **Valid JSON**: The file must be parseable as JSON. Run `python3 -c "import json; json.load(open('filename.json'))"` to verify.
+6. **No ASCII quotes inside strings**: Search for patterns where `"` appears inside Chinese text — these will break JSON.
+7. **No smart quotes as JSON delimiters**: Unicode smart quotes (`"` U+201C, `"` U+201D) must ONLY appear inside string values (for Chinese quoted speech), never as JSON structural quotes. All JSON property names and string delimiters must use ASCII `"` (U+0022). This is a common issue when editing these files — always validate after editing.
 
 ## Content Guidelines
 
