@@ -1,4 +1,5 @@
 import { Story } from "@/types/story";
+import cinderella from "./stories/cinderella.json";
 import chickenLittle from "./stories/chicken-little.json";
 import goldilocks from "./stories/goldilocks.json";
 import hanselAndGretel from "./stories/hansel-and-gretel.json";
@@ -19,6 +20,7 @@ export const stories: Story[] = [
   theGingerbreadMan as Story,
   peterRabbit as Story,
   hanselAndGretel as Story,
+  cinderella as Story,
 ];
 
 export function getStoryById(id: string): Story | undefined {

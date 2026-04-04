@@ -1,0 +1,478 @@
+{
+  "id": "cinderella",
+  "title": "Huī Gūniáng",
+  "titleTranslation": "Cinderella",
+  "sentences": [
+    {
+      "chineseText": "从前，有一个女孩叫灰姑娘。",
+      "englishTranslation": "Once upon a time, there was a girl named Cinderella.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time (cóng = from, qián = before)", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "nǚhái ", "normalizedPinyin": "nǚhái", "english": "girl (nǚ = female, hái = child)", "chinese": "女孩" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "named/called", "chinese": "叫" },
+        { "displayPinyin": "Huī Gūniáng", "normalizedPinyin": "huīgūniáng", "english": "Cinderella (huī = ash/gray, gū = girl, niáng = young woman)", "chinese": "灰姑娘" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她和继母还有两个姐姐住在一起。",
+      "englishTranslation": "She lived with her stepmother and two stepsisters.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "jìmǔ ", "normalizedPinyin": "jìmǔ", "english": "stepmother (jì = step-, mǔ = mother)", "chinese": "继母" },
+        { "displayPinyin": "hái ", "normalizedPinyin": "hái", "english": "and also", "chinese": "还" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there are", "chinese": "有" },
+        { "displayPinyin": "liǎng ", "normalizedPinyin": "liǎng", "english": "two", "chinese": "两" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "jiějie ", "normalizedPinyin": "jiějie", "english": "older sister", "chinese": "姐姐" },
+        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "live", "chinese": "住" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in/at", "chinese": "在" },
+        { "displayPinyin": "yīqǐ", "normalizedPinyin": "yīqǐ", "english": "together (yī = one, qǐ = start)", "chinese": "一起" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "继母和姐姐们对她很不好。",
+      "englishTranslation": "The stepmother and stepsisters were very unkind to her.",
+      "words": [
+        { "displayPinyin": "Jìmǔ ", "normalizedPinyin": "jìmǔ", "english": "stepmother", "chinese": "继母" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "jiějie ", "normalizedPinyin": "jiějie", "english": "older sister", "chinese": "姐姐" },
+        { "displayPinyin": "men ", "normalizedPinyin": "men", "english": "(plural marker)", "chinese": "们" },
+        { "displayPinyin": "duì ", "normalizedPinyin": "duì", "english": "to; toward (directs action at someone)", "chinese": "对" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not", "chinese": "不" },
+        { "displayPinyin": "hǎo", "normalizedPinyin": "hǎo", "english": "good/kind", "chinese": "好" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她每天都要做所有的家务。",
+      "englishTranslation": "She had to do all the housework every day.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "měi ", "normalizedPinyin": "měi", "english": "every", "chinese": "每" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "dōu ", "normalizedPinyin": "dōu", "english": "all/always", "chinese": "都" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "must/have to", "chinese": "要" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "do", "chinese": "做" },
+        { "displayPinyin": "suǒ ", "normalizedPinyin": "suǒ", "english": "all (suǒ yǒu = all/every)", "chinese": "所" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "have (suǒ yǒu = all)", "chinese": "有" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "jiāwù", "normalizedPinyin": "jiāwù", "english": "housework (jiā = home, wù = tasks)", "chinese": "家务" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "有一天，国王要举办一场舞会。",
+      "englishTranslation": "One day, the king was going to hold a grand ball.",
+      "words": [
+        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was (yǒu yī tiān = one day)", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tiān", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "guówáng ", "normalizedPinyin": "guówáng", "english": "king (guó = country, wáng = king)", "chinese": "国王" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "going to/want to", "chinese": "要" },
+        { "displayPinyin": "jǔ ", "normalizedPinyin": "jǔ", "english": "hold/raise", "chinese": "举" },
+        { "displayPinyin": "bàn ", "normalizedPinyin": "bàn", "english": "organize/hold (jǔ bàn = host an event)", "chinese": "办" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "chǎng ", "normalizedPinyin": "chǎng", "english": "(measure word for events)", "chinese": "场" },
+        { "displayPinyin": "wǔhuì", "normalizedPinyin": "wǔhuì", "english": "ball/dance party (wǔ = dance, huì = gathering)", "chinese": "舞会" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "全国的姑娘都可以参加。",
+      "englishTranslation": "Every girl in the kingdom could attend.",
+      "words": [
+        { "displayPinyin": "Quán ", "normalizedPinyin": "quán", "english": "entire/all", "chinese": "全" },
+        { "displayPinyin": "guó ", "normalizedPinyin": "guó", "english": "country/kingdom", "chinese": "国" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "gūniáng ", "normalizedPinyin": "gūniáng", "english": "girl/young woman", "chinese": "姑娘" },
+        { "displayPinyin": "dōu ", "normalizedPinyin": "dōu", "english": "all/each", "chinese": "都" },
+        { "displayPinyin": "kěyǐ ", "normalizedPinyin": "kěyǐ", "english": "can/may (kě = able, yǐ = by means of)", "chinese": "可以" },
+        { "displayPinyin": "cān ", "normalizedPinyin": "cān", "english": "attend (cān jiā = attend)", "chinese": "参" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "join (cān jiā = attend)", "chinese": "加" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "继母和姐姐们高兴地去准备了。",
+      "englishTranslation": "The stepmother and stepsisters happily went to prepare.",
+      "words": [
+        { "displayPinyin": "Jìmǔ ", "normalizedPinyin": "jìmǔ", "english": "stepmother", "chinese": "继母" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "jiějie ", "normalizedPinyin": "jiějie", "english": "older sister", "chinese": "姐姐" },
+        { "displayPinyin": "men ", "normalizedPinyin": "men", "english": "(plural marker)", "chinese": "们" },
+        { "displayPinyin": "gāo ", "normalizedPinyin": "gāo", "english": "high/happy (gāo xìng = happy)", "chinese": "高" },
+        { "displayPinyin": "xìng ", "normalizedPinyin": "xìng", "english": "mood (gāo xìng = happy)", "chinese": "兴" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to verb)", "chinese": "地" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
+        { "displayPinyin": "zhǔn ", "normalizedPinyin": "zhǔn", "english": "prepare (zhǔn bèi = prepare)", "chinese": "准" },
+        { "displayPinyin": "bèi ", "normalizedPinyin": "bèi", "english": "ready (zhǔn bèi = get ready)", "chinese": "备" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她们不让灰姑娘去参加。",
+      "englishTranslation": "They wouldn't let Cinderella go.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they (female)", "chinese": "她们" },
+        { "displayPinyin": "bù ", "normalizedPinyin": "bù", "english": "not/wouldn't", "chinese": "不" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "let/allow", "chinese": "让" },
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go", "chinese": "去" },
+        { "displayPinyin": "cān ", "normalizedPinyin": "cān", "english": "attend (cān jiā = attend)", "chinese": "参" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "join (cān jiā = attend)", "chinese": "加" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "灰姑娘哭了起来。",
+      "englishTranslation": "Cinderella started to cry.",
+      "words": [
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "kū ", "normalizedPinyin": "kū", "english": "cry", "chinese": "哭" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "qǐ ", "normalizedPinyin": "qǐ", "english": "(起来 = start to; directional complement)", "chinese": "起" },
+        { "displayPinyin": "lái", "normalizedPinyin": "lái", "english": "come (起来 = start/begin doing)", "chinese": "来" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "突然，一位仙女出现了。",
+      "englishTranslation": "Suddenly, a fairy appeared.",
+      "words": [
+        { "displayPinyin": "Tūrán", "normalizedPinyin": "tūrán", "english": "suddenly (tū = sudden, rán = like that)", "chinese": "突然" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "wèi ", "normalizedPinyin": "wèi", "english": "(measure word for respected people)", "chinese": "位" },
+        { "displayPinyin": "xiānnǚ ", "normalizedPinyin": "xiānnǚ", "english": "fairy (xiān = celestial, nǚ = woman)", "chinese": "仙女" },
+        { "displayPinyin": "chū ", "normalizedPinyin": "chū", "english": "come out", "chinese": "出" },
+        { "displayPinyin": "xiàn ", "normalizedPinyin": "xiàn", "english": "appear (chū xiàn = appear)", "chinese": "现" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "仙女说：“不要哭，我来帮你。”",
+      "englishTranslation": "The fairy said: \"Don't cry, I'm here to help you.\"",
+      "words": [
+        { "displayPinyin": "Xiānnǚ ", "normalizedPinyin": "xiānnǚ", "english": "fairy", "chinese": "仙女" },
+        { "displayPinyin": "shuō ", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：“" },
+        { "displayPinyin": "Bù ", "normalizedPinyin": "bù", "english": "don't (bù yào = don't, imperative)", "chinese": "不" },
+        { "displayPinyin": "yào ", "normalizedPinyin": "yào", "english": "want to (bù yào = don't)", "chinese": "要" },
+        { "displayPinyin": "kū", "normalizedPinyin": "kū", "english": "cry", "chinese": "哭" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "wǒ ", "normalizedPinyin": "wǒ", "english": "I", "chinese": "我" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come/here to", "chinese": "来" },
+        { "displayPinyin": "bāng ", "normalizedPinyin": "bāng", "english": "help", "chinese": "帮" },
+        { "displayPinyin": "nǐ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "。”", "normalizedPinyin": "", "english": ".", "chinese": "。”" }
+      ]
+    },
+    {
+      "chineseText": "她用魔法把南瓜变成了马车。",
+      "englishTranslation": "She used magic to turn a pumpkin into a carriage.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "yòng ", "normalizedPinyin": "yòng", "english": "used (indicates using something)", "chinese": "用" },
+        { "displayPinyin": "mófǎ ", "normalizedPinyin": "mófǎ", "english": "magic (mó = magic, fǎ = method)", "chinese": "魔法" },
+        { "displayPinyin": "bǎ ", "normalizedPinyin": "bǎ", "english": "(bǎ construction: marks object being acted upon)", "chinese": "把" },
+        { "displayPinyin": "nánguā ", "normalizedPinyin": "nánguā", "english": "pumpkin (nán = south, guā = melon)", "chinese": "南瓜" },
+        { "displayPinyin": "biàn ", "normalizedPinyin": "biàn", "english": "turn/transform", "chinese": "变" },
+        { "displayPinyin": "chéng ", "normalizedPinyin": "chéng", "english": "(result complement: become)", "chinese": "成" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "mǎchē", "normalizedPinyin": "mǎchē", "english": "carriage (mǎ = horse, chē = vehicle)", "chinese": "马车" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她给了灰姑娘一件漂亮的裙子。",
+      "englishTranslation": "She gave Cinderella a beautiful dress.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "gave", "chinese": "给" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "jiàn ", "normalizedPinyin": "jiàn", "english": "(measure word for clothing)", "chinese": "件" },
+        { "displayPinyin": "piàoliang ", "normalizedPinyin": "piàoliang", "english": "beautiful", "chinese": "漂亮" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to noun)", "chinese": "的" },
+        { "displayPinyin": "qúnzi", "normalizedPinyin": "qúnzi", "english": "dress/skirt (qún = skirt, zi = noun suffix)", "chinese": "裙子" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "还有一双玻璃鞋。",
+      "englishTranslation": "And a pair of glass slippers.",
+      "words": [
+        { "displayPinyin": "Hái ", "normalizedPinyin": "hái", "english": "and also", "chinese": "还" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "shuāng ", "normalizedPinyin": "shuāng", "english": "(measure word for pairs)", "chinese": "双" },
+        { "displayPinyin": "bōli ", "normalizedPinyin": "bōli", "english": "glass (bō = wave/crystal, lí = glass)", "chinese": "玻璃" },
+        { "displayPinyin": "xié", "normalizedPinyin": "xié", "english": "shoes/slippers", "chinese": "鞋" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "仙女说：“你必须在午夜前回来。”",
+      "englishTranslation": "The fairy said: \"You must return before midnight.\"",
+      "words": [
+        { "displayPinyin": "Xiānnǚ ", "normalizedPinyin": "xiānnǚ", "english": "fairy", "chinese": "仙女" },
+        { "displayPinyin": "shuō ", "normalizedPinyin": "shuō", "english": "said", "chinese": "说" },
+        { "displayPinyin": "：“", "normalizedPinyin": "", "english": ":", "chinese": "：“" },
+        { "displayPinyin": "Nǐ ", "normalizedPinyin": "nǐ", "english": "you", "chinese": "你" },
+        { "displayPinyin": "bì ", "normalizedPinyin": "bì", "english": "must (bì xū = must/have to)", "chinese": "必" },
+        { "displayPinyin": "xū ", "normalizedPinyin": "xū", "english": "need (bì xū = must)", "chinese": "须" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "before (in/within)", "chinese": "在" },
+        { "displayPinyin": "wǔyè ", "normalizedPinyin": "wǔyè", "english": "midnight (wǔ = mid, yè = night)", "chinese": "午夜" },
+        { "displayPinyin": "qián ", "normalizedPinyin": "qián", "english": "before", "chinese": "前" },
+        { "displayPinyin": "huí ", "normalizedPinyin": "huí", "english": "return", "chinese": "回" },
+        { "displayPinyin": "lái", "normalizedPinyin": "lái", "english": "come", "chinese": "来" },
+        { "displayPinyin": "。”", "normalizedPinyin": "", "english": ".", "chinese": "。”" }
+      ]
+    },
+    {
+      "chineseText": "灰姑娘来到了舞会。",
+      "englishTranslation": "Cinderella arrived at the ball.",
+      "words": [
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come/arrive", "chinese": "来" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement: arrive at)", "chinese": "到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "wǔhuì", "normalizedPinyin": "wǔhuì", "english": "ball/dance party", "chinese": "舞会" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "王子看见她，觉得她非常漂亮。",
+      "englishTranslation": "The prince saw her and thought she was very beautiful.",
+      "words": [
+        { "displayPinyin": "Wángzǐ ", "normalizedPinyin": "wángzǐ", "english": "prince (wáng = royal, zǐ = son/young man)", "chinese": "王子" },
+        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "look/see", "chinese": "看" },
+        { "displayPinyin": "jiàn ", "normalizedPinyin": "jiàn", "english": "(result complement: perceive/see)", "chinese": "见" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "jué ", "normalizedPinyin": "jué", "english": "feel/think", "chinese": "觉" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(verb complement particle; jué de = feel/think)", "chinese": "得" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely (fēi = not ordinary, cháng = usual)", "chinese": "非常" },
+        { "displayPinyin": "piàoliang", "normalizedPinyin": "piàoliang", "english": "beautiful", "chinese": "漂亮" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他邀请她跳舞。",
+      "englishTranslation": "He invited her to dance.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "yāo ", "normalizedPinyin": "yāo", "english": "invite", "chinese": "邀" },
+        { "displayPinyin": "qǐng ", "normalizedPinyin": "qǐng", "english": "ask/invite (yāo qǐng = invite)", "chinese": "请" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "dance/jump", "chinese": "跳" },
+        { "displayPinyin": "wǔ", "normalizedPinyin": "wǔ", "english": "dance (tiào wǔ = dance)", "chinese": "舞" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们一起跳了很久的舞。",
+      "englishTranslation": "They danced together for a long time.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "tiào ", "normalizedPinyin": "tiào", "english": "dance", "chinese": "跳" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "jiǔ ", "normalizedPinyin": "jiǔ", "english": "long (time)", "chinese": "久" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
+        { "displayPinyin": "wǔ", "normalizedPinyin": "wǔ", "english": "dance", "chinese": "舞" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "快到午夜了，灰姑娘急忙跑走了。",
+      "englishTranslation": "It was almost midnight, and Cinderella hurried away.",
+      "words": [
+        { "displayPinyin": "Kuài ", "normalizedPinyin": "kuài", "english": "almost/soon (about to)", "chinese": "快" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "reach/arrive", "chinese": "到" },
+        { "displayPinyin": "wǔyè ", "normalizedPinyin": "wǔyè", "english": "midnight", "chinese": "午夜" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "jí ", "normalizedPinyin": "jí", "english": "hurry/urgent (jí máng = hurriedly)", "chinese": "急" },
+        { "displayPinyin": "máng ", "normalizedPinyin": "máng", "english": "busy (jí máng = hurriedly)", "chinese": "忙" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "zǒu ", "normalizedPinyin": "zǒu", "english": "go away (pǎo zǒu = run away)", "chinese": "走" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她跑得太快，一只玻璃鞋掉在了台阶上。",
+      "englishTranslation": "She ran so fast that one glass slipper fell onto the steps.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "ran", "chinese": "跑" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(degree particle; pǎo de tài kuài = ran so fast)", "chinese": "得" },
+        { "displayPinyin": "tài ", "normalizedPinyin": "tài", "english": "too/so", "chinese": "太" },
+        { "displayPinyin": "kuài", "normalizedPinyin": "kuài", "english": "fast", "chinese": "快" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for one of a pair)", "chinese": "只" },
+        { "displayPinyin": "bōli ", "normalizedPinyin": "bōli", "english": "glass", "chinese": "玻璃" },
+        { "displayPinyin": "xié ", "normalizedPinyin": "xié", "english": "shoe", "chinese": "鞋" },
+        { "displayPinyin": "diào ", "normalizedPinyin": "diào", "english": "fall/drop", "chinese": "掉" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at/on", "chinese": "在" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "táijiē ", "normalizedPinyin": "táijiē", "english": "steps/stairs (tái = platform, jiē = step)", "chinese": "台阶" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on/above", "chinese": "上" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "王子捡起了那只鞋。",
+      "englishTranslation": "The prince picked up the shoe.",
+      "words": [
+        { "displayPinyin": "Wángzǐ ", "normalizedPinyin": "wángzǐ", "english": "prince", "chinese": "王子" },
+        { "displayPinyin": "jiǎn ", "normalizedPinyin": "jiǎn", "english": "pick up", "chinese": "捡" },
+        { "displayPinyin": "qǐ ", "normalizedPinyin": "qǐ", "english": "(result complement: up)", "chinese": "起" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for one of a pair)", "chinese": "只" },
+        { "displayPinyin": "xié", "normalizedPinyin": "xié", "english": "shoe", "chinese": "鞋" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他决定找到这只鞋的主人。",
+      "englishTranslation": "He decided to find the owner of this shoe.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "jué ", "normalizedPinyin": "jué", "english": "decide (jué dìng = decide)", "chinese": "决" },
+        { "displayPinyin": "dìng ", "normalizedPinyin": "dìng", "english": "settle (jué dìng = decide)", "chinese": "定" },
+        { "displayPinyin": "zhǎo ", "normalizedPinyin": "zhǎo", "english": "find/look for", "chinese": "找" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement: successfully find)", "chinese": "到" },
+        { "displayPinyin": "zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for one of a pair)", "chinese": "只" },
+        { "displayPinyin": "xié ", "normalizedPinyin": "xié", "english": "shoe", "chinese": "鞋" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "zhǔ ", "normalizedPinyin": "zhǔ", "english": "master/owner (zhǔ rén = owner)", "chinese": "主" },
+        { "displayPinyin": "rén", "normalizedPinyin": "rén", "english": "person (zhǔ rén = owner/master)", "chinese": "人" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "王子走遍了全国。",
+      "englishTranslation": "The prince traveled throughout the entire kingdom.",
+      "words": [
+        { "displayPinyin": "Wángzǐ ", "normalizedPinyin": "wángzǐ", "english": "prince", "chinese": "王子" },
+        { "displayPinyin": "zǒu ", "normalizedPinyin": "zǒu", "english": "travel/walk", "chinese": "走" },
+        { "displayPinyin": "biàn ", "normalizedPinyin": "biàn", "english": "all over (result complement: throughout)", "chinese": "遍" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "quán ", "normalizedPinyin": "quán", "english": "entire/all", "chinese": "全" },
+        { "displayPinyin": "guó", "normalizedPinyin": "guó", "english": "country/kingdom", "chinese": "国" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他让每个女孩都试穿那只鞋。",
+      "englishTranslation": "He had every girl try on the shoe.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "let/have (causative: make someone do something)", "chinese": "让" },
+        { "displayPinyin": "měi ", "normalizedPinyin": "měi", "english": "every", "chinese": "每" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "nǚhái ", "normalizedPinyin": "nǚhái", "english": "girl", "chinese": "女孩" },
+        { "displayPinyin": "dōu ", "normalizedPinyin": "dōu", "english": "all/each", "chinese": "都" },
+        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "try", "chinese": "试" },
+        { "displayPinyin": "chuān ", "normalizedPinyin": "chuān", "english": "wear/put on (shì chuān = try on)", "chinese": "穿" },
+        { "displayPinyin": "nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for one of a pair)", "chinese": "只" },
+        { "displayPinyin": "xié", "normalizedPinyin": "xié", "english": "shoe", "chinese": "鞋" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "最后，他来到了灰姑娘的家。",
+      "englishTranslation": "Finally, he arrived at Cinderella's home.",
+      "words": [
+        { "displayPinyin": "Zuì ", "normalizedPinyin": "zuì", "english": "most (zuì hòu = finally/in the end)", "chinese": "最" },
+        { "displayPinyin": "hòu", "normalizedPinyin": "hòu", "english": "end/after (zuì hòu = finally)", "chinese": "后" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come", "chinese": "来" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement: arrive)", "chinese": "到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "灰姑娘穿上那只鞋，正好合脚。",
+      "englishTranslation": "Cinderella put on the shoe, and it fit perfectly.",
+      "words": [
+        { "displayPinyin": "Huī Gūniáng ", "normalizedPinyin": "huīgūniáng", "english": "Cinderella", "chinese": "灰姑娘" },
+        { "displayPinyin": "chuān ", "normalizedPinyin": "chuān", "english": "put on/wear", "chinese": "穿" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "(result complement: up onto; put on)", "chinese": "上" },
+        { "displayPinyin": "nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for one of a pair)", "chinese": "只" },
+        { "displayPinyin": "xié", "normalizedPinyin": "xié", "english": "shoe", "chinese": "鞋" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "zhèng ", "normalizedPinyin": "zhèng", "english": "exactly (zhèng hǎo = just right/perfect)", "chinese": "正" },
+        { "displayPinyin": "hǎo ", "normalizedPinyin": "hǎo", "english": "good (zhèng hǎo = just right)", "chinese": "好" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "fit/match", "chinese": "合" },
+        { "displayPinyin": "jiǎo", "normalizedPinyin": "jiǎo", "english": "foot (hé jiǎo = fit the foot)", "chinese": "脚" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "王子认出了她，非常高兴。",
+      "englishTranslation": "The prince recognized her and was very happy.",
+      "words": [
+        { "displayPinyin": "Wángzǐ ", "normalizedPinyin": "wángzǐ", "english": "prince", "chinese": "王子" },
+        { "displayPinyin": "rèn ", "normalizedPinyin": "rèn", "english": "recognize", "chinese": "认" },
+        { "displayPinyin": "chū ", "normalizedPinyin": "chū", "english": "(result complement: recognize successfully)", "chinese": "出" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely", "chinese": "非常" },
+        { "displayPinyin": "gāo ", "normalizedPinyin": "gāo", "english": "high/happy (gāo xìng = happy)", "chinese": "高" },
+        { "displayPinyin": "xìng", "normalizedPinyin": "xìng", "english": "mood (gāo xìng = happy/excited)", "chinese": "兴" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们结婚了，从此幸福地生活在一起。",
+      "englishTranslation": "They got married and lived happily ever after.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "jié ", "normalizedPinyin": "jié", "english": "conclude (jié hūn = get married)", "chinese": "结" },
+        { "displayPinyin": "hūn ", "normalizedPinyin": "hūn", "english": "marriage (jié hūn = get married)", "chinese": "婚" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "cóng ", "normalizedPinyin": "cóng", "english": "from (cóng cǐ = from this point on)", "chinese": "从" },
+        { "displayPinyin": "cǐ ", "normalizedPinyin": "cǐ", "english": "this (cóng cǐ = from now on/ever after)", "chinese": "此" },
+        { "displayPinyin": "xìng ", "normalizedPinyin": "xìng", "english": "happiness (xìng fú = happy/fortunate)", "chinese": "幸" },
+        { "displayPinyin": "fú ", "normalizedPinyin": "fú", "english": "fortune/luck (xìng fú = happy)", "chinese": "福" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to verb)", "chinese": "地" },
+        { "displayPinyin": "shēng ", "normalizedPinyin": "shēng", "english": "life (shēng huó = live/life)", "chinese": "生" },
+        { "displayPinyin": "huó ", "normalizedPinyin": "huó", "english": "live (shēng huó = life)", "chinese": "活" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in/at", "chinese": "在" },
+        { "displayPinyin": "yīqǐ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}
