@@ -3,6 +3,7 @@ import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { getStoryById } from '@/data/storyIndex';
+import { useDictionary } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { Sentence, Word } from '@/types/story';
@@ -17,6 +18,7 @@ export default function StoryScreen() {
   const story = getStoryById(storyId);
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
+  const { indexSentence } = useDictionary();
   const { width } = useWindowDimensions();
   const { settings } = useSettings();
 
@@ -43,14 +45,17 @@ export default function StoryScreen() {
           flatListRef.current?.scrollToIndex({ index: saved, animated: false });
         }, 100);
       }
+      // Index the initial page into the dictionary
+      indexSentence(storyId, saved, story.sentences[saved].words);
     }
-  }, [isLoaded, storyId, story, getProgress]);
+  }, [isLoaded, storyId, story, getProgress, indexSentence]);
 
   const handlePageChange = useCallback(
     (index: number) => {
       setCurrentPage(index);
-      if (storyId) {
+      if (storyId && story) {
         setProgress(storyId, index);
+        indexSentence(storyId, index, story.sentences[index].words);
       }
       // Auto-play TTS for the new sentence
       if (story) {
@@ -58,7 +63,7 @@ export default function StoryScreen() {
         Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: settings.sentencePlaybackRate, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
       }
     },
-    [storyId, setProgress, story, settings.ttsVoiceIdentifier, settings.sentencePlaybackRate],
+    [storyId, setProgress, story, settings.ttsVoiceIdentifier, settings.sentencePlaybackRate, indexSentence],
   );
 
   const handleSliderChange = useCallback(

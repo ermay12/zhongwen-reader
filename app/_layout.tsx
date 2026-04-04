@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/theme";
+import { DictionaryProvider } from "@/hooks/useDictionary";
 import { SettingsProvider } from "@/hooks/useSettings";
 import { StoryProgressProvider } from "@/hooks/useStoryProgress";
 import { WordStoreProvider } from "@/hooks/useWordStore";
@@ -11,6 +12,7 @@ export default function RootLayout() {
     <SettingsProvider>
       <WordStoreProvider>
         <StoryProgressProvider>
+          <DictionaryProvider>
           <Stack
             screenOptions={{
               headerStyle: { backgroundColor: Colors.primary },
@@ -32,6 +34,7 @@ export default function RootLayout() {
             <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
             <Stack.Screen name="settings" options={{ title: "Settings" }} />
           </Stack>
+          </DictionaryProvider>
         </StoryProgressProvider>
       </WordStoreProvider>
     </SettingsProvider>

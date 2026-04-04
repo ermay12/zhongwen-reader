@@ -22,6 +22,8 @@ interface WordStoreContextValue {
   unmarkLearned: (normalizedPinyin: string) => void;
   learnedCount: number;
   seenCount: number;
+  seenWordsSet: ReadonlySet<string>;
+  learnedWordsSet: ReadonlySet<string>;
   dailyProgress: DailyProgress;
   isLoaded: boolean;
 }
@@ -147,6 +149,8 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     unmarkLearned,
     learnedCount: learnedWords.size,
     seenCount: seenWords.size,
+    seenWordsSet: seenWords,
+    learnedWordsSet: learnedWords,
     dailyProgress,
     isLoaded,
   };

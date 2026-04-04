@@ -1,11 +1,12 @@
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
-import { stories } from '@/data/storyIndex';
+import { getStoryById, stories } from '@/data/storyIndex';
+import { useDictionary } from '@/hooks/useDictionary';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -30,65 +31,126 @@ interface VocabEntry {
 }
 
 export default function VocabScreen() {
-  const { getWordStatus, isLoaded: wordsLoaded } = useWordStore();
+  const { seenWordsSet, learnedWordsSet, isLoaded: wordsLoaded } = useWordStore();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
+  const { lookupWords, isReady: dictionaryReady } = useDictionary();
+
+  const [vocabList, setVocabList] = useState<VocabEntry[]>([]);
+  const [isVocabLoading, setIsVocabLoading] = useState(true);
   const [expandedWord, setExpandedWord] = useState<string | null>(null);
 
-  const vocabList = useMemo(() => {
-    if (!wordsLoaded || !progressLoaded) return [];
+  useEffect(() => {
+    if (!wordsLoaded || !progressLoaded || !dictionaryReady) return;
 
-    // 1. Compute finished stories
-    const finishedStories = stories.filter(
-      (story) =>
-        hasProgress(story.id) &&
-        getProgress(story.id) >= story.sentences.length - 1,
-    );
+    let cancelled = false;
 
-    // 2. Build vocab map from finished stories
-    const vocabMap = new Map<string, VocabEntry>();
+    async function loadVocab() {
+      setIsVocabLoading(true);
 
-    for (const story of finishedStories) {
-      for (const sentence of story.sentences) {
-        for (const word of sentence.words) {
-          // Skip punctuation
-          if (word.normalizedPinyin === '') continue;
+      // 1. Get learning words (seen but not learned)
+      const learningWords = [...seenWordsSet].filter((w) => !learnedWordsSet.has(w));
 
-          // Only include "seen" (learning) words
-          if (getWordStatus(word.normalizedPinyin) !== 'seen') continue;
+      if (learningWords.length === 0) {
+        if (!cancelled) {
+          setVocabList([]);
+          setIsVocabLoading(false);
+        }
+        return;
+      }
 
-          const existing = vocabMap.get(word.normalizedPinyin);
-          if (existing) {
-            existing.frequency += 1;
-            // Only add each sentence once per word (avoid duplicates if word appears twice in same sentence)
-            const alreadyHasSentence = existing.sentences.some(
-              (ref) =>
-                ref.sentence.chineseText === sentence.chineseText &&
-                ref.storyTitle === story.title,
-            );
-            if (!alreadyHasSentence) {
-              existing.sentences.push({ sentence, storyTitle: story.title });
+      // 2. Lookup dictionary entries in one batch
+      const dictEntries = await lookupWords(learningWords);
+
+      if (cancelled) return;
+
+      // 3. Determine finished stories
+      const finishedStoryIds = new Set(
+        stories
+          .filter(
+            (s) =>
+              hasProgress(s.id) &&
+              getProgress(s.id) >= s.sentences.length - 1,
+          )
+          .map((s) => s.id),
+      );
+
+      // 4. Build vocab entries from dictionary data
+      const entries: VocabEntry[] = [];
+
+      for (const normalizedPinyin of learningWords) {
+        const dictEntry = dictEntries.get(normalizedPinyin);
+        if (!dictEntry) continue;
+
+        let frequency = 0;
+        const sentenceRefs: SentenceRef[] = [];
+        let chinese = '';
+        let displayPinyin = '';
+        let english = '';
+
+        for (const [storyId, indices] of Object.entries(dictEntry)) {
+          if (!finishedStoryIds.has(storyId)) continue;
+
+          const story = getStoryById(storyId);
+          if (!story) continue;
+
+          for (const si of indices) {
+            const sentence = story.sentences[si];
+            if (!sentence) continue;
+
+            // Count each sentence occurrence toward frequency
+            frequency++;
+            sentenceRefs.push({ sentence, storyTitle: story.title });
+
+            // Grab word metadata from the first occurrence
+            if (!chinese) {
+              const wordObj = sentence.words.find(
+                (w) => w.normalizedPinyin === normalizedPinyin,
+              );
+              if (wordObj) {
+                chinese = wordObj.chinese;
+                displayPinyin = wordObj.displayPinyin;
+                english = wordObj.english;
+              }
             }
-          } else {
-            vocabMap.set(word.normalizedPinyin, {
-              normalizedPinyin: word.normalizedPinyin,
-              chinese: word.chinese,
-              displayPinyin: word.displayPinyin,
-              english: word.english,
-              frequency: 1,
-              sentences: [{ sentence, storyTitle: story.title }],
-            });
           }
         }
+
+        if (chinese && frequency > 0) {
+          entries.push({
+            normalizedPinyin,
+            chinese,
+            displayPinyin,
+            english,
+            frequency,
+            sentences: sentenceRefs,
+          });
+        }
+      }
+
+      entries.sort((a, b) => b.frequency - a.frequency);
+
+      if (!cancelled) {
+        setVocabList(entries);
+        setIsVocabLoading(false);
       }
     }
 
-    // 3. Sort by frequency descending
-    return Array.from(vocabMap.values()).sort(
-      (a, b) => b.frequency - a.frequency,
-    );
-  }, [wordsLoaded, progressLoaded, getWordStatus, getProgress, hasProgress]);
+    loadVocab();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    wordsLoaded,
+    progressLoaded,
+    dictionaryReady,
+    seenWordsSet,
+    learnedWordsSet,
+    lookupWords,
+    hasProgress,
+    getProgress,
+  ]);
 
-  if (!wordsLoaded || !progressLoaded) {
+  if (!wordsLoaded || !progressLoaded || !dictionaryReady || isVocabLoading) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={Colors.primary} />
@@ -112,7 +174,7 @@ export default function VocabScreen() {
 
     return (
       <View
-        key={`${storyTitle}-${sentence.chineseText}`}
+        key={`${storyTitle}-${sentence.chineseText}-${index}`}
         style={[
           styles.sentenceContainer,
           index < total - 1 && styles.sentenceDivider,
@@ -121,8 +183,7 @@ export default function VocabScreen() {
         <View style={styles.sentencePinyinRow}>
           <Text style={styles.sentencePinyin}>
             {sentence.words.map((w, i) => {
-              const isTarget =
-                w.normalizedPinyin === targetNormalizedPinyin;
+              const isTarget = w.normalizedPinyin === targetNormalizedPinyin;
               if (isTarget) {
                 return (
                   <Text key={i} style={styles.highlightedPinyin}>
@@ -158,7 +219,7 @@ export default function VocabScreen() {
           <View style={styles.wordInfoRow}>
             <Text style={styles.chinese}>{item.chinese}</Text>
             <View style={styles.pinyinEnglishColumn}>
-              <Text style={styles.pinyin}>{item.displayPinyin}</Text>
+              <Text style={styles.pinyin}>{item.displayPinyin.trim()}</Text>
               <Text style={styles.english} numberOfLines={1}>
                 {item.english}
               </Text>
@@ -180,7 +241,12 @@ export default function VocabScreen() {
         {isExpanded && (
           <View style={styles.sentencesSection}>
             {item.sentences.map((ref, i) =>
-              renderSentence(ref, item.normalizedPinyin, i, item.sentences.length),
+              renderSentence(
+                ref,
+                item.normalizedPinyin,
+                i,
+                item.sentences.length,
+              ),
             )}
           </View>
         )}

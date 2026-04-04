@@ -12,7 +12,7 @@ A Chinese language learning app built with Expo/React Native. Users learn by rea
 
 ```
 app/
-  _layout.tsx              Root layout: wraps Stack in WordStoreProvider + StoryProgressProvider
+  _layout.tsx              Root layout: wraps Stack in providers (Settings, WordStore, StoryProgress, Dictionary)
   (tabs)/
     _layout.tsx            Tab navigator: Stories, Vocab, Progress
     index.tsx              Home screen: FlatList of story cards with progress
@@ -30,6 +30,7 @@ components/
 hooks/
   useWordStore.ts          Context for seen/learned word sets (AsyncStorage-backed)
   useStoryProgress.ts      Context for per-story sentence index (AsyncStorage-backed)
+  useDictionary.ts         Persistent word→sentence index; updated on each sentence view
 
 types/
   story.ts                 Word, Sentence, Story interfaces
@@ -47,10 +48,11 @@ data/
 
 - **Word identity**: `normalizedPinyin` (lowercase, no spaces/punctuation, tone marks preserved) is the key for tracking words across all stories. Same word in different stories shares learning status.
 - **Word lifecycle**: new (blue) -> seen (yellow, on first tap) -> learned (no highlight, via "I know this word"). Learned words can be reverted to seen via "Still learning".
-- **Persistence keys**: `@zhongguo/seenWords`, `@zhongguo/learnedWords` (JSON arrays), `@zhongguo/storyProgress` (JSON object mapping storyId -> sentence index).
+- **Persistence keys**: `@zhongguo/seenWords`, `@zhongguo/learnedWords` (JSON arrays), `@zhongguo/storyProgress` (JSON object mapping storyId -> sentence index), `@zhongguo/dictionary/{normalizedPinyin}` (per-word JSON mapping storyId -> sentence index array), `@zhongguo/dictionaryMigrated` (migration flag).
 - **TTS**: `expo-speech` with `language: 'zh-CN'`. Auto-plays on sentence swipe and word tap. Uses Chinese characters (not pinyin) for accurate pronunciation.
 - **Story paging**: Horizontal `FlatList` with `pagingEnabled` (not react-native-pager-view, for web compatibility).
 - **Vocab review**: Shows "learning" words (seen but not learned) from finished stories, sorted by frequency. Tapping a word expands to show all sentences it appears in, with highlighted pinyin, translations, and TTS. A story is "finished" when progress >= last sentence index.
+- **Dictionary**: A persistent index mapping each word to the sentences it appears in (by storyId + sentence index). Updated incrementally each time a sentence is viewed. On first launch, a migration backfills from all completed stories. The vocab page uses this for fast lookups instead of scanning all stories.
 
 ## Adding Stories
 
