@@ -220,7 +220,7 @@
         {
           "displayPinyin": "le",
           "normalizedPinyin": "le",
-          "english": "(completed action marker)",
+          "english": "(change of state marker)",
           "chinese": "了"
         },
         {
@@ -838,7 +838,7 @@
         {
           "displayPinyin": "chū ",
           "normalizedPinyin": "chū",
-          "english": "go out",
+          "english": "out (direction complement)",
           "chinese": "出"
         },
         {
@@ -880,7 +880,7 @@
         {
           "displayPinyin": "sè ",
           "normalizedPinyin": "sè",
-          "english": "colored",
+          "english": "color (白色 = white color)",
           "chinese": "色"
         },
         {
@@ -1198,7 +1198,7 @@
         {
           "displayPinyin": "sè ",
           "normalizedPinyin": "sè",
-          "english": "colored",
+          "english": "color (白色 = white color)",
           "chinese": "色"
         },
         {
@@ -1564,7 +1564,7 @@
         {
           "displayPinyin": "chū ",
           "normalizedPinyin": "chū",
-          "english": "go out",
+          "english": "out (direction complement)",
           "chinese": "出"
         },
         {
@@ -1576,7 +1576,7 @@
         {
           "displayPinyin": "qù",
           "normalizedPinyin": "qù",
-          "english": "go (can't go out)",
+          "english": "go (出不去 = can't get out)",
           "chinese": "去"
         },
         {
@@ -2380,7 +2380,7 @@
         {
           "displayPinyin": "tàitai ",
           "normalizedPinyin": "tàitai",
-          "english": "old lady",
+          "english": "woman; Mrs. (老太太 = old woman)",
           "chinese": "太太"
         },
         {
@@ -2608,7 +2608,7 @@
         {
           "displayPinyin": "tàitai ",
           "normalizedPinyin": "tàitai",
-          "english": "old lady",
+          "english": "woman; Mrs. (老太太 = old woman)",
           "chinese": "太太"
         },
         {
@@ -3610,7 +3610,7 @@
         {
           "displayPinyin": "jí ",
           "normalizedPinyin": "jí",
-          "english": "urgent (can't wait)",
+          "english": "(result complement; 等不及 = can't wait any longer)",
           "chinese": "及"
         },
         {
@@ -4444,7 +4444,7 @@
         {
           "displayPinyin": "dǎ ",
           "normalizedPinyin": "dǎ",
-          "english": "hit; open",
+          "english": "open; strike (打开 = to open)",
           "chinese": "打"
         },
         {

@@ -76,7 +76,7 @@
         {
           "displayPinyin": "Yǒu ",
           "normalizedPinyin": "yǒu",
-          "english": "there was",
+          "english": "one (有一天 = one day)",
           "chinese": "有"
         },
         {
@@ -250,13 +250,13 @@
         {
           "displayPinyin": "dà ",
           "normalizedPinyin": "dà",
-          "english": "big",
+          "english": "loud (大声 = loudly)",
           "chinese": "大"
         },
         {
           "displayPinyin": "shēng",
           "normalizedPinyin": "shēng",
-          "english": "sound",
+          "english": "voice/sound",
           "chinese": "声"
         },
         {
@@ -268,7 +268,7 @@
         {
           "displayPinyin": "dào",
           "normalizedPinyin": "dào",
-          "english": "indicates completion",
+          "english": "(speech marker, follows 喊/叫 to introduce quoted words)",
           "chinese": "道"
         },
         {
@@ -328,7 +328,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -490,7 +490,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -634,7 +634,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -718,7 +718,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -814,7 +814,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -928,7 +928,7 @@
         {
           "displayPinyin": "zhe ",
           "normalizedPinyin": "zhe",
-          "english": "ongoing action",
+          "english": "(ongoing state marker)",
           "chinese": "着"
         },
         {
@@ -988,7 +988,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -1090,7 +1090,7 @@
         {
           "displayPinyin": "dà ",
           "normalizedPinyin": "dà",
-          "english": "big",
+          "english": "loudly (大喊 = shout loudly)",
           "chinese": "大"
         },
         {
@@ -1420,7 +1420,7 @@
         {
           "displayPinyin": "kē ",
           "normalizedPinyin": "kē",
-          "english": "measure word for small round things",
+          "english": "(measure word for small round things)",
           "chinese": "颗"
         },
         {
@@ -1450,13 +1450,13 @@
         {
           "displayPinyin": "xué ",
           "normalizedPinyin": "xué",
-          "english": "study",
+          "english": "learned",
           "chinese": "学"
         },
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "attain",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -1498,7 +1498,7 @@
         {
           "displayPinyin": "yào ",
           "normalizedPinyin": "yào",
-          "english": "want",
+          "english": "should (不要 = don't; negative imperative)",
           "chinese": "要"
         },
         {

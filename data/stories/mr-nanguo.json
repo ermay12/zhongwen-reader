@@ -826,7 +826,7 @@
         {
           "displayPinyin": "yàngzi",
           "normalizedPinyin": "yàngzi",
-          "english": "appearance",
+          "english": "look; manner",
           "chinese": "样子"
         },
         {
@@ -922,13 +922,13 @@
         {
           "displayPinyin": "yáotóu ",
           "normalizedPinyin": "yáotóu",
-          "english": "shake",
+          "english": "shake head (yáo = shake, tóu = head)",
           "chinese": "摇头"
         },
         {
           "displayPinyin": "huàngnǎo",
           "normalizedPinyin": "huàngnǎo",
-          "english": "sway",
+          "english": "sway head (huàng = sway, nǎo = head)",
           "chinese": "晃脑"
         },
         {
@@ -1150,7 +1150,7 @@
         {
           "displayPinyin": "le",
           "normalizedPinyin": "le",
-          "english": "(completed action marker)",
+          "english": "(change of state marker)",
           "chinese": "了"
         },
         {

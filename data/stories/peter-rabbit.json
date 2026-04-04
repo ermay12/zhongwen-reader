@@ -244,7 +244,7 @@
         {
           "displayPinyin": "tiān",
           "normalizedPinyin": "tiān",
-          "english": "sky",
+          "english": "day (one day = 有一天)",
           "chinese": "天"
         },
         {
@@ -718,7 +718,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive/achieve",
+          "english": "(result complement; saw)",
           "chinese": "到"
         },
         {
@@ -790,7 +790,7 @@
         {
           "displayPinyin": "zhù",
           "normalizedPinyin": "zhù",
-          "english": "stay",
+          "english": "(result complement; hold still/stop)",
           "chinese": "住"
         },
         {
@@ -934,7 +934,7 @@
         {
           "displayPinyin": "de ",
           "normalizedPinyin": "de",
-          "english": "(structural particle)",
+          "english": "(structural particle; links verb to 时候)",
           "chinese": "的"
         },
         {
@@ -1042,13 +1042,13 @@
         {
           "displayPinyin": "gōu ",
           "normalizedPinyin": "gōu",
-          "english": "hook",
+          "english": "hook; snag",
           "chinese": "钩"
         },
         {
           "displayPinyin": "zhù ",
           "normalizedPinyin": "zhù",
-          "english": "stay",
+          "english": "(result complement; held fast)",
           "chinese": "住"
         },
         {
@@ -1306,7 +1306,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive/achieve",
+          "english": "(result complement; heard)",
           "chinese": "到"
         },
         {
@@ -1390,7 +1390,7 @@
         {
           "displayPinyin": "chūlái",
           "normalizedPinyin": "chūlái",
-          "english": "exit",
+          "english": "come out (chū = out, lái = come)",
           "chinese": "出来"
         },
         {
@@ -1450,7 +1450,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive/achieve",
+          "english": "(result complement; saw)",
           "chinese": "到"
         },
         {

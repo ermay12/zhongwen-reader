@@ -292,7 +292,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -862,7 +862,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive/achieve",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -1084,7 +1084,7 @@
         {
           "displayPinyin": "dào ",
           "normalizedPinyin": "dào",
-          "english": "arrive/achieve",
+          "english": "(result complement)",
           "chinese": "到"
         },
         {
@@ -1246,13 +1246,13 @@
         {
           "displayPinyin": "dà ",
           "normalizedPinyin": "dà",
-          "english": "big",
+          "english": "big; loud",
           "chinese": "大"
         },
         {
           "displayPinyin": "shēng ",
           "normalizedPinyin": "shēng",
-          "english": "sound",
+          "english": "sound; voice (大声 = loudly)",
           "chinese": "声"
         },
         {
@@ -1264,7 +1264,7 @@
         {
           "displayPinyin": "dào",
           "normalizedPinyin": "dào",
-          "english": "indicates completion",
+          "english": "(literary: said; follows speech/sound verbs)",
           "chinese": "道"
         },
         {
@@ -1444,7 +1444,7 @@
         {
           "displayPinyin": "dào",
           "normalizedPinyin": "dào",
-          "english": "indicates completion",
+          "english": "(literary: said; follows speech/sound verbs)",
           "chinese": "道"
         },
         {
@@ -1696,7 +1696,7 @@
         {
           "displayPinyin": "shàng ",
           "normalizedPinyin": "shàng",
-          "english": "indicates achieving",
+          "english": "(result complement: successfully entered into)",
           "chinese": "上"
         },
         {

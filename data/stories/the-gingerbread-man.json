@@ -214,7 +214,7 @@
         {
           "displayPinyin": "dǎ ",
           "normalizedPinyin": "dǎ",
-          "english": "hit/do",
+          "english": "open; strike (打开 = to open)",
           "chinese": "打"
         },
         {
@@ -268,13 +268,13 @@
         {
           "displayPinyin": "chū ",
           "normalizedPinyin": "chū",
-          "english": "exit",
+          "english": "out (direction complement)",
           "chinese": "出"
         },
         {
           "displayPinyin": "lái",
           "normalizedPinyin": "lái",
-          "english": "come",
+          "english": "(direction complement; toward speaker)",
           "chinese": "来"
         },
         {
@@ -754,7 +754,7 @@
         {
           "displayPinyin": "shàng",
           "normalizedPinyin": "shàng",
-          "english": "up",
+          "english": "(result complement; catch up)",
           "chinese": "上"
         },
         {
@@ -1102,7 +1102,7 @@
         {
           "displayPinyin": "shàng ",
           "normalizedPinyin": "shàng",
-          "english": "up",
+          "english": "(result complement; catch up)",
           "chinese": "上"
         },
         {
