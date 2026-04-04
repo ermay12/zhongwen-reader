@@ -63,11 +63,13 @@ export default function WordModal({ word, onClose }: WordModalProps) {
         const story = getStoryById(storyId);
         if (!story) continue;
         for (const si of indices) {
+          if (refs.length >= 10) break;
           const sentence = story.sentences[si];
           if (sentence) {
             refs.push({ sentence, storyTitle: story.title });
           }
         }
+        if (refs.length >= 10) break;
       }
       if (!cancelled) {
         setSentenceRefs(refs);
@@ -85,8 +87,9 @@ export default function WordModal({ word, onClose }: WordModalProps) {
       animationType="none"
       onRequestClose={onClose}
     >
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.card} onPress={() => { }}>
+      <View style={styles.backdrop}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        <View style={styles.card}>
           <Pressable style={styles.closeButton} onPress={onClose}>
             <Ionicons name="close" size={24} color={Colors.textSecondary} />
           </Pressable>
@@ -176,8 +179,8 @@ export default function WordModal({ word, onClose }: WordModalProps) {
               )}
             </ScrollView>
           )}
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </Modal>
   );
 }

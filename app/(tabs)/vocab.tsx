@@ -101,7 +101,9 @@ export default function VocabScreen() {
 
             // Count each sentence occurrence toward frequency
             frequency++;
-            sentenceRefs.push({ sentence, storyTitle: story.title });
+            if (sentenceRefs.length < 10) {
+              sentenceRefs.push({ sentence, storyTitle: story.title });
+            }
 
             // Grab word metadata from the first occurrence
             if (!chinese) {
@@ -301,7 +303,7 @@ export default function VocabScreen() {
         onRequestClose={() => setConfirmWord(null)}
       >
         <Pressable style={styles.modalBackdrop} onPress={() => setConfirmWord(null)}>
-          <Pressable style={styles.modalCard} onPress={() => {}}>
+          <Pressable style={styles.modalCard} onPress={() => { }}>
             {confirmWord && (
               <>
                 <Text style={styles.modalChinese}>{confirmWord.chinese}</Text>
