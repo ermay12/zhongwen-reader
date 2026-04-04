@@ -1526,10 +1526,16 @@
           "chinese": "灰狼"
         },
         {
-          "displayPinyin": "tiào qǐlái",
-          "normalizedPinyin": "tiàoqǐlái",
-          "english": "jumped up (tiào = jump, qǐlái = get up)",
-          "chinese": "跳起来"
+          "displayPinyin": "tiào ",
+          "normalizedPinyin": "tiào",
+          "english": "jump",
+          "chinese": "跳"
+        },
+        {
+          "displayPinyin": "qǐlái",
+          "normalizedPinyin": "qǐlái",
+          "english": "get up",
+          "chinese": "起来"
         },
         {
           "displayPinyin": "，",

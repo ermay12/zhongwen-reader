@@ -194,10 +194,16 @@
           "chinese": "要"
         },
         {
-          "displayPinyin": "tā xiàlái ",
-          "normalizedPinyin": "tāxiàlái",
-          "english": "collapse down (tā = collapse, xiàlái = come down)",
-          "chinese": "塌下来"
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "collapse",
+          "chinese": "塌"
+        },
+        {
+          "displayPinyin": "xiàlái ",
+          "normalizedPinyin": "xiàlái",
+          "english": "come down",
+          "chinese": "下来"
         },
         {
           "displayPinyin": "le",
@@ -242,16 +248,28 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "dà shēng",
-          "normalizedPinyin": "dàshēng",
-          "english": "loudly (dà = big, shēng = sound)",
-          "chinese": "大声"
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
         },
         {
-          "displayPinyin": "hǎn dào",
-          "normalizedPinyin": "hǎndào",
-          "english": "shouted (dào here introduces the words spoken)",
-          "chinese": "喊道"
+          "displayPinyin": "shēng",
+          "normalizedPinyin": "shēng",
+          "english": "sound",
+          "chinese": "声"
+        },
+        {
+          "displayPinyin": "hǎn ",
+          "normalizedPinyin": "hǎn",
+          "english": "shout",
+          "chinese": "喊"
+        },
+        {
+          "displayPinyin": "dào",
+          "normalizedPinyin": "dào",
+          "english": "indicates completion",
+          "chinese": "道"
         },
         {
           "displayPinyin": "：“",
@@ -302,10 +320,16 @@
           "chinese": "她"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "ran into (yù = encounter, dào = reach)",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -458,10 +482,16 @@
           "chinese": "她们"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "met",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -596,10 +626,16 @@
           "chinese": "又"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "met",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -674,10 +710,16 @@
           "chinese": "又"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "met",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -764,10 +806,16 @@
           "chinese": "他们"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "met",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -872,10 +920,16 @@
           "chinese": "他们"
         },
         {
-          "displayPinyin": "gēn zhe ",
-          "normalizedPinyin": "gēnzhe",
-          "english": "followed (gēn = follow, zhe = ongoing action)",
-          "chinese": "跟着"
+          "displayPinyin": "gēn ",
+          "normalizedPinyin": "gēn",
+          "english": "follow",
+          "chinese": "跟"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "ongoing action",
+          "chinese": "着"
         },
         {
           "displayPinyin": "húli ",
@@ -926,10 +980,16 @@
           "chinese": "他们"
         },
         {
-          "displayPinyin": "dài dào ",
-          "normalizedPinyin": "dàidào",
-          "english": "led/brought to (dài = lead, dào = arrive)",
-          "chinese": "带到"
+          "displayPinyin": "dài ",
+          "normalizedPinyin": "dài",
+          "english": "lead",
+          "chinese": "带"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -1028,10 +1088,16 @@
           "chinese": "她"
         },
         {
-          "displayPinyin": "dà hǎn",
-          "normalizedPinyin": "dàhǎn",
-          "english": "shouted loudly (dà = big, hǎn = shout)",
-          "chinese": "大喊"
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "hǎn",
+          "normalizedPinyin": "hǎn",
+          "english": "shout",
+          "chinese": "喊"
         },
         {
           "displayPinyin": "：“",
@@ -1184,10 +1250,16 @@
           "chinese": "没有"
         },
         {
-          "displayPinyin": "zhuī shàng ",
-          "normalizedPinyin": "zhuīshàng",
-          "english": "catch up to (zhuī = chase, shàng = reach)",
-          "chinese": "追上"
+          "displayPinyin": "zhuī ",
+          "normalizedPinyin": "zhuī",
+          "english": "chase",
+          "chinese": "追"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "reach",
+          "chinese": "上"
         },
         {
           "displayPinyin": "tāmen",
@@ -1226,10 +1298,16 @@
           "chinese": "地"
         },
         {
-          "displayPinyin": "pǎo huí ",
-          "normalizedPinyin": "pǎohuí",
-          "english": "ran back (pǎo = run, huí = return)",
-          "chinese": "跑回"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return",
+          "chinese": "回"
         },
         {
           "displayPinyin": "le ",
@@ -1286,10 +1364,16 @@
           "chinese": "那"
         },
         {
-          "displayPinyin": "bù shì ",
-          "normalizedPinyin": "bùshì",
-          "english": "was not (bù = not, shì = is)",
-          "chinese": "不是"
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is",
+          "chinese": "是"
         },
         {
           "displayPinyin": "tiān ",
@@ -1298,10 +1382,16 @@
           "chinese": "天"
         },
         {
-          "displayPinyin": "tā xiàlái",
-          "normalizedPinyin": "tāxiàlái",
-          "english": "collapsing down",
-          "chinese": "塌下来"
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "collapse",
+          "chinese": "塌"
+        },
+        {
+          "displayPinyin": "xiàlái",
+          "normalizedPinyin": "xiàlái",
+          "english": "come down",
+          "chinese": "下来"
         },
         {
           "displayPinyin": "，",
@@ -1310,10 +1400,16 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "zhǐ shì ",
-          "normalizedPinyin": "zhǐshì",
-          "english": "was just/only",
-          "chinese": "只是"
+          "displayPinyin": "zhǐ ",
+          "normalizedPinyin": "zhǐ",
+          "english": "only; just",
+          "chinese": "只"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is; was",
+          "chinese": "是"
         },
         {
           "displayPinyin": "yī ",
@@ -1352,10 +1448,16 @@
           "chinese": "他们"
         },
         {
-          "displayPinyin": "xué dào ",
-          "normalizedPinyin": "xuédào",
-          "english": "learned (xué = study, dào = attain)",
-          "chinese": "学到"
+          "displayPinyin": "xué ",
+          "normalizedPinyin": "xué",
+          "english": "study",
+          "chinese": "学"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "attain",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -1388,10 +1490,16 @@
           "chinese": "："
         },
         {
-          "displayPinyin": "bù yào ",
-          "normalizedPinyin": "bùyào",
-          "english": "don't (bù = not, yào = want)",
-          "chinese": "不要"
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "want",
+          "chinese": "要"
         },
         {
           "displayPinyin": "bù ",
@@ -1400,10 +1508,16 @@
           "chinese": "不"
         },
         {
-          "displayPinyin": "nòng qīngchǔ ",
-          "normalizedPinyin": "nòngqīngchǔ",
-          "english": "figure out clearly (nòng = make, qīngchǔ = clear)",
-          "chinese": "弄清楚"
+          "displayPinyin": "nòng ",
+          "normalizedPinyin": "nòng",
+          "english": "make",
+          "chinese": "弄"
+        },
+        {
+          "displayPinyin": "qīngchǔ ",
+          "normalizedPinyin": "qīngchǔ",
+          "english": "clear",
+          "chinese": "清楚"
         },
         {
           "displayPinyin": "jiù ",

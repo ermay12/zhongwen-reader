@@ -260,10 +260,16 @@
           "chinese": "在"
         },
         {
-          "displayPinyin": "lù shàng",
-          "normalizedPinyin": "lùshàng",
-          "english": "on the road (lù = road, shàng = on)",
-          "chinese": "路上"
+          "displayPinyin": "lù ",
+          "normalizedPinyin": "lù",
+          "english": "road",
+          "chinese": "路"
+        },
+        {
+          "displayPinyin": "shàng",
+          "normalizedPinyin": "shàng",
+          "english": "on",
+          "chinese": "上"
         },
         {
           "displayPinyin": "，",
@@ -278,10 +284,16 @@
           "chinese": "杰克"
         },
         {
-          "displayPinyin": "yù dào ",
-          "normalizedPinyin": "yùdào",
-          "english": "met (yù = encounter, dào = arrive)",
-          "chinese": "遇到"
+          "displayPinyin": "yù ",
+          "normalizedPinyin": "yù",
+          "english": "encounter",
+          "chinese": "遇"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -302,10 +314,16 @@
           "chinese": "个"
         },
         {
-          "displayPinyin": "lǎo rén",
-          "normalizedPinyin": "lǎorén",
-          "english": "old man (lǎo = old, rén = person)",
-          "chinese": "老人"
+          "displayPinyin": "lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "rén",
+          "normalizedPinyin": "rén",
+          "english": "person",
+          "chinese": "人"
         },
         {
           "displayPinyin": "。",
@@ -320,10 +338,16 @@
       "englishTranslation": "The old man gave him five magic beans.",
       "words": [
         {
-          "displayPinyin": "Lǎo rén ",
-          "normalizedPinyin": "lǎorén",
-          "english": "old man",
-          "chinese": "老人"
+          "displayPinyin": "Lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "rén ",
+          "normalizedPinyin": "rén",
+          "english": "person",
+          "chinese": "人"
         },
         {
           "displayPinyin": "gěi ",
@@ -356,10 +380,16 @@
           "chinese": "颗"
         },
         {
-          "displayPinyin": "mó dòu",
-          "normalizedPinyin": "módòu",
-          "english": "magic beans (mó = magic, dòu = bean)",
-          "chinese": "魔豆"
+          "displayPinyin": "mó ",
+          "normalizedPinyin": "mó",
+          "english": "magic",
+          "chinese": "魔"
+        },
+        {
+          "displayPinyin": "dòu",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
         },
         {
           "displayPinyin": "。",
@@ -374,10 +404,16 @@
       "englishTranslation": "The old man said: \"These beans are magical.\"",
       "words": [
         {
-          "displayPinyin": "Lǎo rén ",
-          "normalizedPinyin": "lǎorén",
-          "english": "old man",
-          "chinese": "老人"
+          "displayPinyin": "Lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "rén ",
+          "normalizedPinyin": "rén",
+          "english": "person",
+          "chinese": "人"
         },
         {
           "displayPinyin": "shuō",
@@ -392,10 +428,16 @@
           "chinese": "：“"
         },
         {
-          "displayPinyin": "zhè xiē ",
-          "normalizedPinyin": "zhèxiē",
-          "english": "these (zhè = this, xiē = some)",
-          "chinese": "这些"
+          "displayPinyin": "zhè ",
+          "normalizedPinyin": "zhè",
+          "english": "this",
+          "chinese": "这"
+        },
+        {
+          "displayPinyin": "xiē ",
+          "normalizedPinyin": "xiē",
+          "english": "some",
+          "chinese": "些"
         },
         {
           "displayPinyin": "dòuzi ",
@@ -464,10 +506,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "mó dòu",
-          "normalizedPinyin": "módòu",
-          "english": "magic beans",
-          "chinese": "魔豆"
+          "displayPinyin": "mó ",
+          "normalizedPinyin": "mó",
+          "english": "magic",
+          "chinese": "魔"
+        },
+        {
+          "displayPinyin": "dòu",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
         },
         {
           "displayPinyin": "。",
@@ -512,16 +560,28 @@
           "chinese": "把"
         },
         {
-          "displayPinyin": "mó dòu ",
-          "normalizedPinyin": "módòu",
-          "english": "magic beans",
-          "chinese": "魔豆"
+          "displayPinyin": "mó ",
+          "normalizedPinyin": "mó",
+          "english": "magic",
+          "chinese": "魔"
         },
         {
-          "displayPinyin": "rēng chū ",
-          "normalizedPinyin": "rēngchū",
-          "english": "threw out (rēng = throw, chū = out)",
-          "chinese": "扔出"
+          "displayPinyin": "dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "rēng ",
+          "normalizedPinyin": "rēng",
+          "english": "throw",
+          "chinese": "扔"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out",
+          "chinese": "出"
         },
         {
           "displayPinyin": "le ",
@@ -548,10 +608,16 @@
       "englishTranslation": "The next morning, a giant beanstalk had grown outside the window.",
       "words": [
         {
-          "displayPinyin": "Dì èr ",
-          "normalizedPinyin": "dìèr",
-          "english": "second",
-          "chinese": "第二"
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "ordinal prefix",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two",
+          "chinese": "二"
         },
         {
           "displayPinyin": "tiān ",
@@ -572,16 +638,28 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "chuāng wài ",
-          "normalizedPinyin": "chuāngwài",
-          "english": "outside the window (chuāng = window, wài = outside)",
-          "chinese": "窗外"
+          "displayPinyin": "chuāng ",
+          "normalizedPinyin": "chuāng",
+          "english": "window",
+          "chinese": "窗"
         },
         {
-          "displayPinyin": "zhǎng chū ",
-          "normalizedPinyin": "zhǎngchū",
-          "english": "grew out (zhǎng = grow, chū = out)",
-          "chinese": "长出"
+          "displayPinyin": "wài ",
+          "normalizedPinyin": "wài",
+          "english": "outside",
+          "chinese": "外"
+        },
+        {
+          "displayPinyin": "zhǎng ",
+          "normalizedPinyin": "zhǎng",
+          "english": "grow",
+          "chinese": "长"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "out",
+          "chinese": "出"
         },
         {
           "displayPinyin": "le ",
@@ -614,10 +692,16 @@
           "chinese": "的"
         },
         {
-          "displayPinyin": "dòu jīng",
-          "normalizedPinyin": "dòujīng",
-          "english": "beanstalk (dòu = bean, jīng = stalk)",
-          "chinese": "豆茎"
+          "displayPinyin": "dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "jīng",
+          "normalizedPinyin": "jīng",
+          "english": "stalk",
+          "chinese": "茎"
         },
         {
           "displayPinyin": "。",
@@ -632,10 +716,16 @@
       "englishTranslation": "The beanstalk grew all the way up to the sky.",
       "words": [
         {
-          "displayPinyin": "Dòu jīng ",
-          "normalizedPinyin": "dòujīng",
-          "english": "beanstalk",
-          "chinese": "豆茎"
+          "displayPinyin": "Dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "jīng ",
+          "normalizedPinyin": "jīng",
+          "english": "stalk",
+          "chinese": "茎"
         },
         {
           "displayPinyin": "yīzhí ",
@@ -662,10 +752,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "tiān shàng",
-          "normalizedPinyin": "tiānshàng",
-          "english": "the sky (tiān = sky, shàng = above)",
-          "chinese": "天上"
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "sky",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "shàng",
+          "normalizedPinyin": "shàng",
+          "english": "above",
+          "chinese": "上"
         },
         {
           "displayPinyin": "。",
@@ -686,10 +782,16 @@
           "chinese": "杰克"
         },
         {
-          "displayPinyin": "pá shàng ",
-          "normalizedPinyin": "páshàng",
-          "english": "climbed up (pá = climb, shàng = up)",
-          "chinese": "爬上"
+          "displayPinyin": "pá ",
+          "normalizedPinyin": "pá",
+          "english": "climb",
+          "chinese": "爬"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "up",
+          "chinese": "上"
         },
         {
           "displayPinyin": "le ",
@@ -698,10 +800,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "dòu jīng",
-          "normalizedPinyin": "dòujīng",
-          "english": "beanstalk",
-          "chinese": "豆茎"
+          "displayPinyin": "dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "jīng",
+          "normalizedPinyin": "jīng",
+          "english": "stalk",
+          "chinese": "茎"
         },
         {
           "displayPinyin": "。",
@@ -722,10 +830,16 @@
           "chinese": "在"
         },
         {
-          "displayPinyin": "tiān shàng",
-          "normalizedPinyin": "tiānshàng",
-          "english": "the sky",
-          "chinese": "天上"
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "sky",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "shàng",
+          "normalizedPinyin": "shàng",
+          "english": "above",
+          "chinese": "上"
         },
         {
           "displayPinyin": "，",
@@ -740,10 +854,16 @@
           "chinese": "他"
         },
         {
-          "displayPinyin": "kàn dào ",
-          "normalizedPinyin": "kàndào",
-          "english": "saw (kàn = look, dào = arrive/result)",
-          "chinese": "看到"
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "look",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive/achieve",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -914,10 +1034,16 @@
           "chinese": "地"
         },
         {
-          "displayPinyin": "zǒu jìn ",
-          "normalizedPinyin": "zǒujìn",
-          "english": "walked into (zǒu = walk, jìn = enter)",
-          "chinese": "走进"
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walk",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter",
+          "chinese": "进"
         },
         {
           "displayPinyin": "le ",
@@ -950,10 +1076,16 @@
           "chinese": "他"
         },
         {
-          "displayPinyin": "kàn dào ",
-          "normalizedPinyin": "kàndào",
-          "english": "saw",
-          "chinese": "看到"
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "look",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive/achieve",
+          "chinese": "到"
         },
         {
           "displayPinyin": "zhuōzi ",
@@ -1040,10 +1172,16 @@
           "chinese": "杰克"
         },
         {
-          "displayPinyin": "ná qǐ ",
-          "normalizedPinyin": "náqǐ",
-          "english": "picked up (ná = take, qǐ = up)",
-          "chinese": "拿起"
+          "displayPinyin": "ná ",
+          "normalizedPinyin": "ná",
+          "english": "take",
+          "chinese": "拿"
+        },
+        {
+          "displayPinyin": "qǐ ",
+          "normalizedPinyin": "qǐ",
+          "english": "up",
+          "chinese": "起"
         },
         {
           "displayPinyin": "le ",
@@ -1106,16 +1244,28 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "dà shēng ",
-          "normalizedPinyin": "dàshēng",
-          "english": "loudly (dà = big, shēng = sound)",
-          "chinese": "大声"
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
         },
         {
-          "displayPinyin": "hǎn dào",
-          "normalizedPinyin": "hǎndào",
-          "english": "shouted (hǎn = shout, dào = indicates completion)",
-          "chinese": "喊道"
+          "displayPinyin": "shēng ",
+          "normalizedPinyin": "shēng",
+          "english": "sound",
+          "chinese": "声"
+        },
+        {
+          "displayPinyin": "hǎn ",
+          "normalizedPinyin": "hǎn",
+          "english": "shout",
+          "chinese": "喊"
+        },
+        {
+          "displayPinyin": "dào",
+          "normalizedPinyin": "dào",
+          "english": "indicates completion",
+          "chinese": "道"
         },
         {
           "displayPinyin": "：“",
@@ -1238,10 +1388,16 @@
           "chinese": "地"
         },
         {
-          "displayPinyin": "pá xià ",
-          "normalizedPinyin": "páxià",
-          "english": "climbed down (pá = climb, xià = down)",
-          "chinese": "爬下"
+          "displayPinyin": "pá ",
+          "normalizedPinyin": "pá",
+          "english": "climb",
+          "chinese": "爬"
+        },
+        {
+          "displayPinyin": "xià ",
+          "normalizedPinyin": "xià",
+          "english": "down",
+          "chinese": "下"
         },
         {
           "displayPinyin": "le ",
@@ -1250,10 +1406,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "dòu jīng",
-          "normalizedPinyin": "dòujīng",
-          "english": "beanstalk",
-          "chinese": "豆茎"
+          "displayPinyin": "dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "jīng",
+          "normalizedPinyin": "jīng",
+          "english": "stalk",
+          "chinese": "茎"
         },
         {
           "displayPinyin": "。",
@@ -1274,10 +1436,16 @@
           "chinese": "他"
         },
         {
-          "displayPinyin": "hǎn dào",
-          "normalizedPinyin": "hǎndào",
-          "english": "shouted",
-          "chinese": "喊道"
+          "displayPinyin": "hǎn ",
+          "normalizedPinyin": "hǎn",
+          "english": "shout",
+          "chinese": "喊"
+        },
+        {
+          "displayPinyin": "dào",
+          "normalizedPinyin": "dào",
+          "english": "indicates completion",
+          "chinese": "道"
         },
         {
           "displayPinyin": "：“",
@@ -1352,10 +1520,16 @@
           "chinese": "斧头"
         },
         {
-          "displayPinyin": "kǎn dǎo ",
-          "normalizedPinyin": "kǎndǎo",
-          "english": "chopped down (kǎn = chop, dǎo = fall over)",
-          "chinese": "砍倒"
+          "displayPinyin": "kǎn ",
+          "normalizedPinyin": "kǎn",
+          "english": "chop",
+          "chinese": "砍"
+        },
+        {
+          "displayPinyin": "dǎo ",
+          "normalizedPinyin": "dǎo",
+          "english": "fall over",
+          "chinese": "倒"
         },
         {
           "displayPinyin": "le ",
@@ -1364,10 +1538,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "dòu jīng",
-          "normalizedPinyin": "dòujīng",
-          "english": "beanstalk",
-          "chinese": "豆茎"
+          "displayPinyin": "dòu ",
+          "normalizedPinyin": "dòu",
+          "english": "bean",
+          "chinese": "豆"
+        },
+        {
+          "displayPinyin": "jīng",
+          "normalizedPinyin": "jīng",
+          "english": "stalk",
+          "chinese": "茎"
         },
         {
           "displayPinyin": "。",
@@ -1400,10 +1580,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "xià lái",
-          "normalizedPinyin": "xiàlái",
-          "english": "down (xià = down, lái = come)",
-          "chinese": "下来"
+          "displayPinyin": "xià ",
+          "normalizedPinyin": "xià",
+          "english": "down",
+          "chinese": "下"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
         },
         {
           "displayPinyin": "，",
@@ -1412,10 +1598,16 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "zài yě ",
-          "normalizedPinyin": "zàiyě",
-          "english": "never again (with bù, emphasizes 'never')",
-          "chinese": "再也"
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "again",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
         },
         {
           "displayPinyin": "bù ",
@@ -1496,10 +1688,16 @@
           "chinese": "妈妈"
         },
         {
-          "displayPinyin": "guò shàng ",
-          "normalizedPinyin": "guòshàng",
-          "english": "began living (guò = live/pass, shàng = indicates start)",
-          "chinese": "过上"
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "live",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "indicates achieving",
+          "chinese": "上"
         },
         {
           "displayPinyin": "le ",

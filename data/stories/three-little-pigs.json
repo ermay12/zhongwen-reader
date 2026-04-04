@@ -68,10 +68,16 @@
           "chinese": "他们"
         },
         {
-          "displayPinyin": "zhǎng dà ",
-          "normalizedPinyin": "zhǎngdà",
-          "english": "grew up (zhǎng = grow, dà = big)",
-          "chinese": "长大"
+          "displayPinyin": "zhǎng ",
+          "normalizedPinyin": "zhǎng",
+          "english": "grow",
+          "chinese": "长"
+        },
+        {
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big",
+          "chinese": "大"
         },
         {
           "displayPinyin": "le",
@@ -182,10 +188,16 @@
       "englishTranslation": "The first little pig built a house with straw.",
       "words": [
         {
-          "displayPinyin": "Dì yī ",
-          "normalizedPinyin": "dìyī",
-          "english": "first (dì = ordinal prefix)",
-          "chinese": "第一"
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
         },
         {
           "displayPinyin": "zhī ",
@@ -260,10 +272,16 @@
       "englishTranslation": "The second little pig built a house with wood.",
       "words": [
         {
-          "displayPinyin": "Dì èr ",
-          "normalizedPinyin": "dìèr",
-          "english": "second (dì = ordinal prefix)",
-          "chinese": "第二"
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two",
+          "chinese": "二"
         },
         {
           "displayPinyin": "zhī ",
@@ -338,10 +356,16 @@
       "englishTranslation": "The third little pig built a house with bricks.",
       "words": [
         {
-          "displayPinyin": "Dì sān ",
-          "normalizedPinyin": "dìsān",
-          "english": "third (dì = ordinal prefix)",
-          "chinese": "第三"
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "sān ",
+          "normalizedPinyin": "sān",
+          "english": "three",
+          "chinese": "三"
         },
         {
           "displayPinyin": "zhī ",
@@ -482,10 +506,16 @@
           "chinese": "对"
         },
         {
-          "displayPinyin": "dì yī ",
-          "normalizedPinyin": "dìyī",
-          "english": "first (dì = ordinal prefix)",
-          "chinese": "第一"
+          "displayPinyin": "dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
         },
         {
           "displayPinyin": "zhī ",
@@ -572,10 +602,16 @@
           "chinese": "：\""
         },
         {
-          "displayPinyin": "bù xíng",
-          "normalizedPinyin": "bùxíng",
-          "english": "no way! (bù = not, xíng = okay)",
-          "chinese": "不行"
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "xíng",
+          "normalizedPinyin": "xíng",
+          "english": "okay",
+          "chinese": "行"
         },
         {
           "displayPinyin": "！”",
@@ -638,10 +674,16 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "chuī dǎo ",
-          "normalizedPinyin": "chuīdǎo",
-          "english": "blew down (chuī = blow, dǎo = fall over)",
-          "chinese": "吹倒"
+          "displayPinyin": "chuī ",
+          "normalizedPinyin": "chuī",
+          "english": "blow",
+          "chinese": "吹"
+        },
+        {
+          "displayPinyin": "dǎo ",
+          "normalizedPinyin": "dǎo",
+          "english": "fall over",
+          "chinese": "倒"
         },
         {
           "displayPinyin": "le ",
@@ -674,10 +716,16 @@
       "englishTranslation": "The first little pig ran to the second little pig's house.",
       "words": [
         {
-          "displayPinyin": "Dì yī ",
-          "normalizedPinyin": "dìyī",
-          "english": "first (dì = ordinal prefix)",
-          "chinese": "第一"
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
         },
         {
           "displayPinyin": "zhī ",
@@ -698,16 +746,28 @@
           "chinese": "猪"
         },
         {
-          "displayPinyin": "pǎo dào ",
-          "normalizedPinyin": "pǎodào",
-          "english": "ran to (pǎo = run, dào = arrive at)",
-          "chinese": "跑到"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
         },
         {
-          "displayPinyin": "dì èr ",
-          "normalizedPinyin": "dìèr",
-          "english": "second (dì = ordinal prefix)",
-          "chinese": "第二"
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive at",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two",
+          "chinese": "二"
         },
         {
           "displayPinyin": "zhī ",
@@ -770,10 +830,16 @@
           "chinese": "又"
         },
         {
-          "displayPinyin": "chuī dǎo ",
-          "normalizedPinyin": "chuīdǎo",
-          "english": "blew down (chuī = blow, dǎo = fall over)",
-          "chinese": "吹倒"
+          "displayPinyin": "chuī ",
+          "normalizedPinyin": "chuī",
+          "english": "blow",
+          "chinese": "吹"
+        },
+        {
+          "displayPinyin": "dǎo ",
+          "normalizedPinyin": "dǎo",
+          "english": "fall over",
+          "chinese": "倒"
         },
         {
           "displayPinyin": "le ",
@@ -836,16 +902,28 @@
           "chinese": "一起"
         },
         {
-          "displayPinyin": "pǎo dào ",
-          "normalizedPinyin": "pǎodào",
-          "english": "ran to (pǎo = run, dào = arrive at)",
-          "chinese": "跑到"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
         },
         {
-          "displayPinyin": "dì sān ",
-          "normalizedPinyin": "dìsān",
-          "english": "third (dì = ordinal prefix)",
-          "chinese": "第三"
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive at",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "sān ",
+          "normalizedPinyin": "sān",
+          "english": "three",
+          "chinese": "三"
         },
         {
           "displayPinyin": "zhī ",
@@ -938,10 +1016,22 @@
           "chinese": "房子"
         },
         {
-          "displayPinyin": "chuī bù dǎo",
-          "normalizedPinyin": "chuībùdǎo",
-          "english": "can't blow down (bù between verb+result = impossible)",
-          "chinese": "吹不倒"
+          "displayPinyin": "chuī ",
+          "normalizedPinyin": "chuī",
+          "english": "blow",
+          "chinese": "吹"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not (impossible)",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "dǎo",
+          "normalizedPinyin": "dǎo",
+          "english": "topple",
+          "chinese": "倒"
         },
         {
           "displayPinyin": "。",
@@ -986,10 +1076,16 @@
           "chinese": "烟囱"
         },
         {
-          "displayPinyin": "pá jìnqù",
-          "normalizedPinyin": "pájìnqù",
-          "english": "climb in (pá = climb, jìnqù = go in)",
-          "chinese": "爬进去"
+          "displayPinyin": "pá ",
+          "normalizedPinyin": "pá",
+          "english": "climb",
+          "chinese": "爬"
+        },
+        {
+          "displayPinyin": "jìnqù",
+          "normalizedPinyin": "jìnqù",
+          "english": "go in",
+          "chinese": "进去"
         },
         {
           "displayPinyin": "。",
@@ -1100,10 +1196,16 @@
           "chinese": "烟囱"
         },
         {
-          "displayPinyin": "diào xiàlái",
-          "normalizedPinyin": "diàoxiàlái",
-          "english": "fell down (diào = fall, xiàlái = down)",
-          "chinese": "掉下来"
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "fall",
+          "chinese": "掉"
+        },
+        {
+          "displayPinyin": "xiàlái",
+          "normalizedPinyin": "xiàlái",
+          "english": "down",
+          "chinese": "下来"
         },
         {
           "displayPinyin": "，",
@@ -1112,10 +1214,16 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "diào jìn ",
-          "normalizedPinyin": "diàojìn",
-          "english": "fell into (diào = fall, jìn = enter)",
-          "chinese": "掉进"
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "fall",
+          "chinese": "掉"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "into",
+          "chinese": "进"
         },
         {
           "displayPinyin": "le ",
@@ -1166,10 +1274,16 @@
           "chinese": "被"
         },
         {
-          "displayPinyin": "tàng dào ",
-          "normalizedPinyin": "tàngdào",
-          "english": "got burned (tàng = scald, dào = hit by)",
-          "chinese": "烫到"
+          "displayPinyin": "tàng ",
+          "normalizedPinyin": "tàng",
+          "english": "scald",
+          "chinese": "烫"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "hit by",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le",
@@ -1184,10 +1298,16 @@
           "chinese": "，"
         },
         {
-          "displayPinyin": "dà jiào ",
-          "normalizedPinyin": "dàjiào",
-          "english": "screamed loudly (dà = big, jiào = shout)",
-          "chinese": "大叫"
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big; loud",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "shout",
+          "chinese": "叫"
         },
         {
           "displayPinyin": "yī ",
@@ -1202,10 +1322,16 @@
           "chinese": "声"
         },
         {
-          "displayPinyin": "pǎo zǒu ",
-          "normalizedPinyin": "pǎozǒu",
-          "english": "ran away (pǎo = run, zǒu = leave)",
-          "chinese": "跑走"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "leave",
+          "chinese": "走"
         },
         {
           "displayPinyin": "le",
@@ -1238,10 +1364,16 @@
           "chinese": "灰狼"
         },
         {
-          "displayPinyin": "zài yě ",
-          "normalizedPinyin": "zàiyě",
-          "english": "never again (with 不, emphasizes 'never')",
-          "chinese": "再也"
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "again",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also (never again with 不)",
+          "chinese": "也"
         },
         {
           "displayPinyin": "bù ",
@@ -1310,10 +1442,16 @@
           "chinese": "从此"
         },
         {
-          "displayPinyin": "guò shàng ",
-          "normalizedPinyin": "guòshàng",
-          "english": "began to live (guò = live, shàng = indicates achieving)",
-          "chinese": "过上"
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "live/pass",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "(indicates achieving)",
+          "chinese": "上"
         },
         {
           "displayPinyin": "le ",

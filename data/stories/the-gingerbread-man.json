@@ -146,10 +146,16 @@
           "chinese": "他"
         },
         {
-          "displayPinyin": "fàng jìn ",
-          "normalizedPinyin": "fàngjìn",
-          "english": "put into (fàng = put, jìn = enter)",
-          "chinese": "放进"
+          "displayPinyin": "fàng ",
+          "normalizedPinyin": "fàng",
+          "english": "put",
+          "chinese": "放"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter",
+          "chinese": "进"
         },
         {
           "displayPinyin": "le ",
@@ -206,10 +212,16 @@
           "chinese": "她"
         },
         {
-          "displayPinyin": "dǎ kāi ",
-          "normalizedPinyin": "dǎkāi",
-          "english": "opened (dǎ = hit/do, kāi = open)",
-          "chinese": "打开"
+          "displayPinyin": "dǎ ",
+          "normalizedPinyin": "dǎ",
+          "english": "hit/do",
+          "chinese": "打"
+        },
+        {
+          "displayPinyin": "kāi ",
+          "normalizedPinyin": "kāi",
+          "english": "open",
+          "chinese": "开"
         },
         {
           "displayPinyin": "le ",
@@ -254,10 +266,16 @@
           "chinese": "了"
         },
         {
-          "displayPinyin": "chū lái",
-          "normalizedPinyin": "chūlái",
-          "english": "out (chū = exit, lái = come)",
-          "chinese": "出来"
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "exit",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "lái",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
         },
         {
           "displayPinyin": "，",
@@ -482,10 +500,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "pǎo guò ",
-          "normalizedPinyin": "pǎoguò",
-          "english": "ran past (pǎo = run, guò = past)",
-          "chinese": "跑过"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "past",
+          "chinese": "过"
         },
         {
           "displayPinyin": "le ",
@@ -542,10 +566,16 @@
           "chinese": "：“"
         },
         {
-          "displayPinyin": "tíng xiàlái",
-          "normalizedPinyin": "tíngxiàlái",
-          "english": "stop (tíng = stop, xiàlái = to a halt)",
-          "chinese": "停下来"
+          "displayPinyin": "tíng ",
+          "normalizedPinyin": "tíng",
+          "english": "stop",
+          "chinese": "停"
+        },
+        {
+          "displayPinyin": "xiàlái",
+          "normalizedPinyin": "xiàlái",
+          "english": "to a halt",
+          "chinese": "下来"
         },
         {
           "displayPinyin": "，",
@@ -752,10 +782,16 @@
           "chinese": "又"
         },
         {
-          "displayPinyin": "pǎo guò ",
-          "normalizedPinyin": "pǎoguò",
-          "english": "ran past",
-          "chinese": "跑过"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "past",
+          "chinese": "过"
         },
         {
           "displayPinyin": "le ",
@@ -812,10 +848,16 @@
           "chinese": "：“"
         },
         {
-          "displayPinyin": "tíng xiàlái",
-          "normalizedPinyin": "tíngxiàlái",
+          "displayPinyin": "tíng ",
+          "normalizedPinyin": "tíng",
           "english": "stop",
-          "chinese": "停下来"
+          "chinese": "停"
+        },
+        {
+          "displayPinyin": "xiàlái",
+          "normalizedPinyin": "xiàlái",
+          "english": "to a halt",
+          "chinese": "下来"
         },
         {
           "displayPinyin": "，",
@@ -1088,10 +1130,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "pǎo dào ",
-          "normalizedPinyin": "pǎodào",
-          "english": "ran to (pǎo = run, dào = arrive)",
-          "chinese": "跑到"
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive at",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -1112,10 +1160,16 @@
           "chinese": "条"
         },
         {
-          "displayPinyin": "hé biān",
-          "normalizedPinyin": "hébiān",
-          "english": "riverside (hé = river, biān = side/edge)",
-          "chinese": "河边"
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "river",
+          "chinese": "河"
+        },
+        {
+          "displayPinyin": "biān",
+          "normalizedPinyin": "biān",
+          "english": "side/edge",
+          "chinese": "边"
         },
         {
           "displayPinyin": "。",
@@ -1148,10 +1202,16 @@
           "chinese": "会"
         },
         {
-          "displayPinyin": "yóu yǒng",
-          "normalizedPinyin": "yóuyǒng",
-          "english": "swim (yóu = swim, yǒng = swim)",
-          "chinese": "游泳"
+          "displayPinyin": "yóu ",
+          "normalizedPinyin": "yóu",
+          "english": "swim",
+          "chinese": "游"
+        },
+        {
+          "displayPinyin": "yǒng",
+          "normalizedPinyin": "yǒng",
+          "english": "swim",
+          "chinese": "泳"
         },
         {
           "displayPinyin": "。",
@@ -1184,10 +1244,16 @@
           "chinese": "狐狸"
         },
         {
-          "displayPinyin": "zǒu guòlái ",
-          "normalizedPinyin": "zǒuguòlái",
-          "english": "walked over (zǒu = walk, guòlái = come over)",
-          "chinese": "走过来"
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walk",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "guòlái ",
+          "normalizedPinyin": "guòlái",
+          "english": "come over",
+          "chinese": "过来"
         },
         {
           "displayPinyin": "shuō",
@@ -1328,10 +1394,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "tiào shàng ",
-          "normalizedPinyin": "tiàoshàng",
-          "english": "jumped onto (tiào = jump, shàng = up/onto)",
-          "chinese": "跳上"
+          "displayPinyin": "tiào ",
+          "normalizedPinyin": "tiào",
+          "english": "jump",
+          "chinese": "跳"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "up/onto",
+          "chinese": "上"
         },
         {
           "displayPinyin": "le ",
@@ -1520,10 +1592,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "tiào dào ",
-          "normalizedPinyin": "tiàodào",
-          "english": "jumped to (tiào = jump, dào = arrive)",
-          "chinese": "跳到"
+          "displayPinyin": "tiào ",
+          "normalizedPinyin": "tiào",
+          "english": "jump",
+          "chinese": "跳"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -1682,10 +1760,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "tiào dào ",
-          "normalizedPinyin": "tiàodào",
-          "english": "jumped to",
-          "chinese": "跳到"
+          "displayPinyin": "tiào ",
+          "normalizedPinyin": "tiào",
+          "english": "jump",
+          "chinese": "跳"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "arrive",
+          "chinese": "到"
         },
         {
           "displayPinyin": "le ",
@@ -1748,10 +1832,16 @@
           "chinese": "嘴"
         },
         {
-          "displayPinyin": "zhāng kāi",
-          "normalizedPinyin": "zhāngkāi",
-          "english": "opened wide (zhāng = open/spread, kāi = open)",
-          "chinese": "张开"
+          "displayPinyin": "zhāng ",
+          "normalizedPinyin": "zhāng",
+          "english": "open/spread",
+          "chinese": "张"
+        },
+        {
+          "displayPinyin": "kāi",
+          "normalizedPinyin": "kāi",
+          "english": "open",
+          "chinese": "开"
         },
         {
           "displayPinyin": "，",
@@ -1772,10 +1862,16 @@
           "chinese": "口"
         },
         {
-          "displayPinyin": "chī diào ",
-          "normalizedPinyin": "chīdiào",
-          "english": "ate up (chī = eat, diào = away/gone)",
-          "chinese": "吃掉"
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "diào ",
+          "normalizedPinyin": "diào",
+          "english": "away/gone",
+          "chinese": "掉"
         },
         {
           "displayPinyin": "le ",
@@ -1808,10 +1904,16 @@
           "chinese": "姜饼人"
         },
         {
-          "displayPinyin": "zài yě ",
-          "normalizedPinyin": "zàiyě",
-          "english": "never again (with bù/negative, emphasizes 'never')",
-          "chinese": "再也"
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "again",
+          "chinese": "再"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
         },
         {
           "displayPinyin": "pǎo ",

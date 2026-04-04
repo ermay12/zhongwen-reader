@@ -818,10 +818,16 @@
           "chinese": "就"
         },
         {
-          "displayPinyin": "zhuāng yàngzi",
-          "normalizedPinyin": "zhuāngyàngzi",
-          "english": "to fake it; put on an act (zhuāng = pretend, yàngzi = appearance)",
-          "chinese": "装样子"
+          "displayPinyin": "zhuāng ",
+          "normalizedPinyin": "zhuāng",
+          "english": "pretend",
+          "chinese": "装"
+        },
+        {
+          "displayPinyin": "yàngzi",
+          "normalizedPinyin": "yàngzi",
+          "english": "appearance",
+          "chinese": "样子"
         },
         {
           "displayPinyin": "。",
@@ -914,10 +920,16 @@
           "chinese": "他"
         },
         {
-          "displayPinyin": "yáotóu huàngnǎo",
-          "normalizedPinyin": "yáotóuhuàngnǎo",
-          "english": "swayed his head (yáo = shake, tóu = head, huàng = sway, nǎo = brain)",
-          "chinese": "摇头晃脑"
+          "displayPinyin": "yáotóu ",
+          "normalizedPinyin": "yáotóu",
+          "english": "shake",
+          "chinese": "摇头"
+        },
+        {
+          "displayPinyin": "huàngnǎo",
+          "normalizedPinyin": "huàngnǎo",
+          "english": "sway",
+          "chinese": "晃脑"
         },
         {
           "displayPinyin": "，",
