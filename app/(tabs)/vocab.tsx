@@ -6,7 +6,7 @@ import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -14,6 +14,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
@@ -31,6 +32,10 @@ interface VocabEntry {
   sentences: SentenceRef[];
 }
 
+function stripAccents(str: string): string {
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 export default function VocabScreen() {
   const { seenWordsSet, learnedWordsSet, markLearned, isLoaded: wordsLoaded } = useWordStore();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
@@ -40,6 +45,17 @@ export default function VocabScreen() {
   const [isVocabLoading, setIsVocabLoading] = useState(true);
   const [expandedWord, setExpandedWord] = useState<string | null>(null);
   const [confirmWord, setConfirmWord] = useState<VocabEntry | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredVocabList = useMemo(() => {
+    const q = stripAccents(searchQuery.trim());
+    if (!q) return vocabList;
+    return vocabList.filter((entry) =>
+      stripAccents(entry.displayPinyin).includes(q) ||
+      stripAccents(entry.english).includes(q) ||
+      entry.chinese.includes(searchQuery.trim())
+    );
+  }, [vocabList, searchQuery]);
 
   useEffect(() => {
     if (!wordsLoaded || !progressLoaded || !dictionaryReady) return;
@@ -273,10 +289,27 @@ export default function VocabScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={vocabList}
+        data={filteredVocabList}
         keyExtractor={(item) => item.normalizedPinyin}
         ListHeaderComponent={
-          <Text style={styles.header}>Vocab Review</Text>
+          <>
+            <Text style={styles.header}>Vocab Review</Text>
+            {vocabList.length > 0 && (
+              <View style={styles.searchContainer}>
+                <Ionicons name="search" size={18} color={Colors.textSecondary} style={styles.searchIcon} />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search pinyin, english, or chinese..."
+                  placeholderTextColor={Colors.textSecondary}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  autoCorrect={false}
+                  autoCapitalize="none"
+                  clearButtonMode="while-editing"
+                />
+              </View>
+            )}
+          </>
         }
         renderItem={renderItem}
         ListEmptyComponent={
@@ -354,7 +387,26 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '600',
     color: Colors.text,
-    marginBottom: 16,
+    marginBottom: 12,
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingHorizontal: 10,
+    marginBottom: 14,
+  },
+  searchIcon: {
+    marginRight: 6,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    color: Colors.text,
+    paddingVertical: 10,
   },
   emptyContainer: {
     alignItems: 'center',
