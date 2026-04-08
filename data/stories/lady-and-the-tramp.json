@@ -1,0 +1,507 @@
+{
+  "id": "lady-and-the-tramp",
+  "title": "Xiǎo Měi hé Ā Làng",
+  "titleTranslation": "Lady and the Tramp",
+  "sentences": [
+    {
+      "chineseText": "从前，有一只小狗叫小美。",
+      "englishTranslation": "Once upon a time, there was a little dog named Little Beauty.",
+      "words": [
+        { "displayPinyin": "Cóngqián", "normalizedPinyin": "cóngqián", "english": "once upon a time (cóng = from, qián = before)", "chinese": "从前" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little/small", "chinese": "小" },
+        { "displayPinyin": "gǒu ", "normalizedPinyin": "gǒu", "english": "dog", "chinese": "狗" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "named/called", "chinese": "叫" },
+        { "displayPinyin": "Xiǎo Měi", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty (xiǎo = little, měi = beautiful); the dog's name", "chinese": "小美" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美住在一个很大的房子里。",
+      "englishTranslation": "Little Beauty lived in a very big house.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "live", "chinese": "住" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "in/at", "chinese": "在" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to noun)", "chinese": "的" },
+        { "displayPinyin": "fángzi ", "normalizedPinyin": "fángzi", "english": "house (fáng = room, zi = noun suffix)", "chinese": "房子" },
+        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她的主人非常爱她。",
+      "englishTranslation": "Her owners loved her very much.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she/her", "chinese": "她" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "zhǔrén ", "normalizedPinyin": "zhǔrén", "english": "owner/master (zhǔ = main/master, rén = person)", "chinese": "主人" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely (fēi = not, cháng = ordinary)", "chinese": "非常" },
+        { "displayPinyin": "ài ", "normalizedPinyin": "ài", "english": "love", "chinese": "爱" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们给她好吃的食物和温暖的小床。",
+      "englishTranslation": "They gave her delicious food and a warm little bed.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "give", "chinese": "给" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "hǎochī ", "normalizedPinyin": "hǎochī", "english": "delicious (hǎo = good, chī = eat)", "chinese": "好吃" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle; links adjective to noun)", "chinese": "的" },
+        { "displayPinyin": "shíwù ", "normalizedPinyin": "shíwù", "english": "food (shí = food, wù = thing)", "chinese": "食物" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "wēnnuǎn ", "normalizedPinyin": "wēnnuǎn", "english": "warm (wēn = warm, nuǎn = warm)", "chinese": "温暖" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
+        { "displayPinyin": "xiǎo ", "normalizedPinyin": "xiǎo", "english": "little", "chinese": "小" },
+        { "displayPinyin": "chuáng", "normalizedPinyin": "chuáng", "english": "bed", "chinese": "床" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美是一只很快乐的狗。",
+      "englishTranslation": "Little Beauty was a very happy dog.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "shì ", "normalizedPinyin": "shì", "english": "is/was (linking verb)", "chinese": "是" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "kuàilè ", "normalizedPinyin": "kuàilè", "english": "happy (kuài = fast/quick, lè = joy)", "chinese": "快乐" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(descriptive particle)", "chinese": "的" },
+        { "displayPinyin": "gǒu", "normalizedPinyin": "gǒu", "english": "dog", "chinese": "狗" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "在这个城市里，还有一只狗叫阿浪。",
+      "englishTranslation": "In this city, there was also a dog named Tramp.",
+      "words": [
+        { "displayPinyin": "Zài ", "normalizedPinyin": "zài", "english": "in/at", "chinese": "在" },
+        { "displayPinyin": "zhè ", "normalizedPinyin": "zhè", "english": "this", "chinese": "这" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "chéngshì ", "normalizedPinyin": "chéngshì", "english": "city (chéng = city wall, shì = market)", "chinese": "城市" },
+        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "hái ", "normalizedPinyin": "hái", "english": "also/still", "chinese": "还" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "gǒu ", "normalizedPinyin": "gǒu", "english": "dog", "chinese": "狗" },
+        { "displayPinyin": "jiào ", "normalizedPinyin": "jiào", "english": "named/called", "chinese": "叫" },
+        { "displayPinyin": "Ā Làng", "normalizedPinyin": "ālàng", "english": "Tramp (ā = friendly prefix, làng = wave/wandering); the stray dog's name", "chinese": "阿浪" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪没有家。",
+      "englishTranslation": "Tramp didn't have a home.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "méi ", "normalizedPinyin": "méi", "english": "not (negates 'have')", "chinese": "没" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "have", "chinese": "有" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home/family", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他住在街上，自己找食物。",
+      "englishTranslation": "He lived on the streets and found food by himself.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "live", "chinese": "住" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at/on", "chinese": "在" },
+        { "displayPinyin": "jiē ", "normalizedPinyin": "jiē", "english": "street", "chinese": "街" },
+        { "displayPinyin": "shàng", "normalizedPinyin": "shàng", "english": "on/above", "chinese": "上" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "zìjǐ ", "normalizedPinyin": "zìjǐ", "english": "oneself (zì = self, jǐ = self)", "chinese": "自己" },
+        { "displayPinyin": "zhǎo ", "normalizedPinyin": "zhǎo", "english": "find/look for", "chinese": "找" },
+        { "displayPinyin": "shíwù", "normalizedPinyin": "shíwù", "english": "food", "chinese": "食物" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪很自由，也很快乐。",
+      "englishTranslation": "Tramp was very free and also very happy.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "zìyóu", "normalizedPinyin": "zìyóu", "english": "free (zì = self, yóu = from/by)", "chinese": "自由" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yě ", "normalizedPinyin": "yě", "english": "also", "chinese": "也" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "kuàilè", "normalizedPinyin": "kuàilè", "english": "happy", "chinese": "快乐" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "有一天，小美的主人有了一个宝宝。",
+      "englishTranslation": "One day, Little Beauty's owners had a baby.",
+      "words": [
+        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was (yǒu yī tiān = one day)", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tiān", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "zhǔrén ", "normalizedPinyin": "zhǔrén", "english": "owner", "chinese": "主人" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "had", "chinese": "有" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "bǎobao", "normalizedPinyin": "bǎobao", "english": "baby (bǎo = treasure)", "chinese": "宝宝" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "主人变得很忙，没有时间陪小美了。",
+      "englishTranslation": "The owners became very busy and had no time for Little Beauty.",
+      "words": [
+        { "displayPinyin": "Zhǔrén ", "normalizedPinyin": "zhǔrén", "english": "owner", "chinese": "主人" },
+        { "displayPinyin": "biàn ", "normalizedPinyin": "biàn", "english": "become/change", "chinese": "变" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "(degree complement marker; links verb to its result)", "chinese": "得" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "máng", "normalizedPinyin": "máng", "english": "busy", "chinese": "忙" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "méi ", "normalizedPinyin": "méi", "english": "not", "chinese": "没" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "have", "chinese": "有" },
+        { "displayPinyin": "shíjiān ", "normalizedPinyin": "shíjiān", "english": "time (shí = time, jiān = interval)", "chinese": "时间" },
+        { "displayPinyin": "péi ", "normalizedPinyin": "péi", "english": "accompany/keep company", "chinese": "陪" },
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美觉得很孤单，很难过。",
+      "englishTranslation": "Little Beauty felt very lonely and very sad.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "juéde ", "normalizedPinyin": "juéde", "english": "feel/think (jué = sense, de = get)", "chinese": "觉得" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "gūdān", "normalizedPinyin": "gūdān", "english": "lonely (gū = alone, dān = single)", "chinese": "孤单" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "nánguò", "normalizedPinyin": "nánguò", "english": "sad (nán = difficult, guò = pass through)", "chinese": "难过" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "有一天，小美跑出了家。",
+      "englishTranslation": "One day, Little Beauty ran out of the house.",
+      "words": [
+        { "displayPinyin": "Yǒu ", "normalizedPinyin": "yǒu", "english": "there was", "chinese": "有" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "tiān", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "chū ", "normalizedPinyin": "chū", "english": "out (direction complement)", "chinese": "出" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "她在街上迷路了。",
+      "englishTranslation": "She got lost on the streets.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "she", "chinese": "她" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "on/at", "chinese": "在" },
+        { "displayPinyin": "jiē ", "normalizedPinyin": "jiē", "english": "street", "chinese": "街" },
+        { "displayPinyin": "shàng ", "normalizedPinyin": "shàng", "english": "on", "chinese": "上" },
+        { "displayPinyin": "mílù ", "normalizedPinyin": "mílù", "english": "get lost (mí = confused, lù = road)", "chinese": "迷路" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "三只坏狗来追她。",
+      "englishTranslation": "Three bad dogs came chasing her.",
+      "words": [
+        { "displayPinyin": "Sān ", "normalizedPinyin": "sān", "english": "three", "chinese": "三" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "huài ", "normalizedPinyin": "huài", "english": "bad", "chinese": "坏" },
+        { "displayPinyin": "gǒu ", "normalizedPinyin": "gǒu", "english": "dog", "chinese": "狗" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come", "chinese": "来" },
+        { "displayPinyin": "zhuī ", "normalizedPinyin": "zhuī", "english": "chase", "chinese": "追" },
+        { "displayPinyin": "tā", "normalizedPinyin": "tā", "english": "her", "chinese": "她" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪看到了，他跑过来救了小美。",
+      "englishTranslation": "Tramp saw this and ran over to save Little Beauty.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "look/see", "chinese": "看" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement; indicates success)", "chinese": "到" },
+        { "displayPinyin": "le", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "guò ", "normalizedPinyin": "guò", "english": "over/past", "chinese": "过" },
+        { "displayPinyin": "lái ", "normalizedPinyin": "lái", "english": "come (pǎo guò lái = run over)", "chinese": "来" },
+        { "displayPinyin": "jiù ", "normalizedPinyin": "jiù", "english": "save/rescue", "chinese": "救" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "Xiǎo Měi", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美很感谢阿浪。",
+      "englishTranslation": "Little Beauty was very grateful to Tramp.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "gǎnxiè ", "normalizedPinyin": "gǎnxiè", "english": "grateful/thankful (gǎn = feel, xiè = thank)", "chinese": "感谢" },
+        { "displayPinyin": "Ā Làng", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪带小美去了一家意大利餐厅。",
+      "englishTranslation": "Tramp took Little Beauty to an Italian restaurant.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "dài ", "normalizedPinyin": "dài", "english": "bring/take", "chinese": "带" },
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "qù ", "normalizedPinyin": "qù", "english": "go to", "chinese": "去" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "jiā ", "normalizedPinyin": "jiā", "english": "(measure word for businesses/restaurants)", "chinese": "家" },
+        { "displayPinyin": "Yì Dà Lì ", "normalizedPinyin": "yìdàlì", "english": "Italy/Italian", "chinese": "意大利" },
+        { "displayPinyin": "cāntīng", "normalizedPinyin": "cāntīng", "english": "restaurant (cān = meal, tīng = hall)", "chinese": "餐厅" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "餐厅的老板给他们做了一盘面条。",
+      "englishTranslation": "The restaurant owner made them a plate of noodles.",
+      "words": [
+        { "displayPinyin": "Cāntīng ", "normalizedPinyin": "cāntīng", "english": "restaurant", "chinese": "餐厅" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "lǎobǎn ", "normalizedPinyin": "lǎobǎn", "english": "boss/owner (lǎo = old, bǎn = board/boss)", "chinese": "老板" },
+        { "displayPinyin": "gěi ", "normalizedPinyin": "gěi", "english": "for (indicates doing something for someone)", "chinese": "给" },
+        { "displayPinyin": "tāmen ", "normalizedPinyin": "tāmen", "english": "them", "chinese": "他们" },
+        { "displayPinyin": "zuò ", "normalizedPinyin": "zuò", "english": "make/cook", "chinese": "做" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "pán ", "normalizedPinyin": "pán", "english": "(measure word for plates/dishes)", "chinese": "盘" },
+        { "displayPinyin": "miàntiáo", "normalizedPinyin": "miàntiáo", "english": "noodles (miàn = flour/noodle, tiáo = strip)", "chinese": "面条" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们在月光下一起吃面条。",
+      "englishTranslation": "They ate noodles together under the moonlight.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "under/at", "chinese": "在" },
+        { "displayPinyin": "yuèguāng ", "normalizedPinyin": "yuèguāng", "english": "moonlight (yuè = moon, guāng = light)", "chinese": "月光" },
+        { "displayPinyin": "xià ", "normalizedPinyin": "xià", "english": "under/below", "chinese": "下" },
+        { "displayPinyin": "yīqǐ ", "normalizedPinyin": "yīqǐ", "english": "together (yī = one, qǐ = start)", "chinese": "一起" },
+        { "displayPinyin": "chī ", "normalizedPinyin": "chī", "english": "eat", "chinese": "吃" },
+        { "displayPinyin": "miàntiáo", "normalizedPinyin": "miàntiáo", "english": "noodles", "chinese": "面条" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们觉得非常开心。",
+      "englishTranslation": "They felt very happy.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "juéde ", "normalizedPinyin": "juéde", "english": "feel", "chinese": "觉得" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely", "chinese": "非常" },
+        { "displayPinyin": "kāixīn", "normalizedPinyin": "kāixīn", "english": "happy (kāi = open, xīn = heart)", "chinese": "开心" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美和阿浪成了好朋友。",
+      "englishTranslation": "Little Beauty and Tramp became good friends.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "chéng ", "normalizedPinyin": "chéng", "english": "become", "chinese": "成" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "hǎo ", "normalizedPinyin": "hǎo", "english": "good", "chinese": "好" },
+        { "displayPinyin": "péngyǒu", "normalizedPinyin": "péngyǒu", "english": "friend (péng = friend, yǒu = friend)", "chinese": "朋友" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪送小美回了家。",
+      "englishTranslation": "Tramp walked Little Beauty back home.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "sòng ", "normalizedPinyin": "sòng", "english": "escort/walk someone (home)", "chinese": "送" },
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "huí ", "normalizedPinyin": "huí", "english": "return/go back", "chinese": "回" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "那天晚上，一只大老鼠跑进了宝宝的房间。",
+      "englishTranslation": "That night, a big rat ran into the baby's room.",
+      "words": [
+        { "displayPinyin": "Nà ", "normalizedPinyin": "nà", "english": "that", "chinese": "那" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "wǎnshàng", "normalizedPinyin": "wǎnshàng", "english": "evening/night (wǎn = late, shàng = on)", "chinese": "晚上" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "zhī ", "normalizedPinyin": "zhī", "english": "(measure word for animals)", "chinese": "只" },
+        { "displayPinyin": "dà ", "normalizedPinyin": "dà", "english": "big", "chinese": "大" },
+        { "displayPinyin": "lǎoshǔ ", "normalizedPinyin": "lǎoshǔ", "english": "rat/mouse (lǎo = old, shǔ = rat)", "chinese": "老鼠" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "jìn ", "normalizedPinyin": "jìn", "english": "into (direction complement)", "chinese": "进" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "bǎobao ", "normalizedPinyin": "bǎobao", "english": "baby", "chinese": "宝宝" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "fángjiān", "normalizedPinyin": "fángjiān", "english": "room (fáng = room, jiān = space)", "chinese": "房间" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪听到了老鼠的声音。",
+      "englishTranslation": "Tramp heard the sound of the rat.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "tīng ", "normalizedPinyin": "tīng", "english": "listen/hear", "chinese": "听" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement; indicates success)", "chinese": "到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "lǎoshǔ ", "normalizedPinyin": "lǎoshǔ", "english": "rat", "chinese": "老鼠" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "shēngyīn", "normalizedPinyin": "shēngyīn", "english": "sound (shēng = sound, yīn = sound/tone)", "chinese": "声音" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他跑进房间，和老鼠打了起来。",
+      "englishTranslation": "He ran into the room and started fighting the rat.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "pǎo ", "normalizedPinyin": "pǎo", "english": "run", "chinese": "跑" },
+        { "displayPinyin": "jìn ", "normalizedPinyin": "jìn", "english": "into", "chinese": "进" },
+        { "displayPinyin": "fángjiān", "normalizedPinyin": "fángjiān", "english": "room", "chinese": "房间" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "with", "chinese": "和" },
+        { "displayPinyin": "lǎoshǔ ", "normalizedPinyin": "lǎoshǔ", "english": "rat", "chinese": "老鼠" },
+        { "displayPinyin": "dǎ ", "normalizedPinyin": "dǎ", "english": "fight/hit", "chinese": "打" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "qǐ ", "normalizedPinyin": "qǐ", "english": "up (start of action)", "chinese": "起" },
+        { "displayPinyin": "lái", "normalizedPinyin": "lái", "english": "come (dǎ qǐ lái = start fighting)", "chinese": "来" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪很勇敢，他赶走了老鼠。",
+      "englishTranslation": "Tramp was very brave and chased the rat away.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "hěn ", "normalizedPinyin": "hěn", "english": "very", "chinese": "很" },
+        { "displayPinyin": "yǒnggǎn", "normalizedPinyin": "yǒnggǎn", "english": "brave (yǒng = brave, gǎn = dare)", "chinese": "勇敢" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "gǎn ", "normalizedPinyin": "gǎn", "english": "chase/drive away", "chinese": "赶" },
+        { "displayPinyin": "zǒu ", "normalizedPinyin": "zǒu", "english": "away (result complement)", "chinese": "走" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "lǎoshǔ", "normalizedPinyin": "lǎoshǔ", "english": "rat", "chinese": "老鼠" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他保护了宝宝。",
+      "englishTranslation": "He protected the baby.",
+      "words": [
+        { "displayPinyin": "Tā ", "normalizedPinyin": "tā", "english": "he", "chinese": "他" },
+        { "displayPinyin": "bǎohù ", "normalizedPinyin": "bǎohù", "english": "protect (bǎo = protect, hù = guard)", "chinese": "保护" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "bǎobao", "normalizedPinyin": "bǎobao", "english": "baby", "chinese": "宝宝" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美的主人看到了一切。",
+      "englishTranslation": "Little Beauty's owners saw everything.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "de ", "normalizedPinyin": "de", "english": "'s (possession marker)", "chinese": "的" },
+        { "displayPinyin": "zhǔrén ", "normalizedPinyin": "zhǔrén", "english": "owner", "chinese": "主人" },
+        { "displayPinyin": "kàn ", "normalizedPinyin": "kàn", "english": "look/see", "chinese": "看" },
+        { "displayPinyin": "dào ", "normalizedPinyin": "dào", "english": "(result complement)", "chinese": "到" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(completed action marker)", "chinese": "了" },
+        { "displayPinyin": "yīqiè", "normalizedPinyin": "yīqiè", "english": "everything (yī = one, qiè = all)", "chinese": "一切" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "他们非常感谢阿浪。",
+      "englishTranslation": "They were very grateful to Tramp.",
+      "words": [
+        { "displayPinyin": "Tāmen ", "normalizedPinyin": "tāmen", "english": "they", "chinese": "他们" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely", "chinese": "非常" },
+        { "displayPinyin": "gǎnxiè ", "normalizedPinyin": "gǎnxiè", "english": "grateful/thankful", "chinese": "感谢" },
+        { "displayPinyin": "Ā Làng", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "主人让阿浪住在家里。",
+      "englishTranslation": "The owners let Tramp live at home.",
+      "words": [
+        { "displayPinyin": "Zhǔrén ", "normalizedPinyin": "zhǔrén", "english": "owner", "chinese": "主人" },
+        { "displayPinyin": "ràng ", "normalizedPinyin": "ràng", "english": "let/allow", "chinese": "让" },
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "zhù ", "normalizedPinyin": "zhù", "english": "live", "chinese": "住" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at/in", "chinese": "在" },
+        { "displayPinyin": "jiā ", "normalizedPinyin": "jiā", "english": "home", "chinese": "家" },
+        { "displayPinyin": "lǐ", "normalizedPinyin": "lǐ", "english": "inside", "chinese": "里" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "阿浪终于有了一个家。",
+      "englishTranslation": "Tramp finally had a home.",
+      "words": [
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "zhōngyú ", "normalizedPinyin": "zhōngyú", "english": "finally (zhōng = end, yú = at)", "chinese": "终于" },
+        { "displayPinyin": "yǒu ", "normalizedPinyin": "yǒu", "english": "have", "chinese": "有" },
+        { "displayPinyin": "le ", "normalizedPinyin": "le", "english": "(change of state marker)", "chinese": "了" },
+        { "displayPinyin": "yī ", "normalizedPinyin": "yī", "english": "one", "chinese": "一" },
+        { "displayPinyin": "gè ", "normalizedPinyin": "gè", "english": "(general measure word)", "chinese": "个" },
+        { "displayPinyin": "jiā", "normalizedPinyin": "jiā", "english": "home/family", "chinese": "家" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    },
+    {
+      "chineseText": "小美和阿浪每天在一起，非常快乐。",
+      "englishTranslation": "Little Beauty and Tramp were together every day, very happy.",
+      "words": [
+        { "displayPinyin": "Xiǎo Měi ", "normalizedPinyin": "xiǎoměi", "english": "Little Beauty", "chinese": "小美" },
+        { "displayPinyin": "hé ", "normalizedPinyin": "hé", "english": "and", "chinese": "和" },
+        { "displayPinyin": "Ā Làng ", "normalizedPinyin": "ālàng", "english": "Tramp", "chinese": "阿浪" },
+        { "displayPinyin": "měi ", "normalizedPinyin": "měi", "english": "every", "chinese": "每" },
+        { "displayPinyin": "tiān ", "normalizedPinyin": "tiān", "english": "day", "chinese": "天" },
+        { "displayPinyin": "zài ", "normalizedPinyin": "zài", "english": "at", "chinese": "在" },
+        { "displayPinyin": "yīqǐ", "normalizedPinyin": "yīqǐ", "english": "together", "chinese": "一起" },
+        { "displayPinyin": "，", "normalizedPinyin": "", "english": ",", "chinese": "，" },
+        { "displayPinyin": "fēicháng ", "normalizedPinyin": "fēicháng", "english": "very/extremely", "chinese": "非常" },
+        { "displayPinyin": "kuàilè", "normalizedPinyin": "kuàilè", "english": "happy", "chinese": "快乐" },
+        { "displayPinyin": "。", "normalizedPinyin": "", "english": ".", "chinese": "。" }
+      ]
+    }
+  ]
+}
