@@ -1,0 +1,3703 @@
+{
+  "id": "mulan",
+  "title": "Huā Mùlán",
+  "titleTranslation": "Mulan",
+  "sentences": [
+    {
+      "chineseText": "从前，有一个女孩叫花木兰。",
+      "englishTranslation": "Once upon a time, there was a girl named Hua Mulan.",
+      "words": [
+        {
+          "displayPinyin": "Cóngqián",
+          "normalizedPinyin": "cóngqián",
+          "english": "once upon a time (cóng = from, qián = before)",
+          "chinese": "从前"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "nǚhái ",
+          "normalizedPinyin": "nǚhái",
+          "english": "girl",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "named/called",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Huā Mùlán",
+          "normalizedPinyin": "huāmùlán",
+          "english": "Hua Mulan (name)",
+          "chinese": "花木兰"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她和父亲、母亲、妹妹住在一起。",
+      "englishTranslation": "She lived with her father, mother, and younger sister.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "fùqin",
+          "normalizedPinyin": "fùqin",
+          "english": "father (fù = father, qin = family)",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "、",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "、"
+        },
+        {
+          "displayPinyin": "mǔqin",
+          "normalizedPinyin": "mǔqin",
+          "english": "mother (mǔ = mother, qin = family)",
+          "chinese": "母亲"
+        },
+        {
+          "displayPinyin": "、",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "、"
+        },
+        {
+          "displayPinyin": "mèimei ",
+          "normalizedPinyin": "mèimei",
+          "english": "younger sister",
+          "chinese": "妹妹"
+        },
+        {
+          "displayPinyin": "zhù ",
+          "normalizedPinyin": "zhù",
+          "english": "live",
+          "chinese": "住"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at/in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "yīqǐ",
+          "normalizedPinyin": "yīqǐ",
+          "english": "together (yī = one, qǐ = start)",
+          "chinese": "一起"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她的父亲以前是一名士兵。",
+      "englishTranslation": "Her father used to be a soldier.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "yǐqián ",
+          "normalizedPinyin": "yǐqián",
+          "english": "before/used to (yǐ = already, qián = before)",
+          "chinese": "以前"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "was (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one/a",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "míng ",
+          "normalizedPinyin": "míng",
+          "english": "(measure word for people with titles)",
+          "chinese": "名"
+        },
+        {
+          "displayPinyin": "shìbīng",
+          "normalizedPinyin": "shìbīng",
+          "english": "soldier (shì = warrior, bīng = soldier)",
+          "chinese": "士兵"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "现在他年纪大了，身体也不好。",
+      "englishTranslation": "Now he was old, and his health was also poor.",
+      "words": [
+        {
+          "displayPinyin": "Xiànzài ",
+          "normalizedPinyin": "xiànzài",
+          "english": "now (xiàn = present, zài = at)",
+          "chinese": "现在"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "niánjì ",
+          "normalizedPinyin": "niánjì",
+          "english": "age (nián = year, jì = age)",
+          "chinese": "年纪"
+        },
+        {
+          "displayPinyin": "dà ",
+          "normalizedPinyin": "dà",
+          "english": "big/old",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "shēntǐ ",
+          "normalizedPinyin": "shēntǐ",
+          "english": "health/body (shēn = body, tǐ = form)",
+          "chinese": "身体"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "hǎo",
+          "normalizedPinyin": "hǎo",
+          "english": "good/well",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰每天帮家里做事。",
+      "englishTranslation": "Mulan helped with chores at home every day.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan (name)",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "bāng ",
+          "normalizedPinyin": "bāng",
+          "english": "help",
+          "chinese": "帮"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home/family",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside (locative)",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "zuò ",
+          "normalizedPinyin": "zuò",
+          "english": "do",
+          "chinese": "做"
+        },
+        {
+          "displayPinyin": "shì",
+          "normalizedPinyin": "shì",
+          "english": "things/tasks",
+          "chinese": "事"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她也喜欢骑马和练功。",
+      "englishTranslation": "She also liked to ride horses and practice martial arts.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "xǐhuān ",
+          "normalizedPinyin": "xǐhuān",
+          "english": "like/enjoy (xǐ = happy, huān = joy)",
+          "chinese": "喜欢"
+        },
+        {
+          "displayPinyin": "qí ",
+          "normalizedPinyin": "qí",
+          "english": "ride",
+          "chinese": "骑"
+        },
+        {
+          "displayPinyin": "mǎ ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "liàn ",
+          "normalizedPinyin": "liàn",
+          "english": "practice",
+          "chinese": "练"
+        },
+        {
+          "displayPinyin": "gōng",
+          "normalizedPinyin": "gōng",
+          "english": "martial arts skills",
+          "chinese": "功"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "有一天，木兰听到了消息。",
+      "englishTranslation": "One day, Mulan heard some news.",
+      "words": [
+        {
+          "displayPinyin": "Yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was (yǒu yī tiān = one day)",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "tiān",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "tīng ",
+          "normalizedPinyin": "tīng",
+          "english": "hear/listen",
+          "chinese": "听"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "xiāoxi",
+          "normalizedPinyin": "xiāoxi",
+          "english": "news/message (xiāo = dispatch, xī = news)",
+          "chinese": "消息"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "国家要打仗了。",
+      "englishTranslation": "The country was going to war.",
+      "words": [
+        {
+          "displayPinyin": "Guójiā ",
+          "normalizedPinyin": "guójiā",
+          "english": "country/nation (guó = country, jiā = home)",
+          "chinese": "国家"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "going to/will",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "dǎzhàng ",
+          "normalizedPinyin": "dǎzhàng",
+          "english": "go to war (dǎ = fight, zhàng = battle)",
+          "chinese": "打仗"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "皇帝让每家出一个男人当兵。",
+      "englishTranslation": "The emperor ordered each family to send a man to become a soldier.",
+      "words": [
+        {
+          "displayPinyin": "Huángdì ",
+          "normalizedPinyin": "huángdì",
+          "english": "emperor (huáng = imperial, dì = emperor)",
+          "chinese": "皇帝"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "order/make/let",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every/each",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "family/household",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "chū ",
+          "normalizedPinyin": "chū",
+          "english": "send out/provide",
+          "chinese": "出"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "nánrén ",
+          "normalizedPinyin": "nánrén",
+          "english": "man (nán = male, rén = person)",
+          "chinese": "男人"
+        },
+        {
+          "displayPinyin": "dāng ",
+          "normalizedPinyin": "dāng",
+          "english": "become/serve as",
+          "chinese": "当"
+        },
+        {
+          "displayPinyin": "bīng",
+          "normalizedPinyin": "bīng",
+          "english": "soldier",
+          "chinese": "兵"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰的父亲看到了告示。",
+      "englishTranslation": "Mulan's father saw the notice.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "look/see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "gàoshì",
+          "normalizedPinyin": "gàoshì",
+          "english": "notice/announcement (gào = announce, shì = show)",
+          "chinese": "告示"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他的名字在名单上。",
+      "englishTranslation": "His name was on the list.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "his",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "míngzi ",
+          "normalizedPinyin": "míngzi",
+          "english": "name (míng = name, zi = suffix)",
+          "chinese": "名字"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at/on",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "míngdān ",
+          "normalizedPinyin": "míngdān",
+          "english": "name list/roster (míng = name, dān = list)",
+          "chinese": "名单"
+        },
+        {
+          "displayPinyin": "shàng",
+          "normalizedPinyin": "shàng",
+          "english": "on/above",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰很担心。",
+      "englishTranslation": "Mulan was very worried.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "dānxīn",
+          "normalizedPinyin": "dānxīn",
+          "english": "worried (dān = carry/worry, xīn = heart)",
+          "chinese": "担心"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "父亲太老了，不能去打仗。",
+      "englishTranslation": "Father was too old; he could not go to war.",
+      "words": [
+        {
+          "displayPinyin": "Fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "tài ",
+          "normalizedPinyin": "tài",
+          "english": "too (excessively)",
+          "chinese": "太"
+        },
+        {
+          "displayPinyin": "lǎo ",
+          "normalizedPinyin": "lǎo",
+          "english": "old",
+          "chinese": "老"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(change of state marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "bù ",
+          "normalizedPinyin": "bù",
+          "english": "not/cannot",
+          "chinese": "不"
+        },
+        {
+          "displayPinyin": "néng ",
+          "normalizedPinyin": "néng",
+          "english": "can/be able to",
+          "chinese": "能"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "dǎzhàng",
+          "normalizedPinyin": "dǎzhàng",
+          "english": "go to war",
+          "chinese": "打仗"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "家里没有兄弟。",
+      "englishTranslation": "There were no brothers at home.",
+      "words": [
+        {
+          "displayPinyin": "Jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home/family",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "lǐ ",
+          "normalizedPinyin": "lǐ",
+          "english": "inside",
+          "chinese": "里"
+        },
+        {
+          "displayPinyin": "méiyǒu ",
+          "normalizedPinyin": "méiyǒu",
+          "english": "there is no/not have (méi = not, yǒu = have)",
+          "chinese": "没有"
+        },
+        {
+          "displayPinyin": "xiōngdì",
+          "normalizedPinyin": "xiōngdì",
+          "english": "brothers (xiōng = elder brother, dì = younger brother)",
+          "chinese": "兄弟"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰想了很久。",
+      "englishTranslation": "Mulan thought for a long time.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "think",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "jiǔ",
+          "normalizedPinyin": "jiǔ",
+          "english": "long (time)",
+          "chinese": "久"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她决定代替父亲去当兵。",
+      "englishTranslation": "She decided to take her father's place and become a soldier.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "juédìng ",
+          "normalizedPinyin": "juédìng",
+          "english": "decide (jué = decide, dìng = settle)",
+          "chinese": "决定"
+        },
+        {
+          "displayPinyin": "dàitì ",
+          "normalizedPinyin": "dàitì",
+          "english": "take the place of (dài = replace, tì = substitute)",
+          "chinese": "代替"
+        },
+        {
+          "displayPinyin": "fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "go",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "dāng ",
+          "normalizedPinyin": "dāng",
+          "english": "become/serve as",
+          "chinese": "当"
+        },
+        {
+          "displayPinyin": "bīng",
+          "normalizedPinyin": "bīng",
+          "english": "soldier",
+          "chinese": "兵"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "那天晚上，她去买了一匹马。",
+      "englishTranslation": "That night, she went and bought a horse.",
+      "words": [
+        {
+          "displayPinyin": "Nà ",
+          "normalizedPinyin": "nà",
+          "english": "that",
+          "chinese": "那"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "wǎnshàng",
+          "normalizedPinyin": "wǎnshàng",
+          "english": "evening/night (wǎn = late, shàng = on)",
+          "chinese": "晚上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "qù ",
+          "normalizedPinyin": "qù",
+          "english": "went",
+          "chinese": "去"
+        },
+        {
+          "displayPinyin": "mǎi ",
+          "normalizedPinyin": "mǎi",
+          "english": "buy",
+          "chinese": "买"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one/a",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "pǐ ",
+          "normalizedPinyin": "pǐ",
+          "english": "(measure word for horses)",
+          "chinese": "匹"
+        },
+        {
+          "displayPinyin": "mǎ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她也买了刀和盔甲。",
+      "englishTranslation": "She also bought a sword and armor.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "mǎi ",
+          "normalizedPinyin": "mǎi",
+          "english": "buy",
+          "chinese": "买"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "dāo ",
+          "normalizedPinyin": "dāo",
+          "english": "sword/knife",
+          "chinese": "刀"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "kuījiǎ",
+          "normalizedPinyin": "kuījiǎ",
+          "english": "armor (kuī = helmet, jiǎ = armor)",
+          "chinese": "盔甲"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她把头发剪短了。",
+      "englishTranslation": "She cut her hair short.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(disposal marker; puts object before verb)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tóufa ",
+          "normalizedPinyin": "tóufa",
+          "english": "hair (tóu = head, fa = hair)",
+          "chinese": "头发"
+        },
+        {
+          "displayPinyin": "jiǎn ",
+          "normalizedPinyin": "jiǎn",
+          "english": "cut (with scissors)",
+          "chinese": "剪"
+        },
+        {
+          "displayPinyin": "duǎn ",
+          "normalizedPinyin": "duǎn",
+          "english": "short (result complement)",
+          "chinese": "短"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她穿上了男人的衣服。",
+      "englishTranslation": "She put on men's clothes.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "chuān ",
+          "normalizedPinyin": "chuān",
+          "english": "wear/put on",
+          "chinese": "穿"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "(result complement: completion)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nánrén ",
+          "normalizedPinyin": "nánrén",
+          "english": "man's/men's",
+          "chinese": "男人"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yīfu",
+          "normalizedPinyin": "yīfu",
+          "english": "clothes (yī = clothing, fu = clothing)",
+          "chinese": "衣服"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "第二天早上，她告别了家人。",
+      "englishTranslation": "The next morning, she said goodbye to her family.",
+      "words": [
+        {
+          "displayPinyin": "Dì ",
+          "normalizedPinyin": "dì",
+          "english": "(ordinal prefix)",
+          "chinese": "第"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two/second",
+          "chinese": "二"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "zǎoshàng",
+          "normalizedPinyin": "zǎoshàng",
+          "english": "morning (zǎo = early, shàng = on)",
+          "chinese": "早上"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "gàobié ",
+          "normalizedPinyin": "gàobié",
+          "english": "say goodbye (gào = tell, bié = part)",
+          "chinese": "告别"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jiārén",
+          "normalizedPinyin": "jiārén",
+          "english": "family members (jiā = family, rén = person)",
+          "chinese": "家人"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "父亲哭了。",
+      "englishTranslation": "Father cried.",
+      "words": [
+        {
+          "displayPinyin": "Fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "kū ",
+          "normalizedPinyin": "kū",
+          "english": "cry",
+          "chinese": "哭"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰骑着马出发了。",
+      "englishTranslation": "Mulan rode her horse and set off.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "qí ",
+          "normalizedPinyin": "qí",
+          "english": "ride",
+          "chinese": "骑"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(continuous action particle)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "mǎ ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "chūfā ",
+          "normalizedPinyin": "chūfā",
+          "english": "set off/depart (chū = out, fā = start)",
+          "chinese": "出发"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她加入了军队。",
+      "englishTranslation": "She joined the army.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "jiārù ",
+          "normalizedPinyin": "jiārù",
+          "english": "join (jiā = add, rù = enter)",
+          "chinese": "加入"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jūnduì",
+          "normalizedPinyin": "jūnduì",
+          "english": "army/troops (jūn = military, duì = unit/team)",
+          "chinese": "军队"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她告诉大家她叫花木。",
+      "englishTranslation": "She told everyone her name was Hua Mu.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "gàosù ",
+          "normalizedPinyin": "gàosù",
+          "english": "tell (gào = inform, sù = tell)",
+          "chinese": "告诉"
+        },
+        {
+          "displayPinyin": "dàjiā ",
+          "normalizedPinyin": "dàjiā",
+          "english": "everyone (dà = big, jiā = family → everyone)",
+          "chinese": "大家"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she/her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "jiào ",
+          "normalizedPinyin": "jiào",
+          "english": "was called/named",
+          "chinese": "叫"
+        },
+        {
+          "displayPinyin": "Huā Mù",
+          "normalizedPinyin": "huāmù",
+          "english": "Hua Mu (her disguise name)",
+          "chinese": "花木"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "没有人知道她是女孩。",
+      "englishTranslation": "No one knew she was a girl.",
+      "words": [
+        {
+          "displayPinyin": "Méiyǒu ",
+          "normalizedPinyin": "méiyǒu",
+          "english": "no/not have",
+          "chinese": "没有"
+        },
+        {
+          "displayPinyin": "rén ",
+          "normalizedPinyin": "rén",
+          "english": "person/one",
+          "chinese": "人"
+        },
+        {
+          "displayPinyin": "zhīdào ",
+          "normalizedPinyin": "zhīdào",
+          "english": "know (zhī = know, dào = way)",
+          "chinese": "知道"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "was (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "nǚhái",
+          "normalizedPinyin": "nǚhái",
+          "english": "girl",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "军队的生活很辛苦。",
+      "englishTranslation": "Life in the army was very hard.",
+      "words": [
+        {
+          "displayPinyin": "Jūnduì ",
+          "normalizedPinyin": "jūnduì",
+          "english": "army",
+          "chinese": "军队"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s (possession marker)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shēnghuó ",
+          "normalizedPinyin": "shēnghuó",
+          "english": "life/living (shēng = live, huó = alive)",
+          "chinese": "生活"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "xīnkǔ",
+          "normalizedPinyin": "xīnkǔ",
+          "english": "hard/exhausting (xīn = hardship, kǔ = bitter)",
+          "chinese": "辛苦"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "每天要训练很多小时。",
+      "englishTranslation": "They had to train for many hours every day.",
+      "words": [
+        {
+          "displayPinyin": "Měi ",
+          "normalizedPinyin": "měi",
+          "english": "every/each",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "must/have to",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "xùnliàn ",
+          "normalizedPinyin": "xùnliàn",
+          "english": "train/drill (xùn = instruct, liàn = practice)",
+          "chinese": "训练"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very/many",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many/much",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "xiǎoshí",
+          "normalizedPinyin": "xiǎoshí",
+          "english": "hour (xiǎo = small, shí = time)",
+          "chinese": "小时"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰每天认真地练习。",
+      "englishTranslation": "Mulan practiced earnestly every day.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "měi ",
+          "normalizedPinyin": "měi",
+          "english": "every",
+          "chinese": "每"
+        },
+        {
+          "displayPinyin": "tiān ",
+          "normalizedPinyin": "tiān",
+          "english": "day",
+          "chinese": "天"
+        },
+        {
+          "displayPinyin": "rènzhēn ",
+          "normalizedPinyin": "rènzhēn",
+          "english": "earnest/serious (rèn = recognize, zhēn = true)",
+          "chinese": "认真"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle; links adverb to verb)",
+          "chinese": "地"
+        },
+        {
+          "displayPinyin": "liànxí",
+          "normalizedPinyin": "liànxí",
+          "english": "practice (liàn = practice, xí = learn)",
+          "chinese": "练习"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她跑得很快。",
+      "englishTranslation": "She ran very fast.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "pǎo ",
+          "normalizedPinyin": "pǎo",
+          "english": "run",
+          "chinese": "跑"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(manner particle; shows how an action is done)",
+          "chinese": "得"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "kuài",
+          "normalizedPinyin": "kuài",
+          "english": "fast",
+          "chinese": "快"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她也打得很好。",
+      "englishTranslation": "She also fought very well.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "dǎ ",
+          "normalizedPinyin": "dǎ",
+          "english": "fight/hit",
+          "chinese": "打"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(manner particle)",
+          "chinese": "得"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "hǎo",
+          "normalizedPinyin": "hǎo",
+          "english": "well/good",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "将军看到了，很高兴。",
+      "englishTranslation": "The general saw this and was very pleased.",
+      "words": [
+        {
+          "displayPinyin": "Jiāngjūn ",
+          "normalizedPinyin": "jiāngjūn",
+          "english": "general (jiāng = general, jūn = military)",
+          "chinese": "将军"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "see/look",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "gāoxìng",
+          "normalizedPinyin": "gāoxìng",
+          "english": "happy/pleased (gāo = high, xìng = excited)",
+          "chinese": "高兴"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他说木兰是一个很好的士兵。",
+      "englishTranslation": "He said Mulan was a very good soldier.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "shuō ",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "is/was",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "a/one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "gè ",
+          "normalizedPinyin": "gè",
+          "english": "(general measure word)",
+          "chinese": "个"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "good",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle; links adjective to noun)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shìbīng",
+          "normalizedPinyin": "shìbīng",
+          "english": "soldier",
+          "chinese": "士兵"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰也交到了新朋友。",
+      "englishTranslation": "Mulan also made new friends.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "yě ",
+          "normalizedPinyin": "yě",
+          "english": "also",
+          "chinese": "也"
+        },
+        {
+          "displayPinyin": "jiāo ",
+          "normalizedPinyin": "jiāo",
+          "english": "make/form (friends)",
+          "chinese": "交"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "xīn ",
+          "normalizedPinyin": "xīn",
+          "english": "new",
+          "chinese": "新"
+        },
+        {
+          "displayPinyin": "péngyou",
+          "normalizedPinyin": "péngyou",
+          "english": "friend (péng = friend, you = friend)",
+          "chinese": "朋友"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们一起吃饭，一起训练。",
+      "englishTranslation": "They ate together and trained together.",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "yīqǐ ",
+          "normalizedPinyin": "yīqǐ",
+          "english": "together",
+          "chinese": "一起"
+        },
+        {
+          "displayPinyin": "chī ",
+          "normalizedPinyin": "chī",
+          "english": "eat",
+          "chinese": "吃"
+        },
+        {
+          "displayPinyin": "fàn",
+          "normalizedPinyin": "fàn",
+          "english": "rice/meal",
+          "chinese": "饭"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "yīqǐ ",
+          "normalizedPinyin": "yīqǐ",
+          "english": "together",
+          "chinese": "一起"
+        },
+        {
+          "displayPinyin": "xùnliàn",
+          "normalizedPinyin": "xùnliàn",
+          "english": "train",
+          "chinese": "训练"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "终于，他们到达了战场。",
+      "englishTranslation": "Finally, they arrived at the battlefield.",
+      "words": [
+        {
+          "displayPinyin": "Zhōngyú",
+          "normalizedPinyin": "zhōngyú",
+          "english": "finally (zhōng = end, yú = at)",
+          "chinese": "终于"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "dàodá ",
+          "normalizedPinyin": "dàodá",
+          "english": "arrive/reach (dào = arrive, dá = reach)",
+          "chinese": "到达"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "zhànchǎng",
+          "normalizedPinyin": "zhànchǎng",
+          "english": "battlefield (zhàn = battle, chǎng = field)",
+          "chinese": "战场"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "敌人的军队非常强大。",
+      "englishTranslation": "The enemy army was extremely powerful.",
+      "words": [
+        {
+          "displayPinyin": "Dírén ",
+          "normalizedPinyin": "dírén",
+          "english": "enemy (dí = enemy, rén = person)",
+          "chinese": "敌人"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "jūnduì ",
+          "normalizedPinyin": "jūnduì",
+          "english": "army",
+          "chinese": "军队"
+        },
+        {
+          "displayPinyin": "fēicháng ",
+          "normalizedPinyin": "fēicháng",
+          "english": "extremely (fēi = not, cháng = usual → extraordinarily)",
+          "chinese": "非常"
+        },
+        {
+          "displayPinyin": "qiáng ",
+          "normalizedPinyin": "qiáng",
+          "english": "strong/powerful",
+          "chinese": "强"
+        },
+        {
+          "displayPinyin": "dà",
+          "normalizedPinyin": "dà",
+          "english": "big/great",
+          "chinese": "大"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "战斗很激烈。",
+      "englishTranslation": "The fighting was very fierce.",
+      "words": [
+        {
+          "displayPinyin": "Zhàndòu ",
+          "normalizedPinyin": "zhàndòu",
+          "english": "battle/fighting (zhàn = battle, dòu = fight)",
+          "chinese": "战斗"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "jīliè",
+          "normalizedPinyin": "jīliè",
+          "english": "fierce/intense (jī = intense, liè = fierce)",
+          "chinese": "激烈"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰很勇敢。",
+      "englishTranslation": "Mulan was very brave.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "yǒnggǎn",
+          "normalizedPinyin": "yǒnggǎn",
+          "english": "brave (yǒng = brave, gǎn = dare)",
+          "chinese": "勇敢"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她打败了很多敌人。",
+      "englishTranslation": "She defeated many enemies.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "dǎ ",
+          "normalizedPinyin": "dǎ",
+          "english": "fight/hit",
+          "chinese": "打"
+        },
+        {
+          "displayPinyin": "bài ",
+          "normalizedPinyin": "bài",
+          "english": "defeat (result complement)",
+          "chinese": "败"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "dírén",
+          "normalizedPinyin": "dírén",
+          "english": "enemies",
+          "chinese": "敌人"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "有一次，将军被敌人包围了。",
+      "englishTranslation": "Once, the general was surrounded by enemies.",
+      "words": [
+        {
+          "displayPinyin": "Yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "there was (yǒu yī cì = once)",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "cì",
+          "normalizedPinyin": "cì",
+          "english": "(measure word for times/occasions)",
+          "chinese": "次"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "jiāngjūn ",
+          "normalizedPinyin": "jiāngjūn",
+          "english": "the general",
+          "chinese": "将军"
+        },
+        {
+          "displayPinyin": "bèi ",
+          "normalizedPinyin": "bèi",
+          "english": "(passive marker; marks receiver of action)",
+          "chinese": "被"
+        },
+        {
+          "displayPinyin": "dírén ",
+          "normalizedPinyin": "dírén",
+          "english": "enemies",
+          "chinese": "敌人"
+        },
+        {
+          "displayPinyin": "bāowéi ",
+          "normalizedPinyin": "bāowéi",
+          "english": "surround/encircle (bāo = wrap, wéi = surround)",
+          "chinese": "包围"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰骑马冲了过去。",
+      "englishTranslation": "Mulan charged forward on her horse.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "qí ",
+          "normalizedPinyin": "qí",
+          "english": "ride",
+          "chinese": "骑"
+        },
+        {
+          "displayPinyin": "mǎ ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "chōng ",
+          "normalizedPinyin": "chōng",
+          "english": "charge/rush",
+          "chinese": "冲"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "guòqù",
+          "normalizedPinyin": "guòqù",
+          "english": "(directional: forward/past)",
+          "chinese": "过去"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她救了将军的命。",
+      "englishTranslation": "She saved the general's life.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "jiù ",
+          "normalizedPinyin": "jiù",
+          "english": "save/rescue",
+          "chinese": "救"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jiāngjūn ",
+          "normalizedPinyin": "jiāngjūn",
+          "english": "the general",
+          "chinese": "将军"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "mìng",
+          "normalizedPinyin": "mìng",
+          "english": "life",
+          "chinese": "命"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "将军非常感谢她。",
+      "englishTranslation": "The general was very grateful to her.",
+      "words": [
+        {
+          "displayPinyin": "Jiāngjūn ",
+          "normalizedPinyin": "jiāngjūn",
+          "english": "the general",
+          "chinese": "将军"
+        },
+        {
+          "displayPinyin": "fēicháng ",
+          "normalizedPinyin": "fēicháng",
+          "english": "extremely/very",
+          "chinese": "非常"
+        },
+        {
+          "displayPinyin": "gǎnxiè ",
+          "normalizedPinyin": "gǎnxiè",
+          "english": "grateful/thankful (gǎn = feel, xiè = thank)",
+          "chinese": "感谢"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他说：“你是最勇敢的士兵。”",
+      "englishTranslation": "He said: \"You are the bravest soldier.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "are (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "zuì ",
+          "normalizedPinyin": "zuì",
+          "english": "most",
+          "chinese": "最"
+        },
+        {
+          "displayPinyin": "yǒnggǎn ",
+          "normalizedPinyin": "yǒnggǎn",
+          "english": "brave",
+          "chinese": "勇敢"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shìbīng",
+          "normalizedPinyin": "shìbīng",
+          "english": "soldier",
+          "chinese": "士兵"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰打了很多胜仗。",
+      "englishTranslation": "Mulan won many battles.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "dǎ ",
+          "normalizedPinyin": "dǎ",
+          "english": "fight/won",
+          "chinese": "打"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "duō ",
+          "normalizedPinyin": "duō",
+          "english": "many",
+          "chinese": "多"
+        },
+        {
+          "displayPinyin": "shèngzhàng",
+          "normalizedPinyin": "shèngzhàng",
+          "english": "victory in battle (shèng = win, zhàng = battle)",
+          "chinese": "胜仗"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "一年又一年过去了。",
+      "englishTranslation": "Year after year passed.",
+      "words": [
+        {
+          "displayPinyin": "Yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "nián ",
+          "normalizedPinyin": "nián",
+          "english": "year",
+          "chinese": "年"
+        },
+        {
+          "displayPinyin": "yòu ",
+          "normalizedPinyin": "yòu",
+          "english": "again (indicates repetition)",
+          "chinese": "又"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "nián ",
+          "normalizedPinyin": "nián",
+          "english": "year",
+          "chinese": "年"
+        },
+        {
+          "displayPinyin": "guòqù ",
+          "normalizedPinyin": "guòqù",
+          "english": "passed (of time)",
+          "chinese": "过去"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "十二年后，战争结束了。",
+      "englishTranslation": "Twelve years later, the war ended.",
+      "words": [
+        {
+          "displayPinyin": "Shí ",
+          "normalizedPinyin": "shí",
+          "english": "ten",
+          "chinese": "十"
+        },
+        {
+          "displayPinyin": "èr ",
+          "normalizedPinyin": "èr",
+          "english": "two",
+          "chinese": "二"
+        },
+        {
+          "displayPinyin": "nián ",
+          "normalizedPinyin": "nián",
+          "english": "year",
+          "chinese": "年"
+        },
+        {
+          "displayPinyin": "hòu",
+          "normalizedPinyin": "hòu",
+          "english": "after/later",
+          "chinese": "后"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "zhànzhēng ",
+          "normalizedPinyin": "zhànzhēng",
+          "english": "war (zhàn = battle, zhēng = fight)",
+          "chinese": "战争"
+        },
+        {
+          "displayPinyin": "jiéshù ",
+          "normalizedPinyin": "jiéshù",
+          "english": "end/finish (jié = tie up, shù = bundle → conclude)",
+          "chinese": "结束"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "皇帝要见所有勇敢的士兵。",
+      "englishTranslation": "The emperor wanted to meet all the brave soldiers.",
+      "words": [
+        {
+          "displayPinyin": "Huángdì ",
+          "normalizedPinyin": "huángdì",
+          "english": "emperor",
+          "chinese": "皇帝"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "wanted to",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "jiàn ",
+          "normalizedPinyin": "jiàn",
+          "english": "meet/see",
+          "chinese": "见"
+        },
+        {
+          "displayPinyin": "suǒ ",
+          "normalizedPinyin": "suǒ",
+          "english": "all (suǒ yǒu = all/every)",
+          "chinese": "所"
+        },
+        {
+          "displayPinyin": "yǒu ",
+          "normalizedPinyin": "yǒu",
+          "english": "have (suǒ yǒu = all)",
+          "chinese": "有"
+        },
+        {
+          "displayPinyin": "yǒnggǎn ",
+          "normalizedPinyin": "yǒnggǎn",
+          "english": "brave",
+          "chinese": "勇敢"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shìbīng",
+          "normalizedPinyin": "shìbīng",
+          "english": "soldiers",
+          "chinese": "士兵"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰来到了皇帝面前。",
+      "englishTranslation": "Mulan came before the emperor.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "lái ",
+          "normalizedPinyin": "lái",
+          "english": "come",
+          "chinese": "来"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement: arrive)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "huángdì ",
+          "normalizedPinyin": "huángdì",
+          "english": "emperor",
+          "chinese": "皇帝"
+        },
+        {
+          "displayPinyin": "miànqián",
+          "normalizedPinyin": "miànqián",
+          "english": "in front of (miàn = face, qián = front/before)",
+          "chinese": "面前"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "皇帝问她想要什么奖励。",
+      "englishTranslation": "The emperor asked what reward she wanted.",
+      "words": [
+        {
+          "displayPinyin": "Huángdì ",
+          "normalizedPinyin": "huángdì",
+          "english": "emperor",
+          "chinese": "皇帝"
+        },
+        {
+          "displayPinyin": "wèn ",
+          "normalizedPinyin": "wèn",
+          "english": "ask",
+          "chinese": "问"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "want/would like",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "yào ",
+          "normalizedPinyin": "yào",
+          "english": "want",
+          "chinese": "要"
+        },
+        {
+          "displayPinyin": "shénme ",
+          "normalizedPinyin": "shénme",
+          "english": "what (shén = what, me = suffix)",
+          "chinese": "什么"
+        },
+        {
+          "displayPinyin": "jiǎnglì",
+          "normalizedPinyin": "jiǎnglì",
+          "english": "reward (jiǎng = award, lì = encourage)",
+          "chinese": "奖励"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰说：“我只想回家。”",
+      "englishTranslation": "Mulan said: \"I only want to go home.\"",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I/me",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "zhǐ ",
+          "normalizedPinyin": "zhǐ",
+          "english": "only",
+          "chinese": "只"
+        },
+        {
+          "displayPinyin": "xiǎng ",
+          "normalizedPinyin": "xiǎng",
+          "english": "want to",
+          "chinese": "想"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return/go back",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "jiā",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
+      ]
+    },
+    {
+      "chineseText": "皇帝送给她一匹好马。",
+      "englishTranslation": "The emperor gave her a fine horse.",
+      "words": [
+        {
+          "displayPinyin": "Huángdì ",
+          "normalizedPinyin": "huángdì",
+          "english": "emperor",
+          "chinese": "皇帝"
+        },
+        {
+          "displayPinyin": "sòng ",
+          "normalizedPinyin": "sòng",
+          "english": "give as a gift",
+          "chinese": "送"
+        },
+        {
+          "displayPinyin": "gěi ",
+          "normalizedPinyin": "gěi",
+          "english": "to/for (gives direction to recipient)",
+          "chinese": "给"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "yī ",
+          "normalizedPinyin": "yī",
+          "english": "one/a",
+          "chinese": "一"
+        },
+        {
+          "displayPinyin": "pǐ ",
+          "normalizedPinyin": "pǐ",
+          "english": "(measure word for horses)",
+          "chinese": "匹"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "good/fine",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "mǎ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他让她回家了。",
+      "englishTranslation": "He let her go home.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "let/allow",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return/go back",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "jiā ",
+          "normalizedPinyin": "jiā",
+          "english": "home",
+          "chinese": "家"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰骑马回到了家乡。",
+      "englishTranslation": "Mulan rode her horse back to her hometown.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "qí ",
+          "normalizedPinyin": "qí",
+          "english": "ride",
+          "chinese": "骑"
+        },
+        {
+          "displayPinyin": "mǎ ",
+          "normalizedPinyin": "mǎ",
+          "english": "horse",
+          "chinese": "马"
+        },
+        {
+          "displayPinyin": "huí ",
+          "normalizedPinyin": "huí",
+          "english": "return",
+          "chinese": "回"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement: arrive)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "jiāxiāng",
+          "normalizedPinyin": "jiāxiāng",
+          "english": "hometown (jiā = home, xiāng = home village)",
+          "chinese": "家乡"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "父母在门口等着她。",
+      "englishTranslation": "Her parents waited for her at the door.",
+      "words": [
+        {
+          "displayPinyin": "Fùmǔ ",
+          "normalizedPinyin": "fùmǔ",
+          "english": "parents (fù = father, mǔ = mother)",
+          "chinese": "父母"
+        },
+        {
+          "displayPinyin": "zài ",
+          "normalizedPinyin": "zài",
+          "english": "at/in",
+          "chinese": "在"
+        },
+        {
+          "displayPinyin": "ménkǒu ",
+          "normalizedPinyin": "ménkǒu",
+          "english": "doorway/entrance (mén = door, kǒu = opening)",
+          "chinese": "门口"
+        },
+        {
+          "displayPinyin": "děng ",
+          "normalizedPinyin": "děng",
+          "english": "wait",
+          "chinese": "等"
+        },
+        {
+          "displayPinyin": "zhe ",
+          "normalizedPinyin": "zhe",
+          "english": "(continuous action particle)",
+          "chinese": "着"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "大家看到她，都很高兴。",
+      "englishTranslation": "When everyone saw her, they were all very happy.",
+      "words": [
+        {
+          "displayPinyin": "Dàjiā ",
+          "normalizedPinyin": "dàjiā",
+          "english": "everyone",
+          "chinese": "大家"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all/everyone",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "gāoxìng",
+          "normalizedPinyin": "gāoxìng",
+          "english": "happy",
+          "chinese": "高兴"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰走进了自己的房间。",
+      "englishTranslation": "Mulan walked into her own room.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walk",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "jìn ",
+          "normalizedPinyin": "jìn",
+          "english": "enter (result complement)",
+          "chinese": "进"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "zìjǐ ",
+          "normalizedPinyin": "zìjǐ",
+          "english": "own/oneself (zì = self, jǐ = self)",
+          "chinese": "自己"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "fángjiān",
+          "normalizedPinyin": "fángjiān",
+          "english": "room (fáng = room, jiān = space)",
+          "chinese": "房间"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她换上了女孩的衣服。",
+      "englishTranslation": "She changed into women's clothes.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "huàn ",
+          "normalizedPinyin": "huàn",
+          "english": "change/exchange",
+          "chinese": "换"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "(result complement: completion)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "nǚhái ",
+          "normalizedPinyin": "nǚhái",
+          "english": "girl's/women's",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yīfu",
+          "normalizedPinyin": "yīfu",
+          "english": "clothes",
+          "chinese": "衣服"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她把头发梳好了。",
+      "englishTranslation": "She combed her hair neatly.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "bǎ ",
+          "normalizedPinyin": "bǎ",
+          "english": "(disposal marker)",
+          "chinese": "把"
+        },
+        {
+          "displayPinyin": "tóufa ",
+          "normalizedPinyin": "tóufa",
+          "english": "hair",
+          "chinese": "头发"
+        },
+        {
+          "displayPinyin": "shū ",
+          "normalizedPinyin": "shū",
+          "english": "comb/brush (hair)",
+          "chinese": "梳"
+        },
+        {
+          "displayPinyin": "hǎo ",
+          "normalizedPinyin": "hǎo",
+          "english": "well/done (result complement)",
+          "chinese": "好"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她走出来见了朋友们。",
+      "englishTranslation": "She came out to meet her friends.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "zǒu ",
+          "normalizedPinyin": "zǒu",
+          "english": "walk",
+          "chinese": "走"
+        },
+        {
+          "displayPinyin": "chūlái ",
+          "normalizedPinyin": "chūlái",
+          "english": "come out (chū = out, lái = come)",
+          "chinese": "出来"
+        },
+        {
+          "displayPinyin": "jiàn ",
+          "normalizedPinyin": "jiàn",
+          "english": "meet/see",
+          "chinese": "见"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "péngyou ",
+          "normalizedPinyin": "péngyou",
+          "english": "friends",
+          "chinese": "朋友"
+        },
+        {
+          "displayPinyin": "men",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "朋友们看到她，都惊呆了。",
+      "englishTranslation": "Her friends saw her and were all stunned.",
+      "words": [
+        {
+          "displayPinyin": "Péngyou ",
+          "normalizedPinyin": "péngyou",
+          "english": "friends",
+          "chinese": "朋友"
+        },
+        {
+          "displayPinyin": "men ",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "kàn ",
+          "normalizedPinyin": "kàn",
+          "english": "see",
+          "chinese": "看"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "tā",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "jīngdāi ",
+          "normalizedPinyin": "jīngdāi",
+          "english": "stunned/speechless (jīng = shocked, dāi = dazed)",
+          "chinese": "惊呆"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "他们说：“你是女孩！”",
+      "englishTranslation": "They said: \"You are a girl!\"",
+      "words": [
+        {
+          "displayPinyin": "Tāmen ",
+          "normalizedPinyin": "tāmen",
+          "english": "they",
+          "chinese": "他们"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "nǐ ",
+          "normalizedPinyin": "nǐ",
+          "english": "you",
+          "chinese": "你"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "are (linking verb)",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "nǚhái",
+          "normalizedPinyin": "nǚhái",
+          "english": "a girl",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "！”",
+          "normalizedPinyin": "",
+          "english": "!",
+          "chinese": "！”"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰笑了。",
+      "englishTranslation": "Mulan smiled.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "xiào ",
+          "normalizedPinyin": "xiào",
+          "english": "smile/laugh",
+          "chinese": "笑"
+        },
+        {
+          "displayPinyin": "le",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她说：“对，我一直是女孩。”",
+      "englishTranslation": "She said: \"Yes, I have always been a girl.\"",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "she",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "shuō",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "：“",
+          "normalizedPinyin": "",
+          "english": ":",
+          "chinese": "：“"
+        },
+        {
+          "displayPinyin": "duì",
+          "normalizedPinyin": "duì",
+          "english": "correct/yes (used to confirm)",
+          "chinese": "对"
+        },
+        {
+          "displayPinyin": "，",
+          "normalizedPinyin": "",
+          "english": ",",
+          "chinese": "，"
+        },
+        {
+          "displayPinyin": "wǒ ",
+          "normalizedPinyin": "wǒ",
+          "english": "I",
+          "chinese": "我"
+        },
+        {
+          "displayPinyin": "yīzhí ",
+          "normalizedPinyin": "yīzhí",
+          "english": "always/all along (yī = one, zhí = straight → continuously)",
+          "chinese": "一直"
+        },
+        {
+          "displayPinyin": "shì ",
+          "normalizedPinyin": "shì",
+          "english": "am/have been",
+          "chinese": "是"
+        },
+        {
+          "displayPinyin": "nǚhái",
+          "normalizedPinyin": "nǚhái",
+          "english": "a girl",
+          "chinese": "女孩"
+        },
+        {
+          "displayPinyin": "。”",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。”"
+        }
+      ]
+    },
+    {
+      "chineseText": "朋友们都很佩服木兰。",
+      "englishTranslation": "Her friends all deeply admired Mulan.",
+      "words": [
+        {
+          "displayPinyin": "Péngyou ",
+          "normalizedPinyin": "péngyou",
+          "english": "friends",
+          "chinese": "朋友"
+        },
+        {
+          "displayPinyin": "men ",
+          "normalizedPinyin": "men",
+          "english": "(plural marker)",
+          "chinese": "们"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "hěn ",
+          "normalizedPinyin": "hěn",
+          "english": "very/deeply",
+          "chinese": "很"
+        },
+        {
+          "displayPinyin": "pèifú ",
+          "normalizedPinyin": "pèifú",
+          "english": "admire (pèi = admire, fú = be convinced)",
+          "chinese": "佩服"
+        },
+        {
+          "displayPinyin": "Mùlán",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "她的勇气让大家感动。",
+      "englishTranslation": "Her courage moved everyone.",
+      "words": [
+        {
+          "displayPinyin": "Tā ",
+          "normalizedPinyin": "tā",
+          "english": "her",
+          "chinese": "她"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "yǒngqì ",
+          "normalizedPinyin": "yǒngqì",
+          "english": "courage (yǒng = brave, qì = spirit)",
+          "chinese": "勇气"
+        },
+        {
+          "displayPinyin": "ràng ",
+          "normalizedPinyin": "ràng",
+          "english": "made/caused",
+          "chinese": "让"
+        },
+        {
+          "displayPinyin": "dàjiā ",
+          "normalizedPinyin": "dàjiā",
+          "english": "everyone",
+          "chinese": "大家"
+        },
+        {
+          "displayPinyin": "gǎndòng",
+          "normalizedPinyin": "gǎndòng",
+          "english": "moved/touched emotionally (gǎn = feel, dòng = move)",
+          "chinese": "感动"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "父亲说他为木兰感到骄傲。",
+      "englishTranslation": "Father said he was proud of Mulan.",
+      "words": [
+        {
+          "displayPinyin": "Fùqin ",
+          "normalizedPinyin": "fùqin",
+          "english": "father",
+          "chinese": "父亲"
+        },
+        {
+          "displayPinyin": "shuō ",
+          "normalizedPinyin": "shuō",
+          "english": "said",
+          "chinese": "说"
+        },
+        {
+          "displayPinyin": "tā ",
+          "normalizedPinyin": "tā",
+          "english": "he",
+          "chinese": "他"
+        },
+        {
+          "displayPinyin": "wèi ",
+          "normalizedPinyin": "wèi",
+          "english": "for/because of",
+          "chinese": "为"
+        },
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "gǎn ",
+          "normalizedPinyin": "gǎn",
+          "english": "feel",
+          "chinese": "感"
+        },
+        {
+          "displayPinyin": "dào ",
+          "normalizedPinyin": "dào",
+          "english": "(result complement)",
+          "chinese": "到"
+        },
+        {
+          "displayPinyin": "jiāoào",
+          "normalizedPinyin": "jiāoào",
+          "english": "proud (jiāo = proud, ào = proud/arrogant)",
+          "chinese": "骄傲"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "木兰和家人过上了快乐的生活。",
+      "englishTranslation": "Mulan and her family lived a happy life.",
+      "words": [
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "hé ",
+          "normalizedPinyin": "hé",
+          "english": "and",
+          "chinese": "和"
+        },
+        {
+          "displayPinyin": "jiārén ",
+          "normalizedPinyin": "jiārén",
+          "english": "family members",
+          "chinese": "家人"
+        },
+        {
+          "displayPinyin": "guò ",
+          "normalizedPinyin": "guò",
+          "english": "live/pass (time)",
+          "chinese": "过"
+        },
+        {
+          "displayPinyin": "shàng ",
+          "normalizedPinyin": "shàng",
+          "english": "(result complement: came to have)",
+          "chinese": "上"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "kuàilè ",
+          "normalizedPinyin": "kuàilè",
+          "english": "happy/joyful (kuài = happy, lè = happy)",
+          "chinese": "快乐"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "(descriptive particle)",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "shēnghuó",
+          "normalizedPinyin": "shēnghuó",
+          "english": "life/living",
+          "chinese": "生活"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    },
+    {
+      "chineseText": "大家都记住了木兰的故事。",
+      "englishTranslation": "Everyone remembered the story of Mulan.",
+      "words": [
+        {
+          "displayPinyin": "Dàjiā ",
+          "normalizedPinyin": "dàjiā",
+          "english": "everyone",
+          "chinese": "大家"
+        },
+        {
+          "displayPinyin": "dōu ",
+          "normalizedPinyin": "dōu",
+          "english": "all",
+          "chinese": "都"
+        },
+        {
+          "displayPinyin": "jì ",
+          "normalizedPinyin": "jì",
+          "english": "remember",
+          "chinese": "记"
+        },
+        {
+          "displayPinyin": "zhù ",
+          "normalizedPinyin": "zhù",
+          "english": "(result complement: retain in memory)",
+          "chinese": "住"
+        },
+        {
+          "displayPinyin": "le ",
+          "normalizedPinyin": "le",
+          "english": "(completed action marker)",
+          "chinese": "了"
+        },
+        {
+          "displayPinyin": "Mùlán ",
+          "normalizedPinyin": "mùlán",
+          "english": "Mulan",
+          "chinese": "木兰"
+        },
+        {
+          "displayPinyin": "de ",
+          "normalizedPinyin": "de",
+          "english": "'s",
+          "chinese": "的"
+        },
+        {
+          "displayPinyin": "gùshì",
+          "normalizedPinyin": "gùshì",
+          "english": "story (gù = old/past, shì = matter → tale)",
+          "chinese": "故事"
+        },
+        {
+          "displayPinyin": "。",
+          "normalizedPinyin": "",
+          "english": ".",
+          "chinese": "。"
+        }
+      ]
+    }
+  ]
+}
