@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { stories } from '@/data/storyIndex';
 import { Word } from '@/types/story';
+import { runChineseKeyMigration } from '@/hooks/migrations';
 
 const DICT_PREFIX = '@zhongguo/dictionary/';
 const MIGRATION_KEY = '@zhongguo/dictionaryMigrated';
@@ -13,8 +14,8 @@ export type DictionaryEntry = Record<string, number[]>;
 interface DictionaryContextValue {
   /** Index all words in a sentence into the persistent dictionary */
   indexSentence: (storyId: string, sentenceIndex: number, words: Word[]) => void;
-  /** Batch-lookup dictionary entries for multiple words */
-  lookupWords: (normalizedPinyins: string[]) => Promise<Map<string, DictionaryEntry>>;
+  /** Batch-lookup dictionary entries for multiple words (by chinese character) */
+  lookupWords: (chineseKeys: string[]) => Promise<Map<string, DictionaryEntry>>;
   /** True once migration is complete and the dictionary is ready to use */
   isReady: boolean;
 }
@@ -27,6 +28,8 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     async function migrate() {
       try {
+        await runChineseKeyMigration();
+
         const migrated = await AsyncStorage.getItem(MIGRATION_KEY);
         if (migrated === 'true') {
           setIsReady(true);
@@ -48,12 +51,12 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
 
           for (let si = 0; si < story.sentences.length; si++) {
             for (const word of story.sentences[si].words) {
-              if (!word.normalizedPinyin) continue;
+              if (!word.chinese || !word.normalizedPinyin) continue;
 
-              let entry = dict.get(word.normalizedPinyin);
+              let entry = dict.get(word.chinese);
               if (!entry) {
                 entry = {};
-                dict.set(word.normalizedPinyin, entry);
+                dict.set(word.chinese, entry);
               }
               if (!entry[story.id]) {
                 entry[story.id] = [];
@@ -67,8 +70,8 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
 
         // Batch write to AsyncStorage
         const pairs: [string, string][] = [];
-        for (const [normalizedPinyin, entry] of dict) {
-          pairs.push([DICT_PREFIX + normalizedPinyin, JSON.stringify(entry)]);
+        for (const [chinese, entry] of dict) {
+          pairs.push([DICT_PREFIX + chinese, JSON.stringify(entry)]);
         }
 
         if (pairs.length > 0) {
@@ -90,19 +93,21 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
       // Fire-and-forget async update
       (async () => {
         try {
-          const uniqueNormalized = [
+          const uniqueChinese = [
             ...new Set(
-              words.filter((w) => w.normalizedPinyin).map((w) => w.normalizedPinyin),
+              words
+                .filter((w) => w.chinese && w.normalizedPinyin)
+                .map((w) => w.chinese),
             ),
           ];
 
-          if (uniqueNormalized.length === 0) return;
+          if (uniqueChinese.length === 0) return;
 
-          const keys = uniqueNormalized.map((w) => DICT_PREFIX + w);
+          const keys = uniqueChinese.map((c) => DICT_PREFIX + c);
           const existing = await AsyncStorage.multiGet(keys);
 
           const updates: [string, string][] = [];
-          for (let i = 0; i < uniqueNormalized.length; i++) {
+          for (let i = 0; i < uniqueChinese.length; i++) {
             const key = keys[i];
             const currentValue = existing[i][1];
             const entry: DictionaryEntry = currentValue ? JSON.parse(currentValue) : {};
@@ -128,17 +133,17 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
   );
 
   const lookupWords = useCallback(
-    async (normalizedPinyins: string[]): Promise<Map<string, DictionaryEntry>> => {
+    async (chineseKeys: string[]): Promise<Map<string, DictionaryEntry>> => {
       const result = new Map<string, DictionaryEntry>();
-      if (normalizedPinyins.length === 0) return result;
+      if (chineseKeys.length === 0) return result;
 
-      const keys = normalizedPinyins.map((p) => DICT_PREFIX + p);
+      const keys = chineseKeys.map((c) => DICT_PREFIX + c);
       const entries = await AsyncStorage.multiGet(keys);
 
-      for (let i = 0; i < normalizedPinyins.length; i++) {
+      for (let i = 0; i < chineseKeys.length; i++) {
         const value = entries[i][1];
         if (value) {
-          result.set(normalizedPinyins[i], JSON.parse(value));
+          result.set(chineseKeys[i], JSON.parse(value));
         }
       }
 

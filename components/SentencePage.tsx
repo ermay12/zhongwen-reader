@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { useDictionary } from '@/hooks/useDictionary';
@@ -20,6 +22,8 @@ export default function SentencePage({ sentence, onWordPress }: SentencePageProp
   const { lookupWords } = useDictionary();
   const { getWordStatus } = useWordStore();
   const [familiarWords, setFamiliarWords] = useState<Set<string>>(new Set());
+  const [justCopied, setJustCopied] = useState(false);
+  const copyResetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const threshold = settings.familiarThreshold;
@@ -28,33 +32,52 @@ export default function SentencePage({ sentence, onWordPress }: SentencePageProp
       return;
     }
 
-    const seenPinyins = sentence.words
-      .filter((w) => w.normalizedPinyin && getWordStatus(w.normalizedPinyin) === 'seen')
-      .map((w) => w.normalizedPinyin);
+    const seenChinese = sentence.words
+      .filter((w) => w.chinese && w.normalizedPinyin && getWordStatus(w.chinese) === 'seen')
+      .map((w) => w.chinese);
 
-    const uniquePinyins = [...new Set(seenPinyins)];
-    if (uniquePinyins.length === 0) {
+    const uniqueChinese = [...new Set(seenChinese)];
+    if (uniqueChinese.length === 0) {
       setFamiliarWords(new Set());
       return;
     }
 
-    lookupWords(uniquePinyins).then((entries) => {
+    lookupWords(uniqueChinese).then((entries) => {
       const familiar = new Set<string>();
-      for (const [pinyin, entry] of entries) {
+      for (const [chinese, entry] of entries) {
         const totalSentences = Object.values(entry).reduce((sum, indices) => sum + indices.length, 0);
         if (totalSentences >= threshold) {
-          familiar.add(pinyin);
+          familiar.add(chinese);
         }
       }
       setFamiliarWords(familiar);
     });
   }, [sentence, getWordStatus, lookupWords, settings.familiarThreshold]);
 
+  useEffect(() => {
+    return () => {
+      if (copyResetTimer.current) {
+        clearTimeout(copyResetTimer.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await Clipboard.setStringAsync(sentence.chineseText);
+      setJustCopied(true);
+      if (copyResetTimer.current) clearTimeout(copyResetTimer.current);
+      copyResetTimer.current = setTimeout(() => setJustCopied(false), 1500);
+    } catch (e) {
+      console.error('Failed to copy sentence', e);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.wordRow}>
         {sentence.words.map((word, index) => (
-          <WordToken key={index} word={word} onPress={onWordPress} isFamiliar={familiarWords.has(word.normalizedPinyin)} />
+          <WordToken key={index} word={word} onPress={onWordPress} isFamiliar={familiarWords.has(word.chinese)} />
         ))}
       </View>
 
@@ -77,7 +100,20 @@ export default function SentencePage({ sentence, onWordPress }: SentencePageProp
           </Text>
         )}
 
-        <TtsButton text={sentence.chineseText} rate={settings.sentencePlaybackRate} />
+        <View style={styles.audioRow}>
+          <TtsButton text={sentence.chineseText} rate={settings.sentencePlaybackRate} />
+          <Pressable
+            onPress={handleCopy}
+            style={({ pressed }) => [styles.copyButton, pressed && styles.pressed]}
+            accessibilityLabel="Copy sentence"
+          >
+            <Ionicons
+              name={justCopied ? 'checkmark' : 'copy-outline'}
+              size={22}
+              color={Colors.textLight}
+            />
+          </Pressable>
+        </View>
 
         <WordPlaybackControls words={sentence.words} />
       </View>
@@ -121,5 +157,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'center',
     lineHeight: 22,
+  },
+  audioRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  copyButton: {
+    backgroundColor: Colors.primary,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

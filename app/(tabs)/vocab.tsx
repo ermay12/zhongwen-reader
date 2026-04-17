@@ -24,7 +24,6 @@ interface SentenceRef {
 }
 
 interface VocabEntry {
-  normalizedPinyin: string;
   chinese: string;
   displayPinyin: string;
   english: string;
@@ -32,20 +31,28 @@ interface VocabEntry {
   sentences: SentenceRef[];
 }
 
+type FilterMode = 'learning' | 'learned';
+
 function stripAccents(str: string): string {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 export default function VocabScreen() {
-  const { seenWordsSet, learnedWordsSet, markLearned, isLoaded: wordsLoaded } = useWordStore();
+  const { seenWordsSet, learnedWordsSet, markLearned, unmarkLearned, isLoaded: wordsLoaded } = useWordStore();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
 
-  const [vocabList, setVocabList] = useState<VocabEntry[]>([]);
+  const [filterMode, setFilterMode] = useState<FilterMode>('learning');
+  const [vocabByMode, setVocabByMode] = useState<Record<FilterMode, VocabEntry[]>>({
+    learning: [],
+    learned: [],
+  });
   const [isVocabLoading, setIsVocabLoading] = useState(true);
   const [expandedWord, setExpandedWord] = useState<string | null>(null);
   const [confirmWord, setConfirmWord] = useState<VocabEntry | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const vocabList = vocabByMode[filterMode];
 
   const filteredVocabList = useMemo(() => {
     const q = stripAccents(searchQuery.trim());
@@ -65,23 +72,22 @@ export default function VocabScreen() {
     async function loadVocab() {
       setIsVocabLoading(true);
 
-      // 1. Get learning words (seen but not learned)
-      const learningWords = [...seenWordsSet].filter((w) => !learnedWordsSet.has(w));
+      const learningKeys = [...seenWordsSet].filter((w) => !learnedWordsSet.has(w));
+      const learnedKeys = [...learnedWordsSet];
+      const allKeys = [...new Set([...learningKeys, ...learnedKeys])];
 
-      if (learningWords.length === 0) {
+      if (allKeys.length === 0) {
         if (!cancelled) {
-          setVocabList([]);
+          setVocabByMode({ learning: [], learned: [] });
           setIsVocabLoading(false);
         }
         return;
       }
 
-      // 2. Lookup dictionary entries in one batch
-      const dictEntries = await lookupWords(learningWords);
-
+      const dictEntries = await lookupWords(allKeys);
       if (cancelled) return;
 
-      // 3. Determine finished stories
+      // Only count occurrences from stories the user has finished
       const finishedStoryIds = new Set(
         stories
           .filter(
@@ -92,65 +98,52 @@ export default function VocabScreen() {
           .map((s) => s.id),
       );
 
-      // 4. Build vocab entries from dictionary data
-      const entries: VocabEntry[] = [];
+      const buildEntries = (keys: string[]): VocabEntry[] => {
+        const entries: VocabEntry[] = [];
+        for (const chinese of keys) {
+          const dictEntry = dictEntries.get(chinese);
+          if (!dictEntry) continue;
 
-      for (const normalizedPinyin of learningWords) {
-        const dictEntry = dictEntries.get(normalizedPinyin);
-        if (!dictEntry) continue;
+          let frequency = 0;
+          const sentenceRefs: SentenceRef[] = [];
+          let displayPinyin = '';
+          let english = '';
 
-        let frequency = 0;
-        const sentenceRefs: SentenceRef[] = [];
-        let chinese = '';
-        let displayPinyin = '';
-        let english = '';
+          for (const [storyId, indices] of Object.entries(dictEntry)) {
+            if (!finishedStoryIds.has(storyId)) continue;
+            const story = getStoryById(storyId);
+            if (!story) continue;
 
-        for (const [storyId, indices] of Object.entries(dictEntry)) {
-          if (!finishedStoryIds.has(storyId)) continue;
-
-          const story = getStoryById(storyId);
-          if (!story) continue;
-
-          for (const si of indices) {
-            const sentence = story.sentences[si];
-            if (!sentence) continue;
-
-            // Count each sentence occurrence toward frequency
-            frequency++;
-            if (sentenceRefs.length < 10) {
-              sentenceRefs.push({ sentence, storyTitle: story.title });
-            }
-
-            // Grab word metadata from the first occurrence
-            if (!chinese) {
-              const wordObj = sentence.words.find(
-                (w) => w.normalizedPinyin === normalizedPinyin,
-              );
-              if (wordObj) {
-                chinese = wordObj.chinese;
-                displayPinyin = wordObj.displayPinyin;
-                english = wordObj.english;
+            for (const si of indices) {
+              const sentence = story.sentences[si];
+              if (!sentence) continue;
+              frequency++;
+              if (sentenceRefs.length < 10) {
+                sentenceRefs.push({ sentence, storyTitle: story.title });
+              }
+              if (!displayPinyin) {
+                const wordObj = sentence.words.find((w) => w.chinese === chinese);
+                if (wordObj) {
+                  displayPinyin = wordObj.displayPinyin;
+                  english = wordObj.english;
+                }
               }
             }
           }
-        }
 
-        if (chinese && frequency > 0) {
-          entries.push({
-            normalizedPinyin,
-            chinese,
-            displayPinyin,
-            english,
-            frequency,
-            sentences: sentenceRefs,
-          });
+          if (frequency > 0) {
+            entries.push({ chinese, displayPinyin, english, frequency, sentences: sentenceRefs });
+          }
         }
-      }
+        entries.sort((a, b) => b.frequency - a.frequency);
+        return entries;
+      };
 
-      entries.sort((a, b) => b.frequency - a.frequency);
+      const learning = buildEntries(learningKeys);
+      const learned = buildEntries(learnedKeys);
 
       if (!cancelled) {
-        setVocabList(entries);
+        setVocabByMode({ learning, learned });
         setIsVocabLoading(false);
       }
     }
@@ -178,15 +171,13 @@ export default function VocabScreen() {
     );
   }
 
-  const toggleExpand = (normalizedPinyin: string) => {
-    setExpandedWord((prev) =>
-      prev === normalizedPinyin ? null : normalizedPinyin,
-    );
+  const toggleExpand = (chinese: string) => {
+    setExpandedWord((prev) => (prev === chinese ? null : chinese));
   };
 
   const renderSentence = (
     sentenceRef: SentenceRef,
-    targetNormalizedPinyin: string,
+    targetChinese: string,
     index: number,
     total: number,
   ) => {
@@ -203,7 +194,7 @@ export default function VocabScreen() {
         <View style={styles.sentencePinyinRow}>
           <Text style={styles.sentencePinyin}>
             {sentence.words.map((w, i) => {
-              const isTarget = w.normalizedPinyin === targetNormalizedPinyin;
+              const isTarget = w.chinese === targetChinese;
               if (isTarget) {
                 return (
                   <Text key={i} style={styles.highlightedPinyin}>
@@ -225,12 +216,13 @@ export default function VocabScreen() {
   };
 
   const renderItem = ({ item }: { item: VocabEntry }) => {
-    const isExpanded = expandedWord === item.normalizedPinyin;
+    const isExpanded = expandedWord === item.chinese;
+    const isLearnedEntry = filterMode === 'learned';
 
     return (
       <View style={styles.card}>
         <Pressable
-          onPress={() => toggleExpand(item.normalizedPinyin)}
+          onPress={() => toggleExpand(item.chinese)}
           style={({ pressed }) => [
             styles.cardHeader,
             pressed && styles.cardPressed,
@@ -252,14 +244,23 @@ export default function VocabScreen() {
               <Pressable
                 onPress={(e) => {
                   e.stopPropagation();
-                  setConfirmWord(item);
+                  if (isLearnedEntry) {
+                    unmarkLearned(item.chinese);
+                  } else {
+                    setConfirmWord(item);
+                  }
                 }}
                 style={({ pressed }) => [
                   styles.learnedIconButton,
                   pressed && styles.pressed,
                 ]}
+                accessibilityLabel={isLearnedEntry ? 'Mark as still learning' : 'Mark as learned'}
               >
-                <Ionicons name="checkmark-circle-outline" size={22} color={Colors.primary} />
+                <Ionicons
+                  name={isLearnedEntry ? 'refresh-outline' : 'checkmark-circle-outline'}
+                  size={22}
+                  color={Colors.primary}
+                />
               </Pressable>
               <Ionicons
                 name={isExpanded ? 'chevron-up' : 'chevron-down'}
@@ -273,12 +274,7 @@ export default function VocabScreen() {
         {isExpanded && (
           <View style={styles.sentencesSection}>
             {item.sentences.map((ref, i) =>
-              renderSentence(
-                ref,
-                item.normalizedPinyin,
-                i,
-                item.sentences.length,
-              ),
+              renderSentence(ref, item.chinese, i, item.sentences.length),
             )}
           </View>
         )}
@@ -290,10 +286,46 @@ export default function VocabScreen() {
     <View style={styles.container}>
       <FlatList
         data={filteredVocabList}
-        keyExtractor={(item) => item.normalizedPinyin}
+        keyExtractor={(item) => item.chinese}
         ListHeaderComponent={
           <>
             <Text style={styles.header}>Vocab Review</Text>
+            <View style={styles.filterRow}>
+              <Pressable
+                onPress={() => setFilterMode('learning')}
+                style={({ pressed }) => [
+                  styles.filterTab,
+                  filterMode === 'learning' && styles.filterTabActive,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.filterTabText,
+                    filterMode === 'learning' && styles.filterTabTextActive,
+                  ]}
+                >
+                  Learning ({vocabByMode.learning.length})
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setFilterMode('learned')}
+                style={({ pressed }) => [
+                  styles.filterTab,
+                  filterMode === 'learned' && styles.filterTabActive,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.filterTabText,
+                    filterMode === 'learned' && styles.filterTabTextActive,
+                  ]}
+                >
+                  Learned ({vocabByMode.learned.length})
+                </Text>
+              </Pressable>
+            </View>
             {vocabList.length > 0 && (
               <View style={styles.searchContainer}>
                 <Ionicons name="search" size={18} color={Colors.textSecondary} style={styles.searchIcon} />
@@ -320,8 +352,9 @@ export default function VocabScreen() {
               color={Colors.border}
             />
             <Text style={styles.emptyText}>
-              No words being learned yet. Start reading stories to build your
-              vocabulary!
+              {filterMode === 'learning'
+                ? 'No words being learned yet. Start reading stories to build your vocabulary!'
+                : 'No learned words yet. Tap "I know this word" on words you have mastered.'}
             </Text>
           </View>
         }
@@ -351,7 +384,7 @@ export default function VocabScreen() {
                   </Pressable>
                   <Pressable
                     onPress={() => {
-                      markLearned(confirmWord.normalizedPinyin);
+                      markLearned(confirmWord.chinese);
                       setConfirmWord(null);
                     }}
                     style={({ pressed }) => [styles.modalConfirmButton, pressed && styles.pressed]}
@@ -388,6 +421,32 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: Colors.text,
     marginBottom: 12,
+  },
+  filterRow: {
+    flexDirection: 'row',
+    backgroundColor: Colors.surface,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 4,
+    marginBottom: 12,
+  },
+  filterTab: {
+    flex: 1,
+    paddingVertical: 8,
+    alignItems: 'center',
+    borderRadius: 7,
+  },
+  filterTabActive: {
+    backgroundColor: Colors.primary,
+  },
+  filterTabText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+  },
+  filterTabTextActive: {
+    color: Colors.textLight,
   },
   searchContainer: {
     flexDirection: 'row',

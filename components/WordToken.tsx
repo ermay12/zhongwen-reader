@@ -14,8 +14,8 @@ interface WordTokenProps {
 export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps) {
   const { settings } = useSettings();
   const { getWordStatus } = useWordStore();
-  const isPunctuation = word.normalizedPinyin === '';
-  const status = isPunctuation ? 'learned' : getWordStatus(word.normalizedPinyin);
+  const isPunctuation = word.normalizedPinyin === '' || !word.chinese;
+  const status = isPunctuation ? 'learned' : getWordStatus(word.chinese);
 
   const backgroundStyle = isPunctuation
     ? {}

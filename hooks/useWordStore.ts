@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { WordStatus } from '@/types/words';
+import { runChineseKeyMigration } from '@/hooks/migrations';
 
 const SEEN_KEY = '@zhongguo/seenWords';
 const LEARNED_KEY = '@zhongguo/learnedWords';
@@ -16,10 +17,10 @@ export interface DailyProgress {
 }
 
 interface WordStoreContextValue {
-  getWordStatus: (normalizedPinyin: string) => WordStatus;
-  markSeen: (normalizedPinyin: string) => void;
-  markLearned: (normalizedPinyin: string) => void;
-  unmarkLearned: (normalizedPinyin: string) => void;
+  getWordStatus: (chinese: string) => WordStatus;
+  markSeen: (chinese: string) => void;
+  markLearned: (chinese: string) => void;
+  unmarkLearned: (chinese: string) => void;
   learnedCount: number;
   seenCount: number;
   seenWordsSet: ReadonlySet<string>;
@@ -39,6 +40,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function load() {
       try {
+        await runChineseKeyMigration();
         const [seenJson, learnedJson, dailyJson] = await Promise.all([
           AsyncStorage.getItem(SEEN_KEY),
           AsyncStorage.getItem(LEARNED_KEY),
@@ -63,20 +65,21 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const getWordStatus = useCallback(
-    (normalizedPinyin: string): WordStatus => {
-      if (learnedWords.has(normalizedPinyin)) return 'learned';
-      if (seenWords.has(normalizedPinyin)) return 'seen';
+    (chinese: string): WordStatus => {
+      if (learnedWords.has(chinese)) return 'learned';
+      if (seenWords.has(chinese)) return 'seen';
       return 'new';
     },
     [learnedWords, seenWords],
   );
 
   const markSeen = useCallback(
-    (normalizedPinyin: string) => {
+    (chinese: string) => {
+      if (!chinese) return;
       setSeenWords((prev) => {
-        if (prev.has(normalizedPinyin)) return prev;
+        if (prev.has(chinese)) return prev;
         const next = new Set(prev);
-        next.add(normalizedPinyin);
+        next.add(chinese);
         AsyncStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist seen words', e),
         );
@@ -101,11 +104,12 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const markLearned = useCallback(
-    (normalizedPinyin: string) => {
+    (chinese: string) => {
+      if (!chinese) return;
       setLearnedWords((prev) => {
-        if (prev.has(normalizedPinyin)) return prev;
+        if (prev.has(chinese)) return prev;
         const next = new Set(prev);
-        next.add(normalizedPinyin);
+        next.add(chinese);
         AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist learned words', e),
         );
@@ -114,9 +118,9 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
       });
       // Also mark as seen
       setSeenWords((prev) => {
-        if (prev.has(normalizedPinyin)) return prev;
+        if (prev.has(chinese)) return prev;
         const next = new Set(prev);
-        next.add(normalizedPinyin);
+        next.add(chinese);
         AsyncStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist seen words', e),
         );
@@ -127,11 +131,12 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const unmarkLearned = useCallback(
-    (normalizedPinyin: string) => {
+    (chinese: string) => {
+      if (!chinese) return;
       setLearnedWords((prev) => {
-        if (!prev.has(normalizedPinyin)) return prev;
+        if (!prev.has(chinese)) return prev;
         const next = new Set(prev);
-        next.delete(normalizedPinyin);
+        next.delete(chinese);
         AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist learned words', e),
         );

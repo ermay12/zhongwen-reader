@@ -25,15 +25,15 @@ export default function WordModal({ word, onClose }: WordModalProps) {
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
 
-  const status = word && word.normalizedPinyin ? getWordStatus(word.normalizedPinyin) : 'new';
+  const status = word && word.chinese ? getWordStatus(word.chinese) : 'new';
   const isLearned = status === 'learned';
 
   const [showSentences, setShowSentences] = useState(false);
   const [sentenceRefs, setSentenceRefs] = useState<SentenceRef[]>([]);
 
   useEffect(() => {
-    if (word && word.normalizedPinyin) {
-      markSeen(word.normalizedPinyin);
+    if (word && word.chinese && word.normalizedPinyin) {
+      markSeen(word.chinese);
       Speech.stop();
       Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
     }
@@ -43,16 +43,16 @@ export default function WordModal({ word, onClose }: WordModalProps) {
   }, [word, markSeen, settings.ttsVoiceIdentifier]);
 
   useEffect(() => {
-    if (!showSentences || !word || !word.normalizedPinyin) return;
+    if (!showSentences || !word || !word.chinese) return;
     if (sentenceRefs.length > 0) return; // already loaded
 
     let cancelled = false;
 
     async function load() {
-      const entries = await lookupWords([word!.normalizedPinyin]);
+      const entries = await lookupWords([word!.chinese]);
       if (cancelled) return;
 
-      const dictEntry: DictionaryEntry | undefined = entries.get(word!.normalizedPinyin);
+      const dictEntry: DictionaryEntry | undefined = entries.get(word!.chinese);
       if (!dictEntry) {
         setSentenceRefs([]);
         return;
@@ -109,9 +109,9 @@ export default function WordModal({ word, onClose }: WordModalProps) {
               <Pressable
                 onPress={() => {
                   if (isLearned) {
-                    unmarkLearned(word.normalizedPinyin);
+                    unmarkLearned(word.chinese);
                   } else {
-                    markLearned(word.normalizedPinyin);
+                    markLearned(word.chinese);
                     onClose();
                   }
                 }}
@@ -156,7 +156,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
                         <View style={styles.sentencePinyinRow}>
                           <Text style={styles.sentencePinyin}>
                             {ref.sentence.words.map((w, j) => {
-                              if (w.normalizedPinyin === word.normalizedPinyin) {
+                              if (w.chinese === word.chinese) {
                                 return (
                                   <Text key={j} style={styles.highlightedPinyin}>
                                     {w.displayPinyin}
