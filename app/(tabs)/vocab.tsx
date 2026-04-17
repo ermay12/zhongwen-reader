@@ -39,9 +39,9 @@ function stripAccents(str: string): string {
 
 export default function VocabScreen() {
   const { seenWordsSet, learnedWordsSet, markLearned, unmarkLearned, isLoaded: wordsLoaded } = useWordStore();
-  const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
+  const { isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
-  const { allStories, getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
+  const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
 
   const [filterMode, setFilterMode] = useState<FilterMode>('learning');
   const [vocabByMode, setVocabByMode] = useState<Record<FilterMode, VocabEntry[]>>({
@@ -88,17 +88,8 @@ export default function VocabScreen() {
       const dictEntries = await lookupWords(allKeys);
       if (cancelled) return;
 
-      // Only count occurrences from stories the user has finished
-      const finishedStoryIds = new Set(
-        allStories
-          .filter(
-            (s) =>
-              hasProgress(s.id) &&
-              getProgress(s.id) >= s.sentences.length - 1,
-          )
-          .map((s) => s.id),
-      );
-
+      // Dictionary is populated only for sentences the user has actually viewed
+      // (via indexSentence on page mount/change), so every indexed occurrence counts.
       const buildEntries = (keys: string[]): VocabEntry[] => {
         const entries: VocabEntry[] = [];
         for (const chinese of keys) {
@@ -111,7 +102,6 @@ export default function VocabScreen() {
           let english = '';
 
           for (const [storyId, indices] of Object.entries(dictEntry)) {
-            if (!finishedStoryIds.has(storyId)) continue;
             const story = getStoryById(storyId);
             if (!story) continue;
 
@@ -161,9 +151,6 @@ export default function VocabScreen() {
     seenWordsSet,
     learnedWordsSet,
     lookupWords,
-    hasProgress,
-    getProgress,
-    allStories,
     getStoryById,
   ]);
 

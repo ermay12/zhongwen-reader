@@ -1,17 +1,17 @@
-import { Story, Word } from '@/types/story';
+import { Story, Word } from "@/types/story";
 
-const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
-const ANTHROPIC_VERSION = '2023-06-01';
-const STORY_MODEL = 'claude-sonnet-4-6';
-const TOKENIZE_MODEL = 'claude-haiku-4-5-20251001';
-const TOKENIZE_CONCURRENCY = 4;
+const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
+const ANTHROPIC_VERSION = "2023-06-01";
+const STORY_MODEL = "claude-sonnet-4-6";
+const TOKENIZE_MODEL = "claude-haiku-4-5-20251001";
+const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
-const TOKENIZE_MAX_ATTEMPTS = 3;
+const TOKENIZE_MAX_ATTEMPTS = 4;
 
 const CJK_REGEX = /[\u3400-\u9fff]/;
 
 export interface GenerationProgress {
-  phase: 'story' | 'tokenize';
+  phase: "story" | "tokenize";
   current?: number;
   total?: number;
 }
@@ -39,14 +39,14 @@ interface AnthropicResponse {
 }
 
 interface AnthropicRequestMessage {
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
 }
 
 interface AnthropicRequestSystemBlock {
-  type: 'text';
+  type: "text";
   text: string;
-  cache_control?: { type: 'ephemeral' };
+  cache_control?: { type: "ephemeral" };
 }
 
 async function callAnthropic(
@@ -59,12 +59,12 @@ async function callAnthropic(
   let response: Response;
   try {
     response = await fetch(ANTHROPIC_URL, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": ANTHROPIC_VERSION,
+        "anthropic-dangerous-direct-browser-access": "true",
       },
       body: JSON.stringify({
         model,
@@ -82,7 +82,9 @@ async function callAnthropic(
   try {
     parsed = JSON.parse(bodyText);
   } catch {
-    throw new Error(`Claude returned non-JSON response (${response.status}): ${bodyText.slice(0, 200)}`);
+    throw new Error(
+      `Claude returned non-JSON response (${response.status}): ${bodyText.slice(0, 200)}`,
+    );
   }
 
   if (!response.ok || parsed.error) {
@@ -91,19 +93,19 @@ async function callAnthropic(
   }
 
   const text = (parsed.content ?? [])
-    .filter((b) => b.type === 'text' && typeof b.text === 'string')
+    .filter((b) => b.type === "text" && typeof b.text === "string")
     .map((b) => b.text as string)
-    .join('');
-  if (!text) throw new Error('Claude returned an empty response');
+    .join("");
+  if (!text) throw new Error("Claude returned an empty response");
   return text;
 }
 
 /** Strip optional markdown fences and trim whitespace. */
 function extractJson(raw: string): string {
   let s = raw.trim();
-  if (s.startsWith('```')) {
-    s = s.replace(/^```(?:json)?\s*/i, '');
-    s = s.replace(/```\s*$/i, '');
+  if (s.startsWith("```")) {
+    s = s.replace(/^```(?:json)?\s*/i, "");
+    s = s.replace(/```\s*$/i, "");
   }
   return s.trim();
 }
@@ -111,7 +113,10 @@ function extractJson(raw: string): string {
 const SKELETON_SYSTEM = `You are a Chinese language teacher writing short stories for HSK 1-3 learners.
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`;
 
-function skeletonUserPrompt(description: string, sentenceCount: number): string {
+function skeletonUserPrompt(
+  description: string,
+  sentenceCount: number,
+): string {
   return `Write a Chinese story of approximately ${sentenceCount} sentences based on this description:
 
 """
@@ -152,25 +157,26 @@ The cat lived in the forest.`;
 function parseSkeleton(raw: string): Skeleton {
   const lines = raw.split(/\r?\n/).map((l) => l.trim());
 
-  let title = '';
-  let titleTranslation = '';
+  let title = "";
+  let titleTranslation = "";
   const bodyLines: string[] = [];
 
   for (const line of lines) {
     if (!title && /^title\s*[:：]/i.test(line)) {
-      title = line.replace(/^title\s*[:：]\s*/i, '').trim();
+      title = line.replace(/^title\s*[:：]\s*/i, "").trim();
       continue;
     }
     if (!titleTranslation && /^translation\s*[:：]/i.test(line)) {
-      titleTranslation = line.replace(/^translation\s*[:：]\s*/i, '').trim();
+      titleTranslation = line.replace(/^translation\s*[:：]\s*/i, "").trim();
       continue;
     }
     if (line) bodyLines.push(line);
   }
 
   if (!title) throw new Error('Skeleton is missing the "Title:" line');
-  if (!titleTranslation) throw new Error('Skeleton is missing the "Translation:" line');
-  if (bodyLines.length === 0) throw new Error('Skeleton has no sentences');
+  if (!titleTranslation)
+    throw new Error('Skeleton is missing the "Translation:" line');
+  if (bodyLines.length === 0) throw new Error("Skeleton has no sentences");
   if (bodyLines.length % 2 !== 0) {
     throw new Error(
       `Skeleton has an odd number of sentence lines (${bodyLines.length}); expected alternating Chinese/English pairs`,
@@ -182,10 +188,14 @@ function parseSkeleton(raw: string): Skeleton {
     const chinese = bodyLines[i];
     const english = bodyLines[i + 1];
     if (!CJK_REGEX.test(chinese)) {
-      throw new Error(`Expected a Chinese sentence on line pair #${i / 2 + 1}, got: "${chinese.slice(0, 60)}"`);
+      throw new Error(
+        `Expected a Chinese sentence on line pair #${i / 2 + 1}, got: "${chinese.slice(0, 60)}"`,
+      );
     }
     if (CJK_REGEX.test(english)) {
-      throw new Error(`Expected an English translation on line pair #${i / 2 + 1}, got: "${english.slice(0, 60)}"`);
+      throw new Error(
+        `Expected an English translation on line pair #${i / 2 + 1}, got: "${english.slice(0, 60)}"`,
+      );
     }
     sentences.push({ chinese, english });
   }
@@ -198,28 +208,40 @@ async function generateSkeleton(
   sentenceCount: number,
   apiKey: string,
 ): Promise<Skeleton> {
-  const system: AnthropicRequestSystemBlock[] = [{ type: 'text', text: SKELETON_SYSTEM }];
+  const system: AnthropicRequestSystemBlock[] = [
+    { type: "text", text: SKELETON_SYSTEM },
+  ];
   const userPrompt = skeletonUserPrompt(description, sentenceCount);
-  const messages: AnthropicRequestMessage[] = [{ role: 'user', content: userPrompt }];
+  const messages: AnthropicRequestMessage[] = [
+    { role: "user", content: userPrompt },
+  ];
 
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= SKELETON_MAX_ATTEMPTS; attempt++) {
-    const raw = await callAnthropic(apiKey, STORY_MODEL, system, messages, 4096);
+    const raw = await callAnthropic(
+      apiKey,
+      STORY_MODEL,
+      system,
+      messages,
+      4096,
+    );
     try {
       return parseSkeleton(raw);
     } catch (e: any) {
       lastError = e instanceof Error ? e : new Error(String(e));
       if (attempt >= SKELETON_MAX_ATTEMPTS) break;
-      messages.push({ role: 'assistant', content: raw });
+      messages.push({ role: "assistant", content: raw });
       messages.push({
-        role: 'user',
+        role: "user",
         content: `Your previous response could not be parsed: ${lastError.message}
 
 Please resend the entire story in the exact required format. No JSON, no markdown fences, no commentary. Start with "Title:" on line 1 and "Translation:" on line 2.`,
       });
     }
   }
-  throw new Error(`Failed to parse story skeleton after ${SKELETON_MAX_ATTEMPTS} attempts: ${lastError?.message}`);
+  throw new Error(
+    `Failed to parse story skeleton after ${SKELETON_MAX_ATTEMPTS} attempts: ${lastError?.message}`,
+  );
 }
 
 // Long, reusable system prompt — cached with ephemeral cache_control so repeated
@@ -279,9 +301,15 @@ function parseTokenizeResponse(raw: string): Word[] {
     throw new Error('JSON must have a non-empty "words" array');
   }
   for (const w of parsed.words) {
-    if (typeof w.chinese !== 'string' || typeof w.displayPinyin !== 'string' ||
-        typeof w.normalizedPinyin !== 'string' || typeof w.english !== 'string') {
-      throw new Error('Each word needs string fields: chinese, displayPinyin, normalizedPinyin, english');
+    if (
+      typeof w.chinese !== "string" ||
+      typeof w.displayPinyin !== "string" ||
+      typeof w.normalizedPinyin !== "string" ||
+      typeof w.english !== "string"
+    ) {
+      throw new Error(
+        "Each word needs string fields: chinese, displayPinyin, normalizedPinyin, english",
+      );
     }
   }
   return parsed.words;
@@ -293,45 +321,58 @@ async function tokenizeSentence(
   apiKey: string,
 ): Promise<Word[]> {
   const system: AnthropicRequestSystemBlock[] = [
-    { type: 'text', text: TOKENIZE_SYSTEM, cache_control: { type: 'ephemeral' } },
+    {
+      type: "text",
+      text: TOKENIZE_SYSTEM,
+      cache_control: { type: "ephemeral" },
+    },
   ];
   const messages: AnthropicRequestMessage[] = [
-    { role: 'user', content: tokenizeUserPrompt(chinese, english) },
+    { role: "user", content: tokenizeUserPrompt(chinese, english) },
   ];
 
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= TOKENIZE_MAX_ATTEMPTS; attempt++) {
-    const raw = await callAnthropic(apiKey, TOKENIZE_MODEL, system, messages, 2048);
+    const raw = await callAnthropic(
+      apiKey,
+      TOKENIZE_MODEL,
+      system,
+      messages,
+      2048,
+    );
     try {
       return parseTokenizeResponse(raw);
     } catch (e: any) {
       lastError = e instanceof Error ? e : new Error(String(e));
       if (attempt >= TOKENIZE_MAX_ATTEMPTS) break;
-      messages.push({ role: 'assistant', content: raw });
+      messages.push({ role: "assistant", content: raw });
       messages.push({
-        role: 'user',
+        role: "user",
         content: `Your previous response could not be parsed: ${lastError.message}
 
 Please resend ONLY the JSON object, no markdown fences, no commentary.`,
       });
     }
   }
-  throw new Error(`Failed to tokenize "${chinese}" after ${TOKENIZE_MAX_ATTEMPTS} attempts: ${lastError?.message}`);
+  throw new Error(
+    `Failed to tokenize "${chinese}" after ${TOKENIZE_MAX_ATTEMPTS} attempts: ${lastError?.message}`,
+  );
 }
 
 function slugify(text: string): string {
   return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
     .slice(0, 40);
 }
 
 function makeStoryId(title: string): string {
-  const slug = slugify(title) || 'story';
-  const suffix = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const slug = slugify(title) || "story";
+  const suffix =
+    Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   return `user-${slug}-${suffix}`;
 }
 
@@ -348,24 +389,32 @@ export async function generateStory(
 ): Promise<Story> {
   const trimmedKey = apiKey.trim();
   if (!trimmedKey) {
-    throw new Error('Set your Claude API key in Settings to create stories.');
+    throw new Error("Set your Claude API key in Settings to create stories.");
   }
   const trimmedDesc = description.trim();
   if (!trimmedDesc) {
-    throw new Error('Please provide a description of the story.');
+    throw new Error("Please provide a description of the story.");
   }
-  if (!Number.isFinite(sentenceCount) || sentenceCount < 5 || sentenceCount > 100) {
-    throw new Error('Story length must be between 5 and 100 sentences.');
+  if (
+    !Number.isFinite(sentenceCount) ||
+    sentenceCount < 5 ||
+    sentenceCount > 100
+  ) {
+    throw new Error("Story length must be between 5 and 100 sentences.");
   }
 
-  onProgress?.({ phase: 'story' });
-  const skeleton = await generateSkeleton(trimmedDesc, Math.round(sentenceCount), trimmedKey);
+  onProgress?.({ phase: "story" });
+  const skeleton = await generateSkeleton(
+    trimmedDesc,
+    Math.round(sentenceCount),
+    trimmedKey,
+  );
 
   const total = skeleton.sentences.length;
   const results: Word[][] = new Array(total);
   let done = 0;
   let firstError: Error | null = null;
-  onProgress?.({ phase: 'tokenize', current: 0, total });
+  onProgress?.({ phase: "tokenize", current: 0, total });
 
   let cursor = 0;
   const takeNext = () => (cursor < total ? cursor++ : -1);
@@ -382,16 +431,19 @@ export async function generateStory(
           trimmedKey,
         );
         done++;
-        onProgress?.({ phase: 'tokenize', current: done, total });
+        onProgress?.({ phase: "tokenize", current: done, total });
       } catch (e: any) {
-        if (!firstError) firstError = e instanceof Error ? e : new Error(String(e));
+        if (!firstError)
+          firstError = e instanceof Error ? e : new Error(String(e));
         return;
       }
     }
   };
 
   await Promise.all(
-    Array.from({ length: Math.min(TOKENIZE_CONCURRENCY, total) }, () => worker()),
+    Array.from({ length: Math.min(TOKENIZE_CONCURRENCY, total) }, () =>
+      worker(),
+    ),
   );
 
   if (firstError) throw firstError;
