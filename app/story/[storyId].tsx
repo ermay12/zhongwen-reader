@@ -2,10 +2,10 @@ import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
-import { getStoryById } from '@/data/storyIndex';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
+import { useUserStories } from '@/hooks/useUserStories';
 import { Sentence, Word } from '@/types/story';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import * as Speech from 'expo-speech';
@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StoryScreen() {
   const { storyId } = useLocalSearchParams<{ storyId: string }>();
+  const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
   const story = getStoryById(storyId);
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
@@ -83,18 +84,18 @@ export default function StoryScreen() {
     setSelectedWord(null);
   }, []);
 
-  if (!story) {
+  if (!isLoaded || !userStoriesLoaded) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.errorText}>Story not found</Text>
+        <ActivityIndicator size="large" color={Colors.primary} />
       </View>
     );
   }
 
-  if (!isLoaded) {
+  if (!story) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <Text style={styles.errorText}>Story not found</Text>
       </View>
     );
   }

@@ -2,8 +2,8 @@ import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState, useEffect } from 'react';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface VoiceOption {
@@ -41,6 +41,7 @@ export default function SettingsScreen() {
   const [voices, setVoices] = useState<VoiceOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [voicesExpanded, setVoicesExpanded] = useState(false);
+  const [apiKeyVisible, setApiKeyVisible] = useState(false);
 
   useEffect(() => {
     async function loadVoices(retries = 2) {
@@ -265,6 +266,36 @@ export default function SettingsScreen() {
         </Text>
       </View>
 
+      {/* Claude API Key */}
+      <Text style={styles.sectionHeader}>Claude API Key</Text>
+      <View style={styles.card}>
+        <View style={styles.apiKeyRow}>
+          <TextInput
+            style={styles.apiKeyInput}
+            value={settings.claudeApiKey}
+            onChangeText={(v) => setSetting('claudeApiKey', v)}
+            placeholder="sk-ant-..."
+            placeholderTextColor={Colors.textSecondary}
+            autoCapitalize="none"
+            autoCorrect={false}
+            secureTextEntry={!apiKeyVisible}
+          />
+          <Pressable
+            onPress={() => setApiKeyVisible((prev) => !prev)}
+            style={({ pressed }) => [styles.apiKeyEye, pressed && styles.pressed]}
+          >
+            <Ionicons
+              name={apiKeyVisible ? 'eye-off-outline' : 'eye-outline'}
+              size={20}
+              color={Colors.textSecondary}
+            />
+          </Pressable>
+        </View>
+        <Text style={styles.familiarHint}>
+          Used for generating custom stories. Stored only on this device.
+        </Text>
+      </View>
+
       {/* Voice Selection */}
       <Text style={styles.sectionHeader}>Text-to-Speech Voice</Text>
       <View style={styles.card}>
@@ -457,5 +488,27 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.primary,
     fontWeight: '500',
+  },
+
+  apiKeyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    gap: 8,
+  },
+  apiKeyInput: {
+    flex: 1,
+    fontSize: 15,
+    color: Colors.text,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 8,
+    backgroundColor: Colors.background,
+  },
+  apiKeyEye: {
+    padding: 8,
   },
 });

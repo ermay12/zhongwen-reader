@@ -1,8 +1,8 @@
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
-import { getStoryById } from '@/data/storyIndex';
 import { useDictionary, DictionaryEntry } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
+import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence, Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -24,6 +24,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
   const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
+  const { getStoryById } = useUserStories();
 
   const status = word && word.chinese ? getWordStatus(word.chinese) : 'new';
   const isLearned = status === 'learned';
@@ -78,7 +79,7 @@ export default function WordModal({ word, onClose }: WordModalProps) {
 
     load();
     return () => { cancelled = true; };
-  }, [showSentences, word, lookupWords, sentenceRefs.length]);
+  }, [showSentences, word, lookupWords, sentenceRefs.length, getStoryById]);
 
   return (
     <Modal

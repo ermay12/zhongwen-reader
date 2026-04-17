@@ -1,8 +1,8 @@
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
-import { getStoryById, stories } from '@/data/storyIndex';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
+import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -41,6 +41,7 @@ export default function VocabScreen() {
   const { seenWordsSet, learnedWordsSet, markLearned, unmarkLearned, isLoaded: wordsLoaded } = useWordStore();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
+  const { allStories, getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
 
   const [filterMode, setFilterMode] = useState<FilterMode>('learning');
   const [vocabByMode, setVocabByMode] = useState<Record<FilterMode, VocabEntry[]>>({
@@ -65,7 +66,7 @@ export default function VocabScreen() {
   }, [vocabList, searchQuery]);
 
   useEffect(() => {
-    if (!wordsLoaded || !progressLoaded || !dictionaryReady) return;
+    if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded) return;
 
     let cancelled = false;
 
@@ -89,7 +90,7 @@ export default function VocabScreen() {
 
       // Only count occurrences from stories the user has finished
       const finishedStoryIds = new Set(
-        stories
+        allStories
           .filter(
             (s) =>
               hasProgress(s.id) &&
@@ -156,14 +157,17 @@ export default function VocabScreen() {
     wordsLoaded,
     progressLoaded,
     dictionaryReady,
+    userStoriesLoaded,
     seenWordsSet,
     learnedWordsSet,
     lookupWords,
     hasProgress,
     getProgress,
+    allStories,
+    getStoryById,
   ]);
 
-  if (!wordsLoaded || !progressLoaded || !dictionaryReady || isVocabLoading) {
+  if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded || isVocabLoading) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={Colors.primary} />

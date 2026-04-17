@@ -8,6 +8,7 @@ interface Settings {
   sentencePlaybackRate: number;
   sentenceFontSize: number;
   familiarThreshold: number;
+  claudeApiKey: string;
 }
 
 const defaults: Settings = {
@@ -15,6 +16,7 @@ const defaults: Settings = {
   sentencePlaybackRate: 0.3,
   sentenceFontSize: 18,
   familiarThreshold: 5,
+  claudeApiKey: '',
 };
 
 interface SettingsContextValue {

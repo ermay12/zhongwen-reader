@@ -7,6 +7,7 @@ interface StoryProgressContextValue {
   getProgress: (storyId: string) => number;
   hasProgress: (storyId: string) => boolean;
   setProgress: (storyId: string, index: number) => void;
+  removeProgress: (storyId: string) => void;
   isLoaded: boolean;
 }
 
@@ -59,10 +60,26 @@ export function StoryProgressProvider({ children }: { children: React.ReactNode 
     [],
   );
 
+  const removeProgress = useCallback(
+    (storyId: string) => {
+      setProgressMap((prev) => {
+        if (!(storyId in prev)) return prev;
+        const next = { ...prev };
+        delete next[storyId];
+        AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(next)).catch((e) =>
+          console.error('Failed to persist story progress', e),
+        );
+        return next;
+      });
+    },
+    [],
+  );
+
   const value: StoryProgressContextValue = {
     getProgress,
     hasProgress,
     setProgress,
+    removeProgress,
     isLoaded,
   };
 

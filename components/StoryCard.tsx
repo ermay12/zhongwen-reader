@@ -9,9 +9,10 @@ interface StoryCardProps {
   progress: number;
   started: boolean;
   onPress: () => void;
+  onDelete?: () => void;
 }
 
-export default function StoryCard({ story, progress, started, onPress }: StoryCardProps) {
+export default function StoryCard({ story, progress, started, onPress, onDelete }: StoryCardProps) {
   const totalSentences = story.sentences.length;
 
   const progressLabel = !started
@@ -33,6 +34,19 @@ export default function StoryCard({ story, progress, started, onPress }: StoryCa
         <Text style={styles.subtitle}>{story.titleTranslation}</Text>
         <Text style={styles.progress}>{progressLabel}</Text>
       </View>
+      {onDelete && (
+        <Pressable
+          onPress={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          hitSlop={8}
+          style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed]}
+          accessibilityLabel="Delete story"
+        >
+          <Ionicons name="trash-outline" size={20} color={Colors.textSecondary} />
+        </Pressable>
+      )}
       <Ionicons name="chevron-forward" size={22} color={Colors.textSecondary} />
     </Pressable>
   );
@@ -74,5 +88,9 @@ const styles = StyleSheet.create({
   progress: {
     fontSize: 13,
     color: Colors.textSecondary,
+  },
+  deleteButton: {
+    padding: 6,
+    marginRight: 4,
   },
 });

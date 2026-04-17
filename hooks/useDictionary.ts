@@ -16,6 +16,8 @@ interface DictionaryContextValue {
   indexSentence: (storyId: string, sentenceIndex: number, words: Word[]) => void;
   /** Batch-lookup dictionary entries for multiple words (by chinese character) */
   lookupWords: (chineseKeys: string[]) => Promise<Map<string, DictionaryEntry>>;
+  /** Remove all references to a story from every dictionary entry. */
+  purgeStory: (storyId: string) => Promise<void>;
   /** True once migration is complete and the dictionary is ready to use */
   isReady: boolean;
 }
@@ -152,9 +154,44 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
     [],
   );
 
+  const purgeStory = useCallback(async (storyId: string) => {
+    try {
+      const allKeys = await AsyncStorage.getAllKeys();
+      const dictKeys = allKeys.filter((k) => k.startsWith(DICT_PREFIX));
+      if (dictKeys.length === 0) return;
+
+      const pairs = await AsyncStorage.multiGet(dictKeys);
+      const updates: [string, string][] = [];
+      const removals: string[] = [];
+
+      for (const [key, value] of pairs) {
+        if (!value) continue;
+        let entry: DictionaryEntry;
+        try {
+          entry = JSON.parse(value);
+        } catch {
+          continue;
+        }
+        if (!(storyId in entry)) continue;
+        delete entry[storyId];
+        if (Object.keys(entry).length === 0) {
+          removals.push(key);
+        } else {
+          updates.push([key, JSON.stringify(entry)]);
+        }
+      }
+
+      if (updates.length > 0) await AsyncStorage.multiSet(updates);
+      if (removals.length > 0) await AsyncStorage.multiRemove(removals);
+    } catch (e) {
+      console.error('Failed to purge story from dictionary', e);
+    }
+  }, []);
+
   const value: DictionaryContextValue = {
     indexSentence,
     lookupWords,
+    purgeStory,
     isReady,
   };
 
