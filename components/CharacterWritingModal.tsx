@@ -210,9 +210,10 @@ export default function CharacterWritingModal({ word, onClose, onSubmit }: Chara
 
   const isMatch = input.trim() === word.chinese;
   // Shrink the gif while the keyboard is up so it plus the input fits above it.
-  const gifSize = keyboardVisible
-    ? Math.min(width - 140, 140)
-    : Math.min(width - 96, 240);
+  //const gifSize = keyboardVisible
+  //  ? Math.min(width - 140, 140)
+  //  : Math.min(width - 96, 240);
+  const gifSize = Math.min(width - 96, 240);
 
   const handleClose = () => {
     Keyboard.dismiss();
