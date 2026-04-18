@@ -138,14 +138,42 @@ function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }
       return;
     }
     (async () => {
+      const log: string[] = [];
+      const tryRead = async (label: string, fn: () => Promise<string>) => {
+        try {
+          const r = await fn();
+          log.push(`${label}:ok`);
+          return r;
+        } catch (e: any) {
+          log.push(`${label}:${e?.message ?? e}`);
+          return null;
+        }
+      };
       try {
         const asset = Asset.fromModule(source);
-        await asset.downloadAsync();
+        log.push(`pre:uri=${asset.uri} localUri=${asset.localUri}`);
+        await asset.downloadAsync().catch((e: any) => log.push(`dl:${e?.message ?? e}`));
+        log.push(`post:uri=${asset.uri} localUri=${asset.localUri}`);
+
         const uri = asset.localUri ?? asset.uri;
-        if (!uri) throw new Error('no uri resolved');
-        const raw = uri.startsWith('file://')
-          ? await FileSystem.readAsStringAsync(uri)
-          : await (await fetch(uri)).text();
+        if (!uri) throw new Error(`no uri | ${log.join(' | ')}`);
+
+        let raw: string | null = null;
+        if (!raw && (uri.startsWith('http://') || uri.startsWith('https://'))) {
+          raw = await tryRead('fetch', async () => (await fetch(uri)).text());
+        }
+        if (!raw && uri.startsWith('file://')) {
+          raw = await tryRead('fs-read', () => FileSystem.readAsStringAsync(uri));
+        }
+        if (!raw) {
+          const dest = `${FileSystem.cacheDirectory}stroke-${codepoint}.svg`;
+          raw = await tryRead('fs-dl', async () => {
+            const res = await FileSystem.downloadAsync(uri, dest);
+            return FileSystem.readAsStringAsync(res.uri);
+          });
+        }
+        if (!raw) throw new Error(log.join(' | '));
+
         const text = inlineSvgStyles(raw);
         if (cancelled) return;
         svgCache.set(codepoint, text);
@@ -153,7 +181,7 @@ function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }
         setError(null);
       } catch (e: any) {
         if (cancelled) return;
-        console.warn('[StrokeOrderSvg] failed to load', codepoint, e?.message ?? e);
+        console.warn('[StrokeOrderSvg]', codepoint, e?.message ?? e);
         setError(e?.message ?? 'load failed');
       }
     })();
@@ -164,11 +192,15 @@ function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }
 
   if (!xml) {
     return (
-      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: size * 0.6, color: Colors.text }}>
+      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center', padding: 4 }}>
+        <Text style={{ fontSize: size * 0.5, color: Colors.text }}>
           {String.fromCodePoint(codepoint)}
         </Text>
-        {error && <Text style={{ fontSize: 10, color: Colors.textSecondary }}>{error}</Text>}
+        {error && (
+          <Text style={{ fontSize: 9, color: Colors.textSecondary, textAlign: 'center' }} numberOfLines={6}>
+            {error}
+          </Text>
+        )}
       </View>
     );
   }
