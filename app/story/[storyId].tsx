@@ -1,3 +1,4 @@
+import CharacterWritingModal from '@/components/CharacterWritingModal';
 import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
@@ -6,6 +7,7 @@ import { useDictionary } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
+import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence, Word } from '@/types/story';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import * as Speech from 'expo-speech';
@@ -20,11 +22,14 @@ export default function StoryScreen() {
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { indexSentence } = useDictionary();
+  const { getWordStatus } = useWordStore();
   const { width } = useWindowDimensions();
   const { settings } = useSettings();
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
+  const [writingWord, setWritingWord] = useState<Word | null>(null);
+  const [writingMode, setWritingMode] = useState<'guided' | 'unguided' | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const hasScrolledToSaved = useRef(false);
 
@@ -77,11 +82,31 @@ export default function StoryScreen() {
   );
 
   const handleWordPress = useCallback((word: Word) => {
-    setSelectedWord(word);
-  }, []);
+    const status = word.chinese ? getWordStatus(word.chinese) : 'new';
+    if (status === 'writing-guided') {
+      setWritingMode('guided');
+      setWritingWord(word);
+    } else if (status === 'writing-unguided') {
+      setWritingMode('unguided');
+      setWritingWord(word);
+    } else {
+      setSelectedWord(word);
+    }
+  }, [getWordStatus]);
 
   const handleCloseModal = useCallback(() => {
     setSelectedWord(null);
+  }, []);
+
+  const handleCloseWriting = useCallback(() => {
+    setWritingWord(null);
+    setWritingMode(null);
+  }, []);
+
+  const handleWritingSubmit = useCallback((w: Word) => {
+    setWritingWord(null);
+    setWritingMode(null);
+    setSelectedWord(w);
   }, []);
 
   if (!isLoaded || !userStoriesLoaded) {
@@ -134,6 +159,12 @@ export default function StoryScreen() {
       />
 
       <WordModal word={selectedWord} onClose={handleCloseModal} />
+      <CharacterWritingModal
+        word={writingWord}
+        mode={writingMode}
+        onClose={handleCloseWriting}
+        onSubmit={handleWritingSubmit}
+      />
     </SafeAreaView>
   );
 }

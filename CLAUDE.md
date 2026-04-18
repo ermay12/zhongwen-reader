@@ -25,7 +25,8 @@ components/
   StoryCard.tsx            Card for story list (title, translation, progress; optional delete button)
   SentencePage.tsx         One sentence: word tokens, translation toggle, TTS + copy buttons
   WordToken.tsx            Single word chip, color-coded by learning status
-  WordModal.tsx            Tap-a-word popup: chinese, pinyin, english, TTS, learn/unlearn
+  WordModal.tsx            Tap-a-word popup: chinese, pinyin, english, TTS, stage label + back/forward stage buttons
+  CharacterWritingModal.tsx Writing-practice modal: pinyin/english/TTS + swipable stroke-order gif(s) + text input; opens for writing-guided/writing-unguided words, then hands off to WordModal on submit
   TtsButton.tsx            Reusable expo-speech button
 
 hooks/
@@ -54,9 +55,10 @@ data/
 ## Key Patterns
 
 - **Word identity**: `word.chinese` (the Chinese character(s)) is the key for tracking words across all stories — this disambiguates homonyms that share pinyin (e.g. 书 vs 输, both `shu`). `normalizedPinyin` is retained on `Word` for search/display and for distinguishing punctuation tokens (punctuation has an empty `normalizedPinyin`).
-- **Word lifecycle**: new (blue) -> seen (yellow, on first tap) -> learned (no highlight, via "I know this word"). Learned words can be reverted to seen via "Still learning".
-- **Persistence keys**: `@zhongguo/seenWords`, `@zhongguo/learnedWords` (JSON arrays of chinese-character keys), `@zhongguo/storyProgress` (JSON object mapping storyId -> sentence index), `@zhongguo/dictionary/{chinese}` (per-word JSON mapping storyId -> sentence index array), `@zhongguo/dictionaryMigrated` (dictionary backfill flag), `@zhongguo/chineseKeyMigrated` (chinese-key migration flag), `@zhongguo/userStoryIds` (array of user-created story IDs, newest first), `@zhongguo/userStory/{id}` (full Story JSON for each user story), `@zhongguo/settings` (includes `claudeApiKey`).
+- **Word lifecycle**: new (blue) → seen (yellow, on first tap) → learned (no highlight) → writing-guided (green font, with stroke-order gif when tapped) → writing-unguided (green font, gif hidden behind reveal button) → char-only (displayed as Chinese with yellow highlight, pinyin dropped) → mastered (displayed as Chinese, no highlight). Users advance/retreat stages via the word modal's stage buttons. Advanced-stage words remain in `learnedWordsSet` so they still count toward `learnedCount`.
+- **Persistence keys**: `@zhongguo/seenWords`, `@zhongguo/learnedWords` (JSON arrays of chinese-character keys), `@zhongguo/wordStages` (JSON object mapping chinese → advanced stage: writing-guided | writing-unguided | char-only | mastered), `@zhongguo/storyProgress` (JSON object mapping storyId -> sentence index), `@zhongguo/dictionary/{chinese}` (per-word JSON mapping storyId -> sentence index array), `@zhongguo/dictionaryMigrated` (dictionary backfill flag), `@zhongguo/chineseKeyMigrated` (chinese-key migration flag), `@zhongguo/userStoryIds` (array of user-created story IDs, newest first), `@zhongguo/userStory/{id}` (full Story JSON for each user story), `@zhongguo/settings` (includes `claudeApiKey`).
 - **Chinese-key migration** (`hooks/migrations.ts`): Runs once on app start before either store loads. For every legacy pinyin-keyed entry (seen/learned arrays and `dictionary/{pinyin}` entries), it picks the most common `chinese` character observed in that pinyin's dictionary entries (falling back to scanning all stories) and rewrites storage under the chinese key. Collisions are merged. Guarded by `@zhongguo/chineseKeyMigrated`.
+- **Stroke-order gifs**: `CharacterWritingModal` fetches animations from `https://www.strokeorder.com/assets/bishun/animation/{codepoint-decimal}.gif` — one per codepoint in `word.chinese`. Multi-character words use a horizontal paging FlatList to swipe between gifs. In `writing-unguided` mode the gif is hidden behind a "Reveal stroke order" button.
 - **TTS**: `expo-speech` with `language: 'zh-CN'`. Auto-plays on sentence swipe and word tap. Uses Chinese characters (not pinyin) for accurate pronunciation.
 - **Clipboard**: `expo-clipboard` powers the copy-sentence button on each `SentencePage`; it briefly swaps to a checkmark on success.
 - **Story paging**: Horizontal `FlatList` with `pagingEnabled` (not react-native-pager-view, for web compatibility).

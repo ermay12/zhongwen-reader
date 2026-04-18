@@ -5,6 +5,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Sentence, Word } from '@/types/story';
+import { WordStatus } from '@/types/words';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import React, { useEffect, useState } from 'react';
@@ -20,14 +21,47 @@ interface WordModalProps {
   onClose: () => void;
 }
 
+const STAGE_LABEL: Record<WordStatus, string> = {
+  'new': 'New',
+  'seen': 'Learning',
+  'learned': 'Learned',
+  'writing-guided': 'Writing · with guide',
+  'writing-unguided': 'Writing · no guide',
+  'char-only': 'Character only',
+  'mastered': 'Mastered',
+};
+
+function getStageButtons(status: WordStatus): { back?: string; forward?: string } {
+  switch (status) {
+    case 'new':
+    case 'seen':
+      return { forward: 'I know this word' };
+    case 'learned':
+      return { back: 'Still learning', forward: 'Start writing practice →' };
+    case 'writing-guided':
+      return { back: '← Back', forward: 'Next: no guide →' };
+    case 'writing-unguided':
+      return { back: '← Back', forward: 'Next: character only →' };
+    case 'char-only':
+      return { back: '← Back', forward: 'Mark as mastered →' };
+    case 'mastered':
+      return { back: '← Back to character stage' };
+  }
+}
+
 export default function WordModal({ word, onClose }: WordModalProps) {
-  const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
+  const {
+    markSeen,
+    getWordStatus,
+    advanceStage,
+    retreatStage,
+  } = useWordStore();
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
   const { getStoryById } = useUserStories();
 
-  const status = word && word.chinese ? getWordStatus(word.chinese) : 'new';
-  const isLearned = status === 'learned';
+  const status: WordStatus = word && word.chinese ? getWordStatus(word.chinese) : 'new';
+  const { back, forward } = getStageButtons(status);
 
   const [showSentences, setShowSentences] = useState(false);
   const [sentenceRefs, setSentenceRefs] = useState<SentenceRef[]>([]);
@@ -38,14 +72,13 @@ export default function WordModal({ word, onClose }: WordModalProps) {
       Speech.stop();
       Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
     }
-    // Reset expansion when word changes
     setShowSentences(false);
     setSentenceRefs([]);
   }, [word, markSeen, settings.ttsVoiceIdentifier]);
 
   useEffect(() => {
     if (!showSentences || !word || !word.chinese) return;
-    if (sentenceRefs.length > 0) return; // already loaded
+    if (sentenceRefs.length > 0) return;
 
     let cancelled = false;
 
@@ -81,6 +114,20 @@ export default function WordModal({ word, onClose }: WordModalProps) {
     return () => { cancelled = true; };
   }, [showSentences, word, lookupWords, sentenceRefs.length, getStoryById]);
 
+  const handleBack = () => {
+    if (!word) return;
+    retreatStage(word.chinese);
+  };
+
+  const handleForward = () => {
+    if (!word) return;
+    advanceStage(word.chinese);
+    // For seen → learned, close the modal (matches prior UX).
+    if (status === 'seen' || status === 'new') {
+      onClose();
+    }
+  };
+
   return (
     <Modal
       visible={word !== null}
@@ -107,26 +154,29 @@ export default function WordModal({ word, onClose }: WordModalProps) {
 
               <TtsButton text={word.chinese} size={28} />
 
-              <Pressable
-                onPress={() => {
-                  if (isLearned) {
-                    unmarkLearned(word.chinese);
-                  } else {
-                    markLearned(word.chinese);
-                    onClose();
-                  }
-                }}
-                style={({ pressed }) => [
-                  isLearned ? styles.stillLearningButton : styles.learnedButton,
-                  pressed && styles.pressed,
-                ]}
-              >
-                <Text style={isLearned ? styles.stillLearningButtonText : styles.learnedButtonText}>
-                  {isLearned ? 'Still learning' : 'I know this word'}
-                </Text>
-              </Pressable>
+              <View style={styles.stageBadge}>
+                <Text style={styles.stageBadgeText}>Stage: {STAGE_LABEL[status]}</Text>
+              </View>
 
-              {/* Expandable sentences section */}
+              <View style={styles.stageButtonRow}>
+                {back && (
+                  <Pressable
+                    onPress={handleBack}
+                    style={({ pressed }) => [styles.stageButtonSecondary, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.stageButtonSecondaryText} numberOfLines={2}>{back}</Text>
+                  </Pressable>
+                )}
+                {forward && (
+                  <Pressable
+                    onPress={handleForward}
+                    style={({ pressed }) => [styles.stageButtonPrimary, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.stageButtonPrimaryText} numberOfLines={2}>{forward}</Text>
+                  </Pressable>
+                )}
+              </View>
+
               <Pressable
                 onPress={() => setShowSentences((prev) => !prev)}
                 style={({ pressed }) => [styles.sentencesToggle, pressed && styles.pressed]}
@@ -235,34 +285,58 @@ const styles = StyleSheet.create({
     color: Colors.text,
     textAlign: 'center',
   },
-  learnedButton: {
+  stageBadge: {
+    backgroundColor: Colors.translationBg,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    marginTop: 4,
+  },
+  stageBadgeText: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+    fontWeight: '600',
+  },
+  stageButtonRow: {
+    flexDirection: 'row',
+    gap: 8,
+    width: '100%',
+    marginTop: 4,
+  },
+  stageButtonPrimary: {
+    flex: 1,
     backgroundColor: Colors.primary,
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 12,
     borderRadius: 8,
-    marginTop: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  stillLearningButton: {
+  stageButtonSecondary: {
+    flex: 1,
     backgroundColor: Colors.translationBg,
     borderWidth: 1,
     borderColor: Colors.border,
     paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingHorizontal: 12,
     borderRadius: 8,
-    marginTop: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stageButtonPrimaryText: {
+    color: Colors.textLight,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  stageButtonSecondaryText: {
+    color: Colors.text,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   pressed: {
     opacity: 0.6,
-  },
-  learnedButtonText: {
-    color: Colors.textLight,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  stillLearningButtonText: {
-    color: Colors.text,
-    fontSize: 16,
-    fontWeight: '600',
   },
   sentencesToggle: {
     flexDirection: 'row',

@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { WordStatus } from '@/types/words';
+import { AdvancedStage, WordStatus, nextStage, prevStage } from '@/types/words';
 import { runChineseKeyMigration } from '@/hooks/migrations';
 
 const SEEN_KEY = '@zhongguo/seenWords';
 const LEARNED_KEY = '@zhongguo/learnedWords';
+const STAGES_KEY = '@zhongguo/wordStages';
 const DAILY_PROGRESS_KEY = '@zhongguo/dailyProgress';
 
 function getTodayKey(): string {
@@ -21,10 +22,14 @@ interface WordStoreContextValue {
   markSeen: (chinese: string) => void;
   markLearned: (chinese: string) => void;
   unmarkLearned: (chinese: string) => void;
+  setAdvancedStage: (chinese: string, stage: AdvancedStage | null) => void;
+  advanceStage: (chinese: string) => void;
+  retreatStage: (chinese: string) => void;
   learnedCount: number;
   seenCount: number;
   seenWordsSet: ReadonlySet<string>;
   learnedWordsSet: ReadonlySet<string>;
+  advancedStagesMap: ReadonlyMap<string, AdvancedStage>;
   dailyProgress: DailyProgress;
   isLoaded: boolean;
 }
@@ -34,6 +39,7 @@ const WordStoreContext = createContext<WordStoreContextValue | null>(null);
 export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   const [seenWords, setSeenWords] = useState<Set<string>>(new Set());
   const [learnedWords, setLearnedWords] = useState<Set<string>>(new Set());
+  const [advancedStages, setAdvancedStages] = useState<Map<string, AdvancedStage>>(new Map());
   const [dailyProgress, setDailyProgress] = useState<DailyProgress>({});
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -41,9 +47,10 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     async function load() {
       try {
         await runChineseKeyMigration();
-        const [seenJson, learnedJson, dailyJson] = await Promise.all([
+        const [seenJson, learnedJson, stagesJson, dailyJson] = await Promise.all([
           AsyncStorage.getItem(SEEN_KEY),
           AsyncStorage.getItem(LEARNED_KEY),
+          AsyncStorage.getItem(STAGES_KEY),
           AsyncStorage.getItem(DAILY_PROGRESS_KEY),
         ]);
         if (seenJson) {
@@ -51,6 +58,10 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         }
         if (learnedJson) {
           setLearnedWords(new Set(JSON.parse(learnedJson) as string[]));
+        }
+        if (stagesJson) {
+          const obj = JSON.parse(stagesJson) as Record<string, AdvancedStage>;
+          setAdvancedStages(new Map(Object.entries(obj)));
         }
         if (dailyJson) {
           setDailyProgress(JSON.parse(dailyJson) as DailyProgress);
@@ -66,11 +77,13 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
 
   const getWordStatus = useCallback(
     (chinese: string): WordStatus => {
+      const adv = advancedStages.get(chinese);
+      if (adv) return adv;
       if (learnedWords.has(chinese)) return 'learned';
       if (seenWords.has(chinese)) return 'seen';
       return 'new';
     },
-    [learnedWords, seenWords],
+    [advancedStages, learnedWords, seenWords],
   );
 
   const markSeen = useCallback(
@@ -103,6 +116,14 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
+  const persistStages = useCallback((map: Map<string, AdvancedStage>) => {
+    const obj: Record<string, AdvancedStage> = {};
+    for (const [k, v] of map) obj[k] = v;
+    AsyncStorage.setItem(STAGES_KEY, JSON.stringify(obj)).catch((e) =>
+      console.error('Failed to persist word stages', e),
+    );
+  }, []);
+
   const markLearned = useCallback(
     (chinese: string) => {
       if (!chinese) return;
@@ -116,7 +137,6 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         persistDailyProgress(next.size);
         return next;
       });
-      // Also mark as seen
       setSeenWords((prev) => {
         if (prev.has(chinese)) return prev;
         const next = new Set(prev);
@@ -143,8 +163,95 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         persistDailyProgress(next.size);
         return next;
       });
+      setAdvancedStages((prev) => {
+        if (!prev.has(chinese)) return prev;
+        const next = new Map(prev);
+        next.delete(chinese);
+        persistStages(next);
+        return next;
+      });
     },
-    [persistDailyProgress],
+    [persistDailyProgress, persistStages],
+  );
+
+  const setAdvancedStage = useCallback(
+    (chinese: string, stage: AdvancedStage | null) => {
+      if (!chinese) return;
+      setAdvancedStages((prev) => {
+        const currentlyHas = prev.has(chinese);
+        if (stage === null && !currentlyHas) return prev;
+        if (stage !== null && prev.get(chinese) === stage) return prev;
+        const next = new Map(prev);
+        if (stage === null) {
+          next.delete(chinese);
+        } else {
+          next.set(chinese, stage);
+        }
+        persistStages(next);
+        return next;
+      });
+      if (stage !== null) {
+        // Ensure learned/seen invariants.
+        setLearnedWords((prev) => {
+          if (prev.has(chinese)) return prev;
+          const next = new Set(prev);
+          next.add(chinese);
+          AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
+            (e) => console.error('Failed to persist learned words', e),
+          );
+          persistDailyProgress(next.size);
+          return next;
+        });
+        setSeenWords((prev) => {
+          if (prev.has(chinese)) return prev;
+          const next = new Set(prev);
+          next.add(chinese);
+          AsyncStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(next))).catch(
+            (e) => console.error('Failed to persist seen words', e),
+          );
+          return next;
+        });
+      }
+    },
+    [persistDailyProgress, persistStages],
+  );
+
+  const advanceStage = useCallback(
+    (chinese: string) => {
+      if (!chinese) return;
+      const current = getWordStatus(chinese);
+      const next = nextStage(current);
+      if (!next) return;
+      if (next === 'seen') {
+        markSeen(chinese);
+      } else if (next === 'learned') {
+        markLearned(chinese);
+      } else {
+        setAdvancedStage(chinese, next as AdvancedStage);
+      }
+    },
+    [getWordStatus, markSeen, markLearned, setAdvancedStage],
+  );
+
+  const retreatStage = useCallback(
+    (chinese: string) => {
+      if (!chinese) return;
+      const current = getWordStatus(chinese);
+      const prev = prevStage(current);
+      if (!prev) return;
+      if (prev === 'new') {
+        // Not currently reachable from regress UI, but keep symmetric.
+        return;
+      }
+      if (prev === 'seen') {
+        unmarkLearned(chinese);
+      } else if (prev === 'learned') {
+        setAdvancedStage(chinese, null);
+      } else {
+        setAdvancedStage(chinese, prev as AdvancedStage);
+      }
+    },
+    [getWordStatus, unmarkLearned, setAdvancedStage],
   );
 
   const value: WordStoreContextValue = {
@@ -152,10 +259,14 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     markSeen,
     markLearned,
     unmarkLearned,
+    setAdvancedStage,
+    advanceStage,
+    retreatStage,
     learnedCount: learnedWords.size,
     seenCount: seenWords.size,
     seenWordsSet: seenWords,
     learnedWordsSet: learnedWords,
+    advancedStagesMap: advancedStages,
     dailyProgress,
     isLoaded,
   };

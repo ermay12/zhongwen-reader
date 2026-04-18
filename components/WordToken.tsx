@@ -17,13 +17,17 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
   const isPunctuation = word.normalizedPinyin === '' || !word.chinese;
   const status = isPunctuation ? 'learned' : getWordStatus(word.chinese);
 
+  const showChineseInstead = status === 'char-only' || status === 'mastered';
+
   const backgroundStyle = isPunctuation
     ? {}
     : status === 'new'
       ? { backgroundColor: Colors.wordNew, borderRadius: 6 }
       : status === 'seen'
         ? { backgroundColor: Colors.wordSeen, borderRadius: 6 }
-        : {};
+        : status === 'char-only'
+          ? { backgroundColor: Colors.wordSeen, borderRadius: 6 }
+          : {};
 
   const textColor = isPunctuation
     ? Colors.text
@@ -31,7 +35,11 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
       ? Colors.wordNewText
       : status === 'seen'
         ? (isFamiliar ? Colors.wordFamiliarText : Colors.wordSeenText)
-        : Colors.text;
+        : status === 'writing-guided' || status === 'writing-unguided'
+          ? Colors.wordWritingText
+          : status === 'char-only'
+            ? Colors.wordSeenText
+            : Colors.text;
 
   const handlePress = () => {
     if (!isPunctuation) {
@@ -39,13 +47,15 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
     }
   };
 
+  const displayText = showChineseInstead ? word.chinese : word.displayPinyin;
+
   return (
     <Pressable
       onPress={handlePress}
       style={[styles.token, backgroundStyle]}
     >
       <Text style={[styles.text, { color: textColor, fontSize: settings.sentenceFontSize }]}>
-        {word.displayPinyin}
+        {displayText}
       </Text>
     </Pressable>
   );
