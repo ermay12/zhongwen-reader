@@ -4,18 +4,22 @@ import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { useWordStore } from '@/hooks/useWordStore';
 import { Word } from '@/types/story';
+import { WordStatus } from '@/types/words';
 
 interface WordTokenProps {
   word: Word;
   onPress: (word: Word) => void;
   isFamiliar?: boolean;
+  /** If true, treat a 'writing'-stage word as already practiced this session (black, no gating). */
+  isPracticed?: boolean;
 }
 
-export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps) {
+export default function WordToken({ word, onPress, isFamiliar, isPracticed }: WordTokenProps) {
   const { settings } = useSettings();
   const { getWordStatus } = useWordStore();
   const isPunctuation = word.normalizedPinyin === '' || !word.chinese;
-  const status = isPunctuation ? 'learned' : getWordStatus(word.chinese);
+  const rawStatus: WordStatus = isPunctuation ? 'learned' : getWordStatus(word.chinese);
+  const status: WordStatus = rawStatus === 'writing' && isPracticed ? 'learned' : rawStatus;
 
   const showChineseInstead = status === 'char-only' || status === 'mastered';
 
@@ -35,7 +39,7 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
       ? Colors.wordNewText
       : status === 'seen'
         ? (isFamiliar ? Colors.wordFamiliarText : Colors.wordSeenText)
-        : status === 'writing-guided' || status === 'writing-unguided'
+        : status === 'writing'
           ? Colors.wordWritingText
           : status === 'char-only'
             ? Colors.wordSeenText

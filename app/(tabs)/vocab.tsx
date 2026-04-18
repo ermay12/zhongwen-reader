@@ -1,16 +1,17 @@
-import TtsButton from '@/components/TtsButton';
+import CharacterWritingModal from '@/components/CharacterWritingModal';
+import WordModal, { STAGE_LABEL } from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
-import { Sentence } from '@/types/story';
+import { Word } from '@/types/story';
+import { WordStatus } from '@/types/words';
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Modal,
   Pressable,
   StyleSheet,
   Text,
@@ -18,17 +19,12 @@ import {
   View,
 } from 'react-native';
 
-interface SentenceRef {
-  sentence: Sentence;
-  storyTitle: string;
-}
-
 interface VocabEntry {
   chinese: string;
   displayPinyin: string;
+  normalizedPinyin: string;
   english: string;
   frequency: number;
-  sentences: SentenceRef[];
 }
 
 type FilterMode = 'learning' | 'learned';
@@ -38,7 +34,7 @@ function stripAccents(str: string): string {
 }
 
 export default function VocabScreen() {
-  const { seenWordsSet, learnedWordsSet, markLearned, unmarkLearned, isLoaded: wordsLoaded } = useWordStore();
+  const { seenWordsSet, learnedWordsSet, getWordStatus, isLoaded: wordsLoaded } = useWordStore();
   const { isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
   const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
@@ -49,9 +45,9 @@ export default function VocabScreen() {
     learned: [],
   });
   const [isVocabLoading, setIsVocabLoading] = useState(true);
-  const [expandedWord, setExpandedWord] = useState<string | null>(null);
-  const [confirmWord, setConfirmWord] = useState<VocabEntry | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedWord, setSelectedWord] = useState<Word | null>(null);
+  const [writingWord, setWritingWord] = useState<Word | null>(null);
 
   const vocabList = vocabByMode[filterMode];
 
@@ -88,8 +84,6 @@ export default function VocabScreen() {
       const dictEntries = await lookupWords(allKeys);
       if (cancelled) return;
 
-      // Dictionary is populated only for sentences the user has actually viewed
-      // (via indexSentence on page mount/change), so every indexed occurrence counts.
       const buildEntries = (keys: string[]): VocabEntry[] => {
         const entries: VocabEntry[] = [];
         for (const chinese of keys) {
@@ -97,8 +91,8 @@ export default function VocabScreen() {
           if (!dictEntry) continue;
 
           let frequency = 0;
-          const sentenceRefs: SentenceRef[] = [];
           let displayPinyin = '';
+          let normalizedPinyin = '';
           let english = '';
 
           for (const [storyId, indices] of Object.entries(dictEntry)) {
@@ -109,13 +103,11 @@ export default function VocabScreen() {
               const sentence = story.sentences[si];
               if (!sentence) continue;
               frequency++;
-              if (sentenceRefs.length < 10) {
-                sentenceRefs.push({ sentence, storyTitle: story.title });
-              }
               if (!displayPinyin) {
                 const wordObj = sentence.words.find((w) => w.chinese === chinese);
                 if (wordObj) {
                   displayPinyin = wordObj.displayPinyin;
+                  normalizedPinyin = wordObj.normalizedPinyin;
                   english = wordObj.english;
                 }
               }
@@ -123,7 +115,7 @@ export default function VocabScreen() {
           }
 
           if (frequency > 0) {
-            entries.push({ chinese, displayPinyin, english, frequency, sentences: sentenceRefs });
+            entries.push({ chinese, displayPinyin, normalizedPinyin, english, frequency });
           }
         }
         entries.sort((a, b) => b.frequency - a.frequency);
@@ -154,6 +146,34 @@ export default function VocabScreen() {
     getStoryById,
   ]);
 
+  const handleWordPress = useCallback((entry: VocabEntry) => {
+    const word: Word = {
+      chinese: entry.chinese,
+      displayPinyin: entry.displayPinyin,
+      normalizedPinyin: entry.normalizedPinyin,
+      english: entry.english,
+    };
+    setSelectedWord(word);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedWord(null);
+  }, []);
+
+  const handleCloseWriting = useCallback(() => {
+    setWritingWord(null);
+  }, []);
+
+  const handleWritingSubmit = useCallback((w: Word) => {
+    setWritingWord(null);
+    setSelectedWord(w);
+  }, []);
+
+  const handleStartWritingPractice = useCallback((w: Word) => {
+    setSelectedWord(null);
+    setWritingWord(w);
+  }, []);
+
   if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded || isVocabLoading) {
     return (
       <View style={styles.loading}>
@@ -162,114 +182,27 @@ export default function VocabScreen() {
     );
   }
 
-  const toggleExpand = (chinese: string) => {
-    setExpandedWord((prev) => (prev === chinese ? null : chinese));
-  };
-
-  const renderSentence = (
-    sentenceRef: SentenceRef,
-    targetChinese: string,
-    index: number,
-    total: number,
-  ) => {
-    const { sentence, storyTitle } = sentenceRef;
-
-    return (
-      <View
-        key={`${storyTitle}-${sentence.chineseText}-${index}`}
-        style={[
-          styles.sentenceContainer,
-          index < total - 1 && styles.sentenceDivider,
-        ]}
-      >
-        <View style={styles.sentencePinyinRow}>
-          <Text style={styles.sentencePinyin}>
-            {sentence.words.map((w, i) => {
-              const isTarget = w.chinese === targetChinese;
-              if (isTarget) {
-                return (
-                  <Text key={i} style={styles.highlightedPinyin}>
-                    {w.displayPinyin}
-                  </Text>
-                );
-              }
-              return <Text key={i}>{w.displayPinyin}</Text>;
-            })}
-          </Text>
-          <TtsButton text={sentence.chineseText} size={18} />
-        </View>
-        <Text style={styles.sentenceTranslation}>
-          {sentence.englishTranslation}
-        </Text>
-        <Text style={styles.storyTitleLabel}>{storyTitle}</Text>
-      </View>
-    );
-  };
-
   const renderItem = ({ item }: { item: VocabEntry }) => {
-    const isExpanded = expandedWord === item.chinese;
-    const isLearnedEntry = filterMode === 'learned';
-
+    const status: WordStatus = getWordStatus(item.chinese);
     return (
-      <View style={styles.card}>
-        <Pressable
-          onPress={() => toggleExpand(item.chinese)}
-          style={({ pressed }) => [
-            styles.cardHeader,
-            pressed && styles.cardPressed,
-          ]}
-        >
-          <View style={styles.wordInfoRow}>
-            <Text style={styles.chinese}>{item.chinese}</Text>
-            <View style={styles.pinyinEnglishColumn}>
-              <Text style={styles.pinyin}>{item.displayPinyin.trim()}</Text>
-              <Text style={styles.english} numberOfLines={1}>
-                {item.english}
-              </Text>
-            </View>
-            <View style={styles.cardActions}>
-              <TtsButton text={item.chinese} size={20} />
-              <View style={styles.frequencyBadge}>
-                <Text style={styles.frequencyText}>x{item.frequency}</Text>
-              </View>
-              <Pressable
-                onPress={(e) => {
-                  e.stopPropagation();
-                  if (isLearnedEntry) {
-                    unmarkLearned(item.chinese);
-                  } else {
-                    setConfirmWord(item);
-                  }
-                }}
-                style={({ pressed }) => [
-                  styles.learnedIconButton,
-                  pressed && styles.pressed,
-                ]}
-                accessibilityLabel={isLearnedEntry ? 'Mark as still learning' : 'Mark as learned'}
-              >
-                <Ionicons
-                  name={isLearnedEntry ? 'refresh-outline' : 'checkmark-circle-outline'}
-                  size={22}
-                  color={Colors.primary}
-                />
-              </Pressable>
-              <Ionicons
-                name={isExpanded ? 'chevron-up' : 'chevron-down'}
-                size={18}
-                color={Colors.textSecondary}
-              />
-            </View>
+      <Pressable
+        onPress={() => handleWordPress(item)}
+        style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      >
+        <Text style={styles.chinese}>{item.chinese}</Text>
+        <View style={styles.pinyinEnglishColumn}>
+          <Text style={styles.pinyin}>{item.displayPinyin.trim()}</Text>
+          <Text style={styles.english} numberOfLines={1}>
+            {item.english}
+          </Text>
+        </View>
+        <View style={styles.trailingColumn}>
+          <Text style={styles.frequencyText}>×{item.frequency}</Text>
+          <View style={styles.stageBadge}>
+            <Text style={styles.stageBadgeText}>{STAGE_LABEL[status]}</Text>
           </View>
-        </Pressable>
-
-        {isExpanded && (
-          <View style={styles.sentencesSection}>
-            {item.sentences.map((ref, i) =>
-              renderSentence(ref, item.chinese, i, item.sentences.length),
-            )}
-          </View>
-        )}
-      </View>
+        </View>
+      </Pressable>
     );
   };
 
@@ -352,42 +285,16 @@ export default function VocabScreen() {
         contentContainerStyle={styles.listContent}
       />
 
-      {/* Confirmation modal for marking a word as learned */}
-      <Modal
-        visible={confirmWord !== null}
-        transparent
-        animationType="none"
-        onRequestClose={() => setConfirmWord(null)}
-      >
-        <Pressable style={styles.modalBackdrop} onPress={() => setConfirmWord(null)}>
-          <Pressable style={styles.modalCard} onPress={() => { }}>
-            {confirmWord && (
-              <>
-                <Text style={styles.modalChinese}>{confirmWord.chinese}</Text>
-                <Text style={styles.modalPinyin}>{confirmWord.displayPinyin.trim()}</Text>
-                <Text style={styles.modalMessage}>Mark this word as learned?</Text>
-                <View style={styles.modalButtons}>
-                  <Pressable
-                    onPress={() => setConfirmWord(null)}
-                    style={({ pressed }) => [styles.modalCancelButton, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.modalCancelText}>Cancel</Text>
-                  </Pressable>
-                  <Pressable
-                    onPress={() => {
-                      markLearned(confirmWord.chinese);
-                      setConfirmWord(null);
-                    }}
-                    style={({ pressed }) => [styles.modalConfirmButton, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.modalConfirmText}>I know this word</Text>
-                  </Pressable>
-                </View>
-              </>
-            )}
-          </Pressable>
-        </Pressable>
-      </Modal>
+      <WordModal
+        word={selectedWord}
+        onClose={handleCloseModal}
+        onStartWritingPractice={handleStartWritingPractice}
+      />
+      <CharacterWritingModal
+        word={writingWord}
+        onClose={handleCloseWriting}
+        onSubmit={handleWritingSubmit}
+      />
     </View>
   );
 }
@@ -471,23 +378,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
   },
   card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
     backgroundColor: Colors.surface,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
     marginBottom: 10,
-    overflow: 'hidden',
-  },
-  cardHeader: {
     padding: 14,
   },
   cardPressed: {
     backgroundColor: Colors.translationBg,
-  },
-  wordInfoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
   },
   chinese: {
     fontSize: 28,
@@ -507,135 +409,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textSecondary,
   },
-  cardActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  frequencyText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: Colors.textSecondary,
   },
-  frequencyBadge: {
-    backgroundColor: Colors.wordSeen,
+  trailingColumn: {
+    alignItems: 'flex-end',
+    gap: 4,
+  },
+  stageBadge: {
+    backgroundColor: Colors.translationBg,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  frequencyText: {
-    fontSize: 13,
+  stageBadgeText: {
+    fontSize: 11,
     fontWeight: '600',
-    color: Colors.wordSeenText,
-  },
-  sentencesSection: {
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    paddingHorizontal: 14,
-    paddingTop: 10,
-    paddingBottom: 6,
-  },
-  sentenceContainer: {
-    paddingBottom: 10,
-    marginBottom: 10,
-  },
-  sentenceDivider: {
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: Colors.border,
-  },
-  sentencePinyinRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 4,
-  },
-  sentencePinyin: {
-    flex: 1,
-    fontSize: 15,
-    color: Colors.text,
-    lineHeight: 22,
-  },
-  highlightedPinyin: {
-    fontWeight: '700',
-    backgroundColor: Colors.wordSeen,
-    borderRadius: 3,
-  },
-  sentenceTranslation: {
-    fontSize: 14,
     color: Colors.textSecondary,
-    fontStyle: 'italic',
-    marginBottom: 4,
-  },
-  storyTitleLabel: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    opacity: 0.7,
-  },
-  learnedIconButton: {
-    padding: 2,
   },
   pressed: {
     opacity: 0.6,
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalCard: {
-    backgroundColor: Colors.surface,
-    borderRadius: 16,
-    padding: 24,
-    width: '80%',
-    maxWidth: 300,
-    alignItems: 'center',
-    gap: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  modalChinese: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: Colors.text,
-  },
-  modalPinyin: {
-    fontSize: 18,
-    color: Colors.textSecondary,
-  },
-  modalMessage: {
-    fontSize: 16,
-    color: Colors.text,
-    marginTop: 8,
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: 16,
-    width: '100%',
-  },
-  modalCancelButton: {
-    flex: 1,
-    backgroundColor: Colors.translationBg,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  modalCancelText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: Colors.text,
-  },
-  modalConfirmButton: {
-    flex: 1,
-    backgroundColor: Colors.primary,
-    paddingVertical: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  modalConfirmText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: Colors.textLight,
   },
 });

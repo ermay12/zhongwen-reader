@@ -19,14 +19,15 @@ interface SentenceRef {
 interface WordModalProps {
   word: Word | null;
   onClose: () => void;
+  /** Called when the user transitions a word into the 'writing' stage from the modal. */
+  onStartWritingPractice?: (word: Word) => void;
 }
 
-const STAGE_LABEL: Record<WordStatus, string> = {
+export const STAGE_LABEL: Record<WordStatus, string> = {
   'new': 'New',
   'seen': 'Learning',
   'learned': 'Learned',
-  'writing-guided': 'Writing · with guide',
-  'writing-unguided': 'Writing · no guide',
+  'writing': 'Writing practice',
   'char-only': 'Character only',
   'mastered': 'Mastered',
 };
@@ -38,9 +39,7 @@ function getStageButtons(status: WordStatus): { back?: string; forward?: string 
       return { forward: 'I know this word' };
     case 'learned':
       return { back: 'Still learning', forward: 'Start writing practice →' };
-    case 'writing-guided':
-      return { back: '← Back', forward: 'Next: no guide →' };
-    case 'writing-unguided':
+    case 'writing':
       return { back: '← Back', forward: 'Next: character only →' };
     case 'char-only':
       return { back: '← Back', forward: 'Mark as mastered →' };
@@ -49,7 +48,7 @@ function getStageButtons(status: WordStatus): { back?: string; forward?: string 
   }
 }
 
-export default function WordModal({ word, onClose }: WordModalProps) {
+export default function WordModal({ word, onClose, onStartWritingPractice }: WordModalProps) {
   const {
     markSeen,
     getWordStatus,
@@ -121,8 +120,14 @@ export default function WordModal({ word, onClose }: WordModalProps) {
 
   const handleForward = () => {
     if (!word) return;
+    if (status === 'learned' && onStartWritingPractice) {
+      // Advance to 'writing' and jump straight into the writing test.
+      advanceStage(word.chinese);
+      onClose();
+      onStartWritingPractice(word);
+      return;
+    }
     advanceStage(word.chinese);
-    // For seen → learned, close the modal (matches prior UX).
     if (status === 'seen' || status === 'new') {
       onClose();
     }

@@ -2,8 +2,7 @@ export type WordStatus =
   | 'new'
   | 'seen'
   | 'learned'
-  | 'writing-guided'
-  | 'writing-unguided'
+  | 'writing'
   | 'char-only'
   | 'mastered';
 
@@ -13,8 +12,7 @@ export const STAGE_ORDER: WordStatus[] = [
   'new',
   'seen',
   'learned',
-  'writing-guided',
-  'writing-unguided',
+  'writing',
   'char-only',
   'mastered',
 ];

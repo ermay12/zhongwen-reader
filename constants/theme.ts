@@ -12,7 +12,7 @@ export const Colors = {
   wordNewText: '#FFFFFF',
   wordSeenText: '#1A1A1A',
   wordFamiliarText: '#2E7D32',
-  wordWritingText: '#2E7D32',
+  wordWritingText: '#D32F2F',
   translationBg: '#F0EDE5',
   accent: '#E74C3C',
 };

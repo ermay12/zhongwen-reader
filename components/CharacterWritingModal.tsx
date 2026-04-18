@@ -15,11 +15,10 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface CharacterWritingModalProps {
   word: Word | null;
-  /** 'guided' shows gif by default; 'unguided' hides it behind a reveal button. */
-  mode: 'guided' | 'unguided' | null;
   onClose: () => void;
   onSubmit: (word: Word) => void;
 }
@@ -37,17 +36,18 @@ function gifUrl(codepoint: number): string {
   return `https://www.strokeorder.com/assets/bishun/animation/${codepoint}.gif`;
 }
 
-export default function CharacterWritingModal({ word, mode, onClose, onSubmit }: CharacterWritingModalProps) {
+export default function CharacterWritingModal({ word, onClose, onSubmit }: CharacterWritingModalProps) {
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [input, setInput] = useState('');
   const [revealed, setRevealed] = useState(false);
   const [gifIndex, setGifIndex] = useState(0);
+  const [keyboardVisible, setKeyboardVisible] = useState(false);
   const flatListRef = useRef<FlatList<number>>(null);
+  const inputRef = useRef<TextInput>(null);
 
   const codepoints = useMemo(() => (word ? getCodepoints(word.chinese) : []), [word]);
-  const visible = word !== null && mode !== null;
-  const showGifByDefault = mode === 'guided';
-  const gifVisible = showGifByDefault || revealed;
+  const visible = word !== null;
 
   useEffect(() => {
     if (visible) {
@@ -57,12 +57,30 @@ export default function CharacterWritingModal({ word, mode, onClose, onSubmit }:
     }
   }, [visible, word]);
 
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
+
   if (!visible || !word) return null;
 
   const isMatch = input.trim() === word.chinese;
-  const gifSize = Math.min(width - 96, 240);
+  // Shrink the gif while the keyboard is up so it plus the input fits above it.
+  const gifSize = keyboardVisible
+    ? Math.min(width - 140, 140)
+    : Math.min(width - 96, 240);
+
+  const handleClose = () => {
+    Keyboard.dismiss();
+    onClose();
+  };
 
   const handleSubmit = () => {
+    if (!isMatch) return;
     Keyboard.dismiss();
     onSubmit(word);
   };
@@ -72,21 +90,30 @@ export default function CharacterWritingModal({ word, mode, onClose, onSubmit }:
       visible
       transparent
       animationType="fade"
-      onRequestClose={onClose}
+      onRequestClose={handleClose}
     >
-      <View style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <View style={styles.card}>
-          <Pressable style={styles.closeButton} onPress={onClose}>
+      <View
+        style={[
+          styles.backdrop,
+          keyboardVisible && { justifyContent: 'flex-start', paddingTop: insets.top + 20 },
+        ]}
+      >
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+        <View style={[styles.card, keyboardVisible && styles.cardCompact]}>
+          <Pressable style={styles.closeButton} onPress={handleClose}>
             <Ionicons name="close" size={24} color={Colors.textSecondary} />
           </Pressable>
 
-          <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
-          <Text style={styles.english}>{word.english}</Text>
-          <TtsButton text={word.chinese} size={24} />
+          {!revealed && (
+            <>
+              <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
+              <Text style={styles.english}>{word.english}</Text>
+              <TtsButton text={word.chinese} size={24} />
+            </>
+          )}
 
-          <View style={[styles.gifContainer, { height: gifSize + 32 }]}>
-            {gifVisible ? (
+          <View style={[styles.gifContainer, revealed ? { height: gifSize + (codepoints.length > 1 ? 20 : 0) } : styles.revealContainerCollapsed]}>
+            {revealed ? (
               <>
                 <FlatList
                   ref={flatListRef}
@@ -128,7 +155,11 @@ export default function CharacterWritingModal({ word, mode, onClose, onSubmit }:
               </>
             ) : (
               <Pressable
-                onPress={() => setRevealed(true)}
+                onPress={() => {
+                  setRevealed(true);
+                  // Re-focus the input so the keyboard stays up, but after the layout shifts.
+                  setTimeout(() => inputRef.current?.focus(), 50);
+                }}
                 style={({ pressed }) => [styles.revealButton, pressed && styles.pressed]}
               >
                 <Ionicons name="eye-outline" size={18} color={Colors.primary} />
@@ -138,6 +169,7 @@ export default function CharacterWritingModal({ word, mode, onClose, onSubmit }:
           </View>
 
           <TextInput
+            ref={inputRef}
             value={input}
             onChangeText={setInput}
             placeholder="Write the character"
@@ -149,11 +181,11 @@ export default function CharacterWritingModal({ word, mode, onClose, onSubmit }:
 
           <Pressable
             onPress={handleSubmit}
-            disabled={input.length === 0}
+            disabled={!isMatch}
             style={({ pressed }) => [
               styles.submitButton,
-              input.length === 0 && styles.submitButtonDisabled,
-              pressed && styles.pressed,
+              !isMatch && styles.submitButtonDisabled,
+              pressed && isMatch && styles.pressed,
             ]}
           >
             <Text style={styles.submitButtonText}>
@@ -187,6 +219,11 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 8,
   },
+  cardCompact: {
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    gap: 8,
+  },
   closeButton: {
     position: 'absolute',
     top: 12,
@@ -206,9 +243,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   gifContainer: {
-    marginTop: 8,
+    marginTop: 4,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  revealContainerCollapsed: {
+    marginTop: 4,
   },
   dots: {
     flexDirection: 'row',
@@ -246,8 +286,8 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 8,
     paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 28,
+    paddingVertical: 10,
+    fontSize: 26,
     color: Colors.text,
     textAlign: 'center',
     backgroundColor: Colors.background,
@@ -258,10 +298,10 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     backgroundColor: Colors.primary,
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 24,
     borderRadius: 8,
-    marginTop: 4,
+    marginTop: 2,
     minWidth: 160,
     alignItems: 'center',
   },

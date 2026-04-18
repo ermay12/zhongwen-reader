@@ -60,8 +60,27 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
           setLearnedWords(new Set(JSON.parse(learnedJson) as string[]));
         }
         if (stagesJson) {
-          const obj = JSON.parse(stagesJson) as Record<string, AdvancedStage>;
-          setAdvancedStages(new Map(Object.entries(obj)));
+          const obj = JSON.parse(stagesJson) as Record<string, string>;
+          const map = new Map<string, AdvancedStage>();
+          let migrated = false;
+          for (const [k, v] of Object.entries(obj)) {
+            if (v === 'writing-guided' || v === 'writing-unguided') {
+              map.set(k, 'writing');
+              migrated = true;
+            } else if (v === 'writing' || v === 'char-only' || v === 'mastered') {
+              map.set(k, v as AdvancedStage);
+            } else {
+              migrated = true; // unknown legacy value dropped
+            }
+          }
+          setAdvancedStages(map);
+          if (migrated) {
+            const newObj: Record<string, AdvancedStage> = {};
+            for (const [k, val] of map) newObj[k] = val;
+            AsyncStorage.setItem(STAGES_KEY, JSON.stringify(newObj)).catch((e) =>
+              console.error('Failed to persist migrated word stages', e),
+            );
+          }
         }
         if (dailyJson) {
           setDailyProgress(JSON.parse(dailyJson) as DailyProgress);
