@@ -1,11 +1,13 @@
+import { strokeOrderSvgs } from '@/assets/svgs-still';
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
 import { Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
+import { Asset } from 'expo-asset';
+import * as FileSystem from 'expo-file-system/legacy';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
-  Image,
   Keyboard,
   Modal,
   Pressable,
@@ -16,6 +18,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SvgXml } from 'react-native-svg';
 
 interface CharacterWritingModalProps {
   word: Word | null;
@@ -32,8 +35,145 @@ function getCodepoints(s: string): number[] {
   return out;
 }
 
-function gifUrl(codepoint: number): string {
-  return `https://www.strokeorder.com/assets/bishun/animation/${codepoint}.gif`;
+const svgCache = new Map<number, string>();
+
+// react-native-svg doesn't apply CSS rules defined inside <style> blocks, so we
+// inline class-based fills as attributes and strip the <style> block. Also
+// converts inline `style="transform: …"` on text elements to the `transform`
+// attribute (with transform-origin baked in).
+function inlineSvgStyles(xml: string): string {
+  // Collect `.className { fill: #xxx; }` rules from <style>.
+  const classFill: Record<string, string> = {};
+  // Collect a `text { … }` rule's key/value pairs.
+  const textProps: Record<string, string> = {};
+  const styleBlock = xml.match(/<style[^>]*>([\s\S]*?)<\/style>/);
+  if (styleBlock) {
+    const css = styleBlock[1];
+    const classRe = /\.([\w-]+)\s*{\s*fill:\s*([^;}]+)\s*;?\s*}/g;
+    let m: RegExpExecArray | null;
+    while ((m = classRe.exec(css)) !== null) {
+      classFill[m[1]] = m[2].trim();
+    }
+    const textBlock = css.match(/text\s*{([^}]*)}/);
+    if (textBlock) {
+      for (const decl of textBlock[1].split(';')) {
+        const [k, v] = decl.split(':').map((s) => s?.trim());
+        if (k && v) textProps[k] = v;
+      }
+    }
+  }
+
+  // Strip all <style> blocks.
+  xml = xml.replace(/<style[^>]*>[\s\S]*?<\/style>/g, '');
+
+  // Replace `class="strokeN"` with `fill="#..."` on paths.
+  xml = xml.replace(/class="([^"]+)"/g, (full, cls: string) => {
+    const fill = classFill[cls];
+    return fill ? `fill="${fill}"` : '';
+  });
+
+  // Text elements: add fill/stroke/font from the `text { … }` CSS rule, and
+  // convert inline `style="transform-origin:Xpx Ypx; transform:scale(1,-1);"`
+  // into a transform attribute with the origin baked in.
+  xml = xml.replace(/<text([^>]*)>/g, (_full, attrs: string) => {
+    const styleMatch = attrs.match(/style="([^"]*)"/);
+    let newAttrs = attrs.replace(/style="[^"]*"/, '');
+    if (styleMatch) {
+      const style = styleMatch[1];
+      const originMatch = style.match(/transform-origin:\s*([\d.]+)px\s+([\d.]+)px/);
+      const transformMatch = style.match(/transform:\s*([^;]+)/);
+      if (transformMatch) {
+        const t = transformMatch[1].trim();
+        if (originMatch) {
+          const [, ox, oy] = originMatch;
+          newAttrs += ` transform="translate(${ox} ${oy}) ${t} translate(-${ox} -${oy})"`;
+        } else {
+          newAttrs += ` transform="${t}"`;
+        }
+      }
+    }
+    // Translate CSS font/fill/stroke into SVG attribute names.
+    const attrMap: Record<string, string> = {
+      'font-family': 'font-family',
+      'font-size': 'font-size',
+      'font-weight': 'font-weight',
+      fill: 'fill',
+      stroke: 'stroke',
+      'stroke-width': 'stroke-width',
+      'stroke-linecap': 'stroke-linecap',
+      'stroke-linejoin': 'stroke-linejoin',
+      'paint-order': 'paint-order',
+    };
+    const numericAttrs = new Set(['font-size', 'stroke-width']);
+    for (const [k, v] of Object.entries(textProps)) {
+      const svgAttr = attrMap[k];
+      if (!svgAttr) continue;
+      const re = new RegExp(`\\b${svgAttr}="`);
+      if (re.test(newAttrs)) continue;
+      const cleaned = numericAttrs.has(svgAttr) ? v.replace(/px$/, '') : v;
+      newAttrs += ` ${svgAttr}="${cleaned}"`;
+    }
+    return `<text${newAttrs}>`;
+  });
+
+  return xml;
+}
+
+function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }) {
+  const [xml, setXml] = useState<string | null>(() => svgCache.get(codepoint) ?? null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = svgCache.get(codepoint);
+    if (cached) {
+      setXml(cached);
+      setError(null);
+      return;
+    }
+    const source = strokeOrderSvgs[codepoint];
+    if (!source) {
+      setXml(null);
+      setError('missing');
+      return;
+    }
+    (async () => {
+      try {
+        const asset = Asset.fromModule(source);
+        await asset.downloadAsync();
+        const uri = asset.localUri ?? asset.uri;
+        if (!uri) throw new Error('no uri resolved');
+        const raw = uri.startsWith('file://')
+          ? await FileSystem.readAsStringAsync(uri)
+          : await (await fetch(uri)).text();
+        const text = inlineSvgStyles(raw);
+        if (cancelled) return;
+        svgCache.set(codepoint, text);
+        setXml(text);
+        setError(null);
+      } catch (e: any) {
+        if (cancelled) return;
+        console.warn('[StrokeOrderSvg] failed to load', codepoint, e?.message ?? e);
+        setError(e?.message ?? 'load failed');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [codepoint]);
+
+  if (!xml) {
+    return (
+      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: size * 0.6, color: Colors.text }}>
+          {String.fromCodePoint(codepoint)}
+        </Text>
+        {error && <Text style={{ fontSize: 10, color: Colors.textSecondary }}>{error}</Text>}
+      </View>
+    );
+  }
+
+  return <SvgXml xml={xml} width={size} height={size} />;
 }
 
 export default function CharacterWritingModal({ word, onClose, onSubmit }: CharacterWritingModalProps) {
@@ -134,11 +274,7 @@ export default function CharacterWritingModal({ word, onClose, onSubmit }: Chara
                   style={{ width: gifSize, height: gifSize }}
                   renderItem={({ item }) => (
                     <View style={{ width: gifSize, height: gifSize, alignItems: 'center', justifyContent: 'center' }}>
-                      <Image
-                        source={{ uri: gifUrl(item) }}
-                        style={{ width: gifSize, height: gifSize }}
-                        resizeMode="contain"
-                      />
+                      <StrokeOrderSvg codepoint={item} size={gifSize} />
                     </View>
                   )}
                 />
