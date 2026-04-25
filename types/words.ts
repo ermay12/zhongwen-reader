@@ -12,8 +12,8 @@ export const STAGE_ORDER: WordStatus[] = [
   'new',
   'seen',
   'learned',
-  'writing',
   'char-only',
+  'writing',
   'mastered',
 ];
 

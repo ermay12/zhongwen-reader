@@ -8,7 +8,7 @@ import { Sentence, Word } from '@/types/story';
 import { WordStatus } from '@/types/words';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 interface SentenceRef {
@@ -19,7 +19,7 @@ interface SentenceRef {
 interface WordModalProps {
   word: Word | null;
   onClose: () => void;
-  /** Called when the user transitions a word into the 'writing' stage from the modal. */
+  /** Called when the user wants to open the writing practice modal for this word. */
   onStartWritingPractice?: (word: Word) => void;
 }
 
@@ -38,13 +38,13 @@ function getStageButtons(status: WordStatus): { back?: string; forward?: string 
     case 'seen':
       return { forward: 'I know this word' };
     case 'learned':
-      return { back: 'Still learning', forward: 'Start writing practice →' };
-    case 'writing':
-      return { back: '← Back', forward: 'Next: character only →' };
+      return { back: 'Still learning', forward: 'Next: character only →' };
     case 'char-only':
+      return { back: '← Back', forward: 'Start writing practice →' };
+    case 'writing':
       return { back: '← Back', forward: 'Mark as mastered →' };
     case 'mastered':
-      return { back: '← Back to character stage' };
+      return { back: '← Back to writing practice' };
   }
 }
 
@@ -63,55 +63,49 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
   const { back, forward } = getStageButtons(status);
 
   const [showSentences, setShowSentences] = useState(false);
-  const [sentenceRefs, setSentenceRefs] = useState<SentenceRef[]>([]);
+  const [dictEntry, setDictEntry] = useState<DictionaryEntry | null>(null);
 
   useEffect(() => {
-    if (word && word.chinese && word.normalizedPinyin) {
-      markSeen(word.chinese);
-      Speech.stop();
-      Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
-    }
     setShowSentences(false);
-    setSentenceRefs([]);
-  }, [word, markSeen, settings.ttsVoiceIdentifier]);
+    setDictEntry(null);
 
-  useEffect(() => {
-    if (!showSentences || !word || !word.chinese) return;
-    if (sentenceRefs.length > 0) return;
+    if (!word || !word.chinese || !word.normalizedPinyin) return;
+
+    markSeen(word.chinese);
+    Speech.stop();
+    Speech.speak(word.chinese, { language: 'zh-CN', rate: 0.8, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
 
     let cancelled = false;
-
-    async function load() {
-      const entries = await lookupWords([word!.chinese]);
+    (async () => {
+      const entries = await lookupWords([word.chinese]);
       if (cancelled) return;
-
-      const dictEntry: DictionaryEntry | undefined = entries.get(word!.chinese);
-      if (!dictEntry) {
-        setSentenceRefs([]);
-        return;
-      }
-
-      const refs: SentenceRef[] = [];
-      for (const [storyId, indices] of Object.entries(dictEntry)) {
-        const story = getStoryById(storyId);
-        if (!story) continue;
-        for (const si of indices) {
-          if (refs.length >= 10) break;
-          const sentence = story.sentences[si];
-          if (sentence) {
-            refs.push({ sentence, storyTitle: story.title });
-          }
-        }
-        if (refs.length >= 10) break;
-      }
-      if (!cancelled) {
-        setSentenceRefs(refs);
-      }
-    }
-
-    load();
+      setDictEntry(entries.get(word.chinese) ?? null);
+    })();
     return () => { cancelled = true; };
-  }, [showSentences, word, lookupWords, sentenceRefs.length, getStoryById]);
+  }, [word, markSeen, settings.ttsVoiceIdentifier, lookupWords]);
+
+  const totalSentenceCount = useMemo(() => {
+    if (!dictEntry) return 0;
+    return Object.values(dictEntry).reduce((n, indices) => n + indices.length, 0);
+  }, [dictEntry]);
+
+  const sentenceRefs = useMemo<SentenceRef[]>(() => {
+    if (!dictEntry) return [];
+    const refs: SentenceRef[] = [];
+    for (const [storyId, indices] of Object.entries(dictEntry)) {
+      const story = getStoryById(storyId);
+      if (!story) continue;
+      for (const si of indices) {
+        if (refs.length >= 10) break;
+        const sentence = story.sentences[si];
+        if (sentence) {
+          refs.push({ sentence, storyTitle: story.title });
+        }
+      }
+      if (refs.length >= 10) break;
+    }
+    return refs;
+  }, [dictEntry, getStoryById]);
 
   const handleBack = () => {
     if (!word) return;
@@ -120,7 +114,7 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
 
   const handleForward = () => {
     if (!word) return;
-    if (status === 'learned' && onStartWritingPractice) {
+    if (status === 'char-only' && onStartWritingPractice) {
       // Advance to 'writing' and jump straight into the writing test.
       advanceStage(word.chinese);
       onClose();
@@ -131,6 +125,12 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
     if (status === 'seen' || status === 'new') {
       onClose();
     }
+  };
+
+  const handleChinesePress = () => {
+    if (!word || !word.chinese || !onStartWritingPractice) return;
+    onClose();
+    onStartWritingPractice(word);
   };
 
   return (
@@ -153,7 +153,13 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
               contentContainerStyle={styles.content}
               showsVerticalScrollIndicator={false}
             >
-              <Text style={styles.chinese}>{word.chinese}</Text>
+              <Pressable
+                onPress={handleChinesePress}
+                style={({ pressed }) => pressed && styles.pressed}
+                hitSlop={8}
+              >
+                <Text style={styles.chinese}>{word.chinese}</Text>
+              </Pressable>
               <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
               <Text style={styles.english}>{word.english}</Text>
 
@@ -192,7 +198,9 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
                   color={Colors.primary}
                 />
                 <Text style={styles.sentencesToggleText}>
-                  {showSentences ? 'Hide sentences' : 'See in sentences'}
+                  {showSentences
+                    ? 'Hide sentences'
+                    : `Seen in ${totalSentenceCount} ${totalSentenceCount === 1 ? 'sentence' : 'sentences'}`}
                 </Text>
               </Pressable>
 
@@ -201,35 +209,46 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
                   {sentenceRefs.length === 0 ? (
                     <Text style={styles.noSentences}>No indexed sentences yet.</Text>
                   ) : (
-                    sentenceRefs.map((ref, i) => (
-                      <View
-                        key={`${ref.storyTitle}-${ref.sentence.chineseText}-${i}`}
-                        style={[
-                          styles.sentenceItem,
-                          i < sentenceRefs.length - 1 && styles.sentenceDivider,
-                        ]}
-                      >
-                        <View style={styles.sentencePinyinRow}>
-                          <Text style={styles.sentencePinyin}>
-                            {ref.sentence.words.map((w, j) => {
-                              if (w.chinese === word.chinese) {
-                                return (
-                                  <Text key={j} style={styles.highlightedPinyin}>
-                                    {w.displayPinyin}
-                                  </Text>
-                                );
-                              }
-                              return <Text key={j}>{w.displayPinyin}</Text>;
-                            })}
+                    sentenceRefs.map((ref, i) => {
+                      const wordInSentence = ref.sentence.words.find(
+                        (w) => w.chinese === word.chinese,
+                      );
+                      return (
+                        <View
+                          key={`${ref.storyTitle}-${ref.sentence.chineseText}-${i}`}
+                          style={[
+                            styles.sentenceItem,
+                            i < sentenceRefs.length - 1 && styles.sentenceDivider,
+                          ]}
+                        >
+                          <View style={styles.sentencePinyinRow}>
+                            <Text style={styles.sentencePinyin}>
+                              {ref.sentence.words.map((w, j) => {
+                                if (w.chinese === word.chinese) {
+                                  return (
+                                    <Text key={j} style={styles.highlightedPinyin}>
+                                      {w.displayPinyin}
+                                    </Text>
+                                  );
+                                }
+                                return <Text key={j}>{w.displayPinyin}</Text>;
+                              })}
+                            </Text>
+                            <TtsButton text={ref.sentence.chineseText} size={16} />
+                          </View>
+                          {wordInSentence?.english ? (
+                            <Text style={styles.wordInSentenceEnglish}>
+                              <Text style={styles.wordInSentenceLabel}>{word.chinese}: </Text>
+                              {wordInSentence.english}
+                            </Text>
+                          ) : null}
+                          <Text style={styles.sentenceTranslation}>
+                            {ref.sentence.englishTranslation}
                           </Text>
-                          <TtsButton text={ref.sentence.chineseText} size={16} />
+                          <Text style={styles.storyTitleLabel}>{ref.storyTitle}</Text>
                         </View>
-                        <Text style={styles.sentenceTranslation}>
-                          {ref.sentence.englishTranslation}
-                        </Text>
-                        <Text style={styles.storyTitleLabel}>{ref.storyTitle}</Text>
-                      </View>
-                    ))
+                      );
+                    })
                   )}
                 </View>
               )}
@@ -389,6 +408,15 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     backgroundColor: Colors.wordSeen,
     borderRadius: 3,
+  },
+  wordInSentenceEnglish: {
+    fontSize: 13,
+    color: Colors.text,
+    marginBottom: 2,
+  },
+  wordInSentenceLabel: {
+    fontWeight: '700',
+    color: Colors.primary,
   },
   sentenceTranslation: {
     fontSize: 13,
