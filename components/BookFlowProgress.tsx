@@ -1,0 +1,33 @@
+import { Colors } from '@/constants/theme';
+import { BookFlowState } from '@/hooks/useBookFlow';
+import React from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
+import { sharedModalStyles } from './sharedModalStyles';
+
+/**
+ * Renders the in-progress phase of a book flow ("storyboard" or "chapter").
+ * Returns null for non-progress states; the parent modal handles success/error/idle.
+ */
+export default function BookFlowProgress({ flow }: { flow: BookFlowState }) {
+  if (flow.kind === 'storyboard') {
+    return (
+      <View style={sharedModalStyles.centerBlock}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+        <Text style={sharedModalStyles.statusText}>Outlining the storyboard…</Text>
+      </View>
+    );
+  }
+  if (flow.kind === 'chapter') {
+    return (
+      <View style={sharedModalStyles.centerBlock}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+        <Text style={sharedModalStyles.statusText}>
+          {flow.tokenize
+            ? `Tokenizing chapter ${flow.chapterNumber} (${flow.tokenize.current}/${flow.tokenize.total})…`
+            : `Writing chapter ${flow.chapterNumber}…`}
+        </Text>
+      </View>
+    );
+  }
+  return null;
+}

@@ -15,7 +15,7 @@ app/
   _layout.tsx              Root layout: wraps Stack in providers (Settings, WordStore, StoryProgress, Dictionary, UserStories, UserBooks)
   (tabs)/
     _layout.tsx            Tab navigator: Stories, Vocab, Progress
-    index.tsx              Home screen: FlatList of story cards with progress, speed-dial FAB (Create story / Start book / Continue book), delete confirmation modal
+    index.tsx              Home screen: FlatList + visibility state for the FAB and four modals. Business logic lives in the per-feature components below.
     vocab.tsx              Vocab review: learning/learned words sorted by frequency; tapping a row opens the shared WordModal
     progress.tsx           Progress stats and daily chart
   settings.tsx             Settings screen: TTS voice picker, playback rate, Claude API key (masked)
@@ -28,6 +28,13 @@ components/
   WordModal.tsx            Tap-a-word popup: chinese, pinyin, english, TTS, stage label + back/forward stage buttons
   CharacterWritingModal.tsx Writing-practice modal: pinyin/english/TTS + swipable stroke-order gif(s) + text input; opens for writing-guided/writing-unguided words, then hands off to WordModal on submit
   TtsButton.tsx            Reusable expo-speech button
+  ModalCard.tsx            Shared modal shell (backdrop, centered card, header with close button) used by the home-screen feature modals
+  sharedModalStyles.ts     Shared form/button/text styles for the home-screen modals (textInput, lengthRow, primaryButton, etc.)
+  CreateMenuFab.tsx        Speed-dial FAB on the home screen: Create story / Start book / Continue book
+  CreateStoryModal.tsx     "Create a story" modal — owns its form state and the two-phase generation flow
+  StartBookModal.tsx       "Start a book" modal — collects description + chapter count + sentences/chapter, delegates to useBookFlow
+  ContinueBookModal.tsx    "Continue a book" modal — book picker + chapter generation via useBookFlow
+  BookFlowProgress.tsx     Tiny shared component that renders the storyboard / chapter / tokenize phases of a BookFlowState
 
 hooks/
   useWordStore.ts          Context for seen/learned word sets (AsyncStorage-backed)
@@ -35,6 +42,7 @@ hooks/
   useDictionary.ts         Persistent word→sentence index; updated on each sentence view; exposes purgeStory
   useUserStories.ts        Context for user-created stories (AsyncStorage-backed); merges user + static into allStories
   useUserBooks.ts          Context for user-created books (AsyncStorage-backed); each book has chapters[] (storyboard) and chapterStoryIds[] (pointers to chapter stories)
+  useBookFlow.ts           Local hook (not a context) that owns the BookFlowState machine and exposes startBook / continueBook actions. Used independently by StartBookModal and ContinueBookModal.
   useSettings.ts           Context for user settings (TTS voice, playback rate, Claude API key)
 
 lib/
@@ -73,7 +81,8 @@ assets/
 - **User stories**: Users can create stories at runtime via the FAB on the home screen. The create modal takes a free-form description, calls `lib/generateStory.ts` with the stored Claude API key (from Settings), and shows live progress — "Writing the story…" during the Sonnet skeleton phase, then "Tokenizing sentences (N/M)…" while Haiku tokenizes each sentence in parallel. On success the story is prepended to `userStories`, persisted under `@zhongguo/userStory/{id}`, and appears at the top of the home list. `allStories` from `useUserStories` = user stories first, then static stories; all screens that previously imported `getStoryById` from `data/storyIndex.ts` now use the hook version so they see user stories too. Deletion (trash icon on user-story cards, with confirmation modal) removes the story JSON, clears its `storyProgress` entry, and calls `dictionary.purgeStory(id)` so vocab and sentence lookups stay clean.
 - **Story generation** (`lib/generateStory.ts`): Two-phase pipeline calling the Anthropic API directly from the app via fetch with `anthropic-dangerous-direct-browser-access: true`. Phase 1 uses `claude-sonnet-4-6` to produce a **plain-text** skeleton — `Title: …` / `Translation: …` header, then alternating Chinese/English lines separated by blank lines. This avoids JSON-escaping fragility for the creative call. A lenient parser validates CJK vs. ASCII per line. Phase 2 uses `claude-haiku-4-5-20251001` with a long cached system prompt (`cache_control: { type: 'ephemeral' }`) to tokenize each sentence into `Word[]` (chinese, displayPinyin, normalizedPinyin, english) in parallel with a concurrency limit of 4. Both phases use **bounded parse-retries** that feed the prior bad response and the parse error back to the model: skeleton up to 2 attempts total, each sentence up to 3. The user specifies target sentence count in the create modal (5–100, default 25). IDs are `user-{slug}-{timestamp-random}`. The API key lives in settings only (never committed); the user sets it in Settings where the field is masked by default with an eye-toggle.
 - **Books** (`lib/generateBook.ts`, `useUserBooks`): A book is a multi-chapter narrative whose chapters are stored as ordinary user stories. `generateStoryboard` calls Sonnet for a labeled plain-text storyboard (book title + per-chapter title/translation/summary) which becomes a `Book` record with empty `chapterStoryIds`. `generateChapter(book, chapterIndex, prevChapterStory)` reuses `runSkeletonRequest` + `tokenizeSkeleton` from generateStory.ts; the skeleton prompt embeds the full storyboard and the previous chapter's full Chinese+English text (only the *immediately preceding* chapter, not all prior chapters) so the model maintains continuity. The chapter Story is saved via `addUserStory` and its ID is appended to `book.chapterStoryIds` via `appendChapterId`. Chapter `Story.titleTranslation` is prefixed with the book title (e.g. *"Adventure: Ch. 3 — The River"*) so chapters are distinguishable on the home list; eventually we'll consolidate a book into a single home-list entry.
-- **Speed-dial FAB**: The home screen FAB expands on tap into three labeled actions: "Create a story" (existing flow), "Start a book" (description + chapter count 5–30, default 10 + sentences/chapter 50–500, default 200; generates storyboard then chapter 1), and "Continue a book" (only rendered when at least one book has unwritten chapters; opens a picker that triggers chapter generation on tap). Both book flows share a single `BookFlowState` machine: `idle → storyboard → chapter (with optional tokenize sub-progress) → success | error`. The "+" icon flips to "×" while open; tapping the backdrop closes the menu.
+- **Speed-dial FAB**: `CreateMenuFab` expands on tap into three labeled actions: "Create a story" (existing flow), "Start a book" (description + chapter count 5–30, default 10 + sentences/chapter 50–500, default 200; generates storyboard then chapter 1), and "Continue a book" (only rendered when at least one book has unwritten chapters; opens a picker that triggers chapter generation on tap). The "+" icon flips to "×" while open; tapping the backdrop closes the menu.
+- **Home-screen modals**: Each feature modal lives in its own component (`CreateStoryModal`, `StartBookModal`, `ContinueBookModal`) and is wrapped by `ModalCard` (shared backdrop + centered card + header + close button). The book modals each call `useBookFlow()` independently — separate state machines that don't need to be shared because only one book modal is open at a time. The hook orchestrates `generateStoryboard` / `generateChapter` and persists results via `useUserBooks` + `useUserStories`. The state machine is `idle → storyboard → chapter (with optional tokenize sub-progress) → success | error`, rendered by `BookFlowProgress`. The home screen itself only holds modal-visibility flags and pending-delete state; the per-feature business logic lives in each modal/hook.
 
 ## Adding Stories
 
