@@ -13,6 +13,7 @@ import {
   ActivityIndicator,
   FlatList,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -27,7 +28,25 @@ interface VocabEntry {
   frequency: number;
 }
 
-type FilterMode = 'learning' | 'learned';
+type FilterMode = 'all' | 'seen' | 'learned' | 'char-only' | 'writing' | 'mastered';
+
+const FILTER_OPTIONS: { key: FilterMode; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'seen', label: 'Learning' },
+  { key: 'learned', label: 'Learned' },
+  { key: 'char-only', label: 'Char only' },
+  { key: 'writing', label: 'Writing' },
+  { key: 'mastered', label: 'Mastered' },
+];
+
+const EMPTY_TEXT: Record<FilterMode, string> = {
+  all: 'No words yet. Start reading stories to build your vocabulary!',
+  seen: 'No words being learned yet. Start reading stories to build your vocabulary!',
+  learned: 'No learned words yet. Tap "I know this word" on words you have mastered.',
+  'char-only': 'No words at the character-only stage yet.',
+  writing: 'No words in writing practice yet.',
+  mastered: 'No mastered words yet.',
+};
 
 function stripAccents(str: string): string {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -39,27 +58,47 @@ export default function VocabScreen() {
   const { lookupWords, isReady: dictionaryReady } = useDictionary();
   const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
 
-  const [filterMode, setFilterMode] = useState<FilterMode>('learning');
-  const [vocabByMode, setVocabByMode] = useState<Record<FilterMode, VocabEntry[]>>({
-    learning: [],
-    learned: [],
-  });
+  const [filterMode, setFilterMode] = useState<FilterMode>('all');
+  const [vocab, setVocab] = useState<VocabEntry[]>([]);
   const [isVocabLoading, setIsVocabLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
   const [writingWord, setWritingWord] = useState<Word | null>(null);
 
-  const vocabList = vocabByMode[filterMode];
+  const counts = useMemo(() => {
+    const c: Record<FilterMode, number> = {
+      all: vocab.length,
+      seen: 0,
+      learned: 0,
+      'char-only': 0,
+      writing: 0,
+      mastered: 0,
+    };
+    for (const entry of vocab) {
+      const status = getWordStatus(entry.chinese);
+      if (status === 'seen' || status === 'learned' || status === 'char-only' || status === 'writing' || status === 'mastered') {
+        c[status]++;
+      }
+    }
+    return c;
+  }, [vocab, getWordStatus]);
 
   const filteredVocabList = useMemo(() => {
+    let list = vocab;
+    if (filterMode !== 'all') {
+      list = list.filter((entry) => getWordStatus(entry.chinese) === filterMode);
+    }
     const q = stripAccents(searchQuery.trim());
-    if (!q) return vocabList;
-    return vocabList.filter((entry) =>
-      stripAccents(entry.displayPinyin).includes(q) ||
-      stripAccents(entry.english).includes(q) ||
-      entry.chinese.includes(searchQuery.trim())
-    );
-  }, [vocabList, searchQuery]);
+    if (q) {
+      const rawQ = searchQuery.trim();
+      list = list.filter((entry) =>
+        stripAccents(entry.displayPinyin).includes(q) ||
+        stripAccents(entry.english).includes(q) ||
+        entry.chinese.includes(rawQ)
+      );
+    }
+    return list;
+  }, [vocab, filterMode, searchQuery, getWordStatus]);
 
   useEffect(() => {
     if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded) return;
@@ -69,13 +108,11 @@ export default function VocabScreen() {
     async function loadVocab() {
       setIsVocabLoading(true);
 
-      const learningKeys = [...seenWordsSet].filter((w) => !learnedWordsSet.has(w));
-      const learnedKeys = [...learnedWordsSet];
-      const allKeys = [...new Set([...learningKeys, ...learnedKeys])];
+      const allKeys = [...seenWordsSet];
 
       if (allKeys.length === 0) {
         if (!cancelled) {
-          setVocabByMode({ learning: [], learned: [] });
+          setVocab([]);
           setIsVocabLoading(false);
         }
         return;
@@ -84,49 +121,43 @@ export default function VocabScreen() {
       const dictEntries = await lookupWords(allKeys);
       if (cancelled) return;
 
-      const buildEntries = (keys: string[]): VocabEntry[] => {
-        const entries: VocabEntry[] = [];
-        for (const chinese of keys) {
-          const dictEntry = dictEntries.get(chinese);
-          if (!dictEntry) continue;
+      const entries: VocabEntry[] = [];
+      for (const chinese of allKeys) {
+        const dictEntry = dictEntries.get(chinese);
+        if (!dictEntry) continue;
 
-          let frequency = 0;
-          let displayPinyin = '';
-          let normalizedPinyin = '';
-          let english = '';
+        let frequency = 0;
+        let displayPinyin = '';
+        let normalizedPinyin = '';
+        let english = '';
 
-          for (const [storyId, indices] of Object.entries(dictEntry)) {
-            const story = getStoryById(storyId);
-            if (!story) continue;
+        for (const [storyId, indices] of Object.entries(dictEntry)) {
+          const story = getStoryById(storyId);
+          if (!story) continue;
 
-            for (const si of indices) {
-              const sentence = story.sentences[si];
-              if (!sentence) continue;
-              frequency++;
-              if (!displayPinyin) {
-                const wordObj = sentence.words.find((w) => w.chinese === chinese);
-                if (wordObj) {
-                  displayPinyin = wordObj.displayPinyin;
-                  normalizedPinyin = wordObj.normalizedPinyin;
-                  english = wordObj.english;
-                }
+          for (const si of indices) {
+            const sentence = story.sentences[si];
+            if (!sentence) continue;
+            frequency++;
+            if (!displayPinyin) {
+              const wordObj = sentence.words.find((w) => w.chinese === chinese);
+              if (wordObj) {
+                displayPinyin = wordObj.displayPinyin;
+                normalizedPinyin = wordObj.normalizedPinyin;
+                english = wordObj.english;
               }
             }
           }
-
-          if (frequency > 0) {
-            entries.push({ chinese, displayPinyin, normalizedPinyin, english, frequency });
-          }
         }
-        entries.sort((a, b) => b.frequency - a.frequency);
-        return entries;
-      };
 
-      const learning = buildEntries(learningKeys);
-      const learned = buildEntries(learnedKeys);
+        if (frequency > 0) {
+          entries.push({ chinese, displayPinyin, normalizedPinyin, english, frequency });
+        }
+      }
+      entries.sort((a, b) => b.frequency - a.frequency);
 
       if (!cancelled) {
-        setVocabByMode({ learning, learned });
+        setVocab(entries);
         setIsVocabLoading(false);
       }
     }
@@ -214,43 +245,36 @@ export default function VocabScreen() {
         ListHeaderComponent={
           <>
             <Text style={styles.header}>Vocab Review</Text>
-            <View style={styles.filterRow}>
-              <Pressable
-                onPress={() => setFilterMode('learning')}
-                style={({ pressed }) => [
-                  styles.filterTab,
-                  filterMode === 'learning' && styles.filterTabActive,
-                  pressed && styles.pressed,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.filterTabText,
-                    filterMode === 'learning' && styles.filterTabTextActive,
-                  ]}
-                >
-                  Learning ({vocabByMode.learning.length})
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => setFilterMode('learned')}
-                style={({ pressed }) => [
-                  styles.filterTab,
-                  filterMode === 'learned' && styles.filterTabActive,
-                  pressed && styles.pressed,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.filterTabText,
-                    filterMode === 'learned' && styles.filterTabTextActive,
-                  ]}
-                >
-                  Learned ({vocabByMode.learned.length})
-                </Text>
-              </Pressable>
-            </View>
-            {vocabList.length > 0 && (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.filterRow}
+            >
+              {FILTER_OPTIONS.map((option) => {
+                const active = filterMode === option.key;
+                return (
+                  <Pressable
+                    key={option.key}
+                    onPress={() => setFilterMode(option.key)}
+                    style={({ pressed }) => [
+                      styles.filterTab,
+                      active && styles.filterTabActive,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.filterTabText,
+                        active && styles.filterTabTextActive,
+                      ]}
+                    >
+                      {option.label} ({counts[option.key]})
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+            {vocab.length > 0 && (
               <View style={styles.searchContainer}>
                 <Ionicons name="search" size={18} color={Colors.textSecondary} style={styles.searchIcon} />
                 <TextInput
@@ -275,11 +299,7 @@ export default function VocabScreen() {
               size={48}
               color={Colors.border}
             />
-            <Text style={styles.emptyText}>
-              {filterMode === 'learning'
-                ? 'No words being learned yet. Start reading stories to build your vocabulary!'
-                : 'No learned words yet. Tap "I know this word" on words you have mastered.'}
-            </Text>
+            <Text style={styles.emptyText}>{EMPTY_TEXT[filterMode]}</Text>
           </View>
         }
         contentContainerStyle={styles.listContent}
@@ -322,24 +342,24 @@ const styles = StyleSheet.create({
   },
   filterRow: {
     flexDirection: 'row',
-    backgroundColor: Colors.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: 4,
+    gap: 8,
+    paddingVertical: 2,
     marginBottom: 12,
   },
   filterTab: {
-    flex: 1,
     paddingVertical: 8,
-    alignItems: 'center',
-    borderRadius: 7,
+    paddingHorizontal: 14,
+    backgroundColor: Colors.surface,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   filterTabActive: {
     backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   filterTabText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
     color: Colors.textSecondary,
   },
