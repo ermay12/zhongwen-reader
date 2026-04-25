@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AdvancedStage, WordStatus, nextStage, prevStage } from '@/types/words';
 import { runChineseKeyMigration } from '@/hooks/migrations';
@@ -7,6 +7,17 @@ const SEEN_KEY = '@zhongguo/seenWords';
 const LEARNED_KEY = '@zhongguo/learnedWords';
 const STAGES_KEY = '@zhongguo/wordStages';
 const DAILY_PROGRESS_KEY = '@zhongguo/dailyProgress';
+const DAILY_CHARS_PROGRESS_KEY = '@zhongguo/dailyCharsProgress';
+
+function collectWritingChars(stages: ReadonlyMap<string, AdvancedStage>): Set<string> {
+  const chars = new Set<string>();
+  for (const [chinese, stage] of stages) {
+    if (stage === 'writing' || stage === 'mastered') {
+      for (const c of chinese) chars.add(c);
+    }
+  }
+  return chars;
+}
 
 function getTodayKey(): string {
   const d = new Date();
@@ -27,10 +38,12 @@ interface WordStoreContextValue {
   retreatStage: (chinese: string) => void;
   learnedCount: number;
   seenCount: number;
+  charsLearnedCount: number;
   seenWordsSet: ReadonlySet<string>;
   learnedWordsSet: ReadonlySet<string>;
   advancedStagesMap: ReadonlyMap<string, AdvancedStage>;
   dailyProgress: DailyProgress;
+  dailyCharsProgress: DailyProgress;
   isLoaded: boolean;
 }
 
@@ -41,17 +54,19 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   const [learnedWords, setLearnedWords] = useState<Set<string>>(new Set());
   const [advancedStages, setAdvancedStages] = useState<Map<string, AdvancedStage>>(new Map());
   const [dailyProgress, setDailyProgress] = useState<DailyProgress>({});
+  const [dailyCharsProgress, setDailyCharsProgress] = useState<DailyProgress>({});
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     async function load() {
       try {
         await runChineseKeyMigration();
-        const [seenJson, learnedJson, stagesJson, dailyJson] = await Promise.all([
+        const [seenJson, learnedJson, stagesJson, dailyJson, dailyCharsJson] = await Promise.all([
           AsyncStorage.getItem(SEEN_KEY),
           AsyncStorage.getItem(LEARNED_KEY),
           AsyncStorage.getItem(STAGES_KEY),
           AsyncStorage.getItem(DAILY_PROGRESS_KEY),
+          AsyncStorage.getItem(DAILY_CHARS_PROGRESS_KEY),
         ]);
         if (seenJson) {
           setSeenWords(new Set(JSON.parse(seenJson) as string[]));
@@ -84,6 +99,9 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         }
         if (dailyJson) {
           setDailyProgress(JSON.parse(dailyJson) as DailyProgress);
+        }
+        if (dailyCharsJson) {
+          setDailyCharsProgress(JSON.parse(dailyCharsJson) as DailyProgress);
         }
       } catch (e) {
         console.error('Failed to load word store from AsyncStorage', e);
@@ -121,19 +139,32 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  const persistDailyProgress = useCallback(
-    (learnedCount: number) => {
-      const today = getTodayKey();
-      setDailyProgress((prev) => {
-        const next = { ...prev, [today]: learnedCount };
-        AsyncStorage.setItem(DAILY_PROGRESS_KEY, JSON.stringify(next)).catch(
-          (e) => console.error('Failed to persist daily progress', e),
-        );
-        return next;
-      });
-    },
-    [],
+  const charsLearnedCount = useMemo(
+    () => collectWritingChars(advancedStages).size,
+    [advancedStages],
   );
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    const today = getTodayKey();
+    const wordsCount = seenWords.size;
+    setDailyProgress((prev) => {
+      if (prev[today] === wordsCount) return prev;
+      const next = { ...prev, [today]: wordsCount };
+      AsyncStorage.setItem(DAILY_PROGRESS_KEY, JSON.stringify(next)).catch((e) =>
+        console.error('Failed to persist daily progress', e),
+      );
+      return next;
+    });
+    setDailyCharsProgress((prev) => {
+      if (prev[today] === charsLearnedCount) return prev;
+      const next = { ...prev, [today]: charsLearnedCount };
+      AsyncStorage.setItem(DAILY_CHARS_PROGRESS_KEY, JSON.stringify(next)).catch((e) =>
+        console.error('Failed to persist daily chars progress', e),
+      );
+      return next;
+    });
+  }, [isLoaded, seenWords, charsLearnedCount]);
 
   const persistStages = useCallback((map: Map<string, AdvancedStage>) => {
     const obj: Record<string, AdvancedStage> = {};
@@ -153,7 +184,6 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist learned words', e),
         );
-        persistDailyProgress(next.size);
         return next;
       });
       setSeenWords((prev) => {
@@ -166,7 +196,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [persistDailyProgress],
+    [],
   );
 
   const unmarkLearned = useCallback(
@@ -179,7 +209,6 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
           (e) => console.error('Failed to persist learned words', e),
         );
-        persistDailyProgress(next.size);
         return next;
       });
       setAdvancedStages((prev) => {
@@ -190,7 +219,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [persistDailyProgress, persistStages],
+    [persistStages],
   );
 
   const setAdvancedStage = useCallback(
@@ -218,7 +247,6 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
           AsyncStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(next))).catch(
             (e) => console.error('Failed to persist learned words', e),
           );
-          persistDailyProgress(next.size);
           return next;
         });
         setSeenWords((prev) => {
@@ -232,7 +260,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
         });
       }
     },
-    [persistDailyProgress, persistStages],
+    [persistStages],
   );
 
   const advanceStage = useCallback(
@@ -283,10 +311,12 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
     retreatStage,
     learnedCount: learnedWords.size,
     seenCount: seenWords.size,
+    charsLearnedCount,
     seenWordsSet: seenWords,
     learnedWordsSet: learnedWords,
     advancedStagesMap: advancedStages,
     dailyProgress,
+    dailyCharsProgress,
     isLoaded,
   };
 

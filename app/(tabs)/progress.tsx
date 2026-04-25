@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/theme';
-import { useWordStore } from '@/hooks/useWordStore';
+import { DailyProgress, useWordStore } from '@/hooks/useWordStore';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -35,29 +35,26 @@ function daysBetween(a: string, b: string): number {
   return Math.round((db.getTime() - da.getTime()) / (86400 * 1000)) + 1;
 }
 
-export default function ProgressScreen() {
-  const { learnedCount, seenCount, dailyProgress, isLoaded } = useWordStore();
-
-  if (!isLoaded) {
-    return (
-      <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
-      </View>
-    );
-  }
-
-  // Determine chart range: from earliest tracked date to today, minimum 14 days
-  const allDates = Object.keys(dailyProgress).sort();
+function chartDayCount(progress: DailyProgress): number {
+  const allDates = Object.keys(progress).sort();
   const todayKey = getLastNDays(1)[0];
-  let chartDays = MIN_CHART_DAYS;
   if (allDates.length > 0 && allDates[0] < todayKey) {
-    chartDays = Math.max(MIN_CHART_DAYS, daysBetween(allDates[0], todayKey));
+    return Math.max(MIN_CHART_DAYS, daysBetween(allDates[0], todayKey));
   }
+  return MIN_CHART_DAYS;
+}
 
-  const days = getLastNDays(chartDays);
-  const values = days.map((d) => dailyProgress[d] ?? 0);
+interface BarChartProps {
+  progress: DailyProgress;
+  emptyLabel: string;
+  barColor: string;
+  barColorActive: string;
+}
 
-  // Fill gaps: carry forward the previous known value
+function BarChart({ progress, emptyLabel, barColor, barColorActive }: BarChartProps) {
+  const days = getLastNDays(chartDayCount(progress));
+  const values = days.map((d) => progress[d] ?? 0);
+
   const filled: number[] = [];
   let lastKnown = 0;
   for (let i = 0; i < days.length; i++) {
@@ -67,82 +64,116 @@ export default function ProgressScreen() {
     filled.push(lastKnown);
   }
 
+  const isEmpty = filled.every((v) => v === 0);
   const maxValue = Math.max(...filled, 1);
-  const learningCount = seenCount - learnedCount;
 
-  // Pick ~7 evenly spaced indices for x-axis labels
   const labelIndices = new Set<number>();
   for (let i = 0; i < X_LABEL_COUNT; i++) {
     labelIndices.add(Math.round((i * (days.length - 1)) / (X_LABEL_COUNT - 1)));
   }
 
   return (
+    <View style={styles.chartCard}>
+      {isEmpty ? (
+        <View style={styles.emptyChart}>
+          <Ionicons name="bar-chart-outline" size={48} color={Colors.border} />
+          <Text style={styles.emptyText}>{emptyLabel}</Text>
+        </View>
+      ) : (
+        <>
+          <View style={styles.yAxis}>
+            <Text style={styles.yLabel}>{maxValue}</Text>
+            <Text style={styles.yLabel}>{Math.round(maxValue / 2)}</Text>
+            <Text style={styles.yLabel}>0</Text>
+          </View>
+          <View style={styles.chartArea}>
+            <View style={styles.barsContainer}>
+              {filled.map((val, i) => {
+                const height = (val / maxValue) * BAR_MAX_HEIGHT;
+                return (
+                  <View key={days[i]} style={styles.barColumn}>
+                    <View style={styles.barWrapper}>
+                      <View
+                        style={[
+                          styles.bar,
+                          {
+                            height: Math.max(height, val > 0 ? 4 : 0),
+                            backgroundColor: i === days.length - 1 ? barColorActive : barColor,
+                          },
+                        ]}
+                      />
+                    </View>
+                    <Text style={[styles.xLabel, !labelIndices.has(i) && styles.xLabelHidden]}>
+                      {labelIndices.has(i) ? formatDateLabel(days[i]) : ' '}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        </>
+      )}
+    </View>
+  );
+}
+
+export default function ProgressScreen() {
+  const {
+    learnedCount,
+    seenCount,
+    charsLearnedCount,
+    dailyProgress,
+    dailyCharsProgress,
+    isLoaded,
+  } = useWordStore();
+
+  if (!isLoaded) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
+
+  const wordsChartDays = chartDayCount(dailyProgress);
+  const charsChartDays = chartDayCount(dailyCharsProgress);
+
+  return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        {/* Stats cards */}
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Ionicons name="checkmark-circle" size={28} color={Colors.primary} />
+            <Ionicons name="library" size={28} color={Colors.primary} />
+            <Text style={styles.statNumber}>{seenCount}</Text>
+            <Text style={styles.statLabel}>Words</Text>
+          </View>
+          <View style={styles.statCard}>
+            <Ionicons name="checkmark-circle" size={28} color="#F5C842" />
             <Text style={styles.statNumber}>{learnedCount}</Text>
             <Text style={styles.statLabel}>Learned</Text>
           </View>
           <View style={styles.statCard}>
-            <Ionicons name="eye" size={28} color="#F5C842" />
-            <Text style={styles.statNumber}>{learningCount}</Text>
-            <Text style={styles.statLabel}>Learning</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Ionicons name="library" size={28} color={Colors.textSecondary} />
-            <Text style={styles.statNumber}>{seenCount}</Text>
-            <Text style={styles.statLabel}>Total Seen</Text>
+            <Ionicons name="create" size={28} color={Colors.textSecondary} />
+            <Text style={styles.statNumber}>{charsLearnedCount}</Text>
+            <Text style={styles.statLabel}>Characters</Text>
           </View>
         </View>
 
-        {/* Chart */}
-        <Text style={styles.sectionHeader}>Words Learned (Last {chartDays} Days)</Text>
-        <View style={styles.chartCard}>
-          {maxValue === 0 ? (
-            <View style={styles.emptyChart}>
-              <Ionicons name="bar-chart-outline" size={48} color={Colors.border} />
-              <Text style={styles.emptyText}>Learn some words to see your progress!</Text>
-            </View>
-          ) : (
-            <>
-              {/* Y-axis labels */}
-              <View style={styles.yAxis}>
-                <Text style={styles.yLabel}>{maxValue}</Text>
-                <Text style={styles.yLabel}>{Math.round(maxValue / 2)}</Text>
-                <Text style={styles.yLabel}>0</Text>
-              </View>
-              {/* Bars */}
-              <View style={styles.chartArea}>
-                <View style={styles.barsContainer}>
-                  {filled.map((val, i) => {
-                    const height = (val / maxValue) * BAR_MAX_HEIGHT;
-                    return (
-                      <View key={days[i]} style={styles.barColumn}>
-                        <View style={styles.barWrapper}>
-                          <View
-                            style={[
-                              styles.bar,
-                              {
-                                height: Math.max(height, val > 0 ? 4 : 0),
-                                backgroundColor: i === days.length - 1 ? Colors.primary : Colors.primaryLight,
-                              },
-                            ]}
-                          />
-                        </View>
-                        <Text style={[styles.xLabel, !labelIndices.has(i) && styles.xLabelHidden]}>
-                          {labelIndices.has(i) ? formatDateLabel(days[i]) : ' '}
-                        </Text>
-                      </View>
-                    );
-                  })}
-                </View>
-              </View>
-            </>
-          )}
-        </View>
+        <Text style={styles.sectionHeader}>Words Learned (Last {wordsChartDays} Days)</Text>
+        <BarChart
+          progress={dailyProgress}
+          emptyLabel="Learn some words to see your progress!"
+          barColor={Colors.primaryLight}
+          barColorActive={Colors.primary}
+        />
+
+        <Text style={styles.sectionHeader}>Characters Learned (Last {charsChartDays} Days)</Text>
+        <BarChart
+          progress={dailyCharsProgress}
+          emptyLabel="Practice writing characters to see your progress!"
+          barColor={Colors.primaryLight}
+          barColorActive={Colors.primary}
+        />
       </ScrollView>
     </View>
   );
