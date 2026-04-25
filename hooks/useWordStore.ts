@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AdvancedStage, WordStatus, nextStage, prevStage } from '@/types/words';
-import { runChineseKeyMigration } from '@/hooks/migrations';
 
 const SEEN_KEY = '@zhongguo/seenWords';
 const LEARNED_KEY = '@zhongguo/learnedWords';
@@ -60,7 +59,6 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     async function load() {
       try {
-        await runChineseKeyMigration();
         const [seenJson, learnedJson, stagesJson, dailyJson, dailyCharsJson] = await Promise.all([
           AsyncStorage.getItem(SEEN_KEY),
           AsyncStorage.getItem(LEARNED_KEY),
@@ -75,27 +73,8 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
           setLearnedWords(new Set(JSON.parse(learnedJson) as string[]));
         }
         if (stagesJson) {
-          const obj = JSON.parse(stagesJson) as Record<string, string>;
-          const map = new Map<string, AdvancedStage>();
-          let migrated = false;
-          for (const [k, v] of Object.entries(obj)) {
-            if (v === 'writing-guided' || v === 'writing-unguided') {
-              map.set(k, 'writing');
-              migrated = true;
-            } else if (v === 'writing' || v === 'char-only' || v === 'mastered') {
-              map.set(k, v as AdvancedStage);
-            } else {
-              migrated = true; // unknown legacy value dropped
-            }
-          }
-          setAdvancedStages(map);
-          if (migrated) {
-            const newObj: Record<string, AdvancedStage> = {};
-            for (const [k, val] of map) newObj[k] = val;
-            AsyncStorage.setItem(STAGES_KEY, JSON.stringify(newObj)).catch((e) =>
-              console.error('Failed to persist migrated word stages', e),
-            );
-          }
+          const obj = JSON.parse(stagesJson) as Record<string, AdvancedStage>;
+          setAdvancedStages(new Map(Object.entries(obj)));
         }
         if (dailyJson) {
           setDailyProgress(JSON.parse(dailyJson) as DailyProgress);

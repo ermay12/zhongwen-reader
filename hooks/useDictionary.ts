@@ -1,12 +1,15 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useCallback, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { stories } from '@/data/storyIndex';
 import { Word } from '@/types/story';
-import { runChineseKeyMigration } from '@/hooks/migrations';
 
 const DICT_PREFIX = '@zhongguo/dictionary/';
-const MIGRATION_KEY = '@zhongguo/dictionaryMigrated';
-const PROGRESS_KEY = '@zhongguo/storyProgress';
+
+// Legacy migration flags. Migrations are gone; clear the keys on startup so
+// they're free to be reused for future migrations.
+const LEGACY_MIGRATION_KEYS = [
+  '@zhongguo/dictionaryMigrated',
+  '@zhongguo/chineseKeyMigrated',
+];
 
 /** Maps storyId -> array of sentence indices where the word appears */
 export type DictionaryEntry = Record<string, number[]>;
@@ -18,76 +21,15 @@ interface DictionaryContextValue {
   lookupWords: (chineseKeys: string[]) => Promise<Map<string, DictionaryEntry>>;
   /** Remove all references to a story from every dictionary entry. */
   purgeStory: (storyId: string) => Promise<void>;
-  /** True once migration is complete and the dictionary is ready to use */
-  isReady: boolean;
 }
 
 const DictionaryContext = createContext<DictionaryContextValue | null>(null);
 
 export function DictionaryProvider({ children }: { children: React.ReactNode }) {
-  const [isReady, setIsReady] = useState(false);
-
   useEffect(() => {
-    async function migrate() {
-      try {
-        await runChineseKeyMigration();
-
-        const migrated = await AsyncStorage.getItem(MIGRATION_KEY);
-        if (migrated === 'true') {
-          setIsReady(true);
-          return;
-        }
-
-        // Read story progress directly from AsyncStorage (avoids context dependency)
-        const progressJson = await AsyncStorage.getItem(PROGRESS_KEY);
-        const progressMap: Record<string, number> = progressJson
-          ? JSON.parse(progressJson)
-          : {};
-
-        // Build dictionary entries in memory for all completed stories
-        const dict = new Map<string, DictionaryEntry>();
-
-        for (const story of stories) {
-          const progress = progressMap[story.id];
-          if (progress === undefined || progress < story.sentences.length - 1) continue;
-
-          for (let si = 0; si < story.sentences.length; si++) {
-            for (const word of story.sentences[si].words) {
-              if (!word.chinese || !word.normalizedPinyin) continue;
-
-              let entry = dict.get(word.chinese);
-              if (!entry) {
-                entry = {};
-                dict.set(word.chinese, entry);
-              }
-              if (!entry[story.id]) {
-                entry[story.id] = [];
-              }
-              if (!entry[story.id].includes(si)) {
-                entry[story.id].push(si);
-              }
-            }
-          }
-        }
-
-        // Batch write to AsyncStorage
-        const pairs: [string, string][] = [];
-        for (const [chinese, entry] of dict) {
-          pairs.push([DICT_PREFIX + chinese, JSON.stringify(entry)]);
-        }
-
-        if (pairs.length > 0) {
-          await AsyncStorage.multiSet(pairs);
-        }
-        await AsyncStorage.setItem(MIGRATION_KEY, 'true');
-      } catch (e) {
-        console.error('Dictionary migration failed', e);
-      } finally {
-        setIsReady(true);
-      }
-    }
-
-    migrate();
+    AsyncStorage.multiRemove(LEGACY_MIGRATION_KEYS).catch((e) =>
+      console.error('Failed to clear legacy migration flags', e),
+    );
   }, []);
 
   const indexSentence = useCallback(
@@ -192,7 +134,6 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
     indexSentence,
     lookupWords,
     purgeStory,
-    isReady,
   };
 
   return React.createElement(DictionaryContext.Provider, { value }, children);

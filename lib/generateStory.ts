@@ -1,14 +1,14 @@
-import { Story, Word } from "@/types/story";
+import { Sentence, Story, Word } from "@/types/story";
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const ANTHROPIC_VERSION = "2023-06-01";
-const STORY_MODEL = "claude-sonnet-4-6";
-const TOKENIZE_MODEL = "claude-haiku-4-5-20251001";
+export const STORY_MODEL = "claude-sonnet-4-6";
+export const TOKENIZE_MODEL = "claude-haiku-4-5-20251001";
 const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
 const TOKENIZE_MAX_ATTEMPTS = 4;
 
-const CJK_REGEX = /[\u3400-\u9fff]/;
+const CJK_REGEX = /[㐀-鿿]/;
 
 export interface GenerationProgress {
   phase: "story" | "tokenize";
@@ -16,12 +16,12 @@ export interface GenerationProgress {
   total?: number;
 }
 
-interface SkeletonSentence {
+export interface SkeletonSentence {
   chinese: string;
   english: string;
 }
 
-interface Skeleton {
+export interface Skeleton {
   title: string;
   titleTranslation: string;
   sentences: SkeletonSentence[];
@@ -38,18 +38,18 @@ interface AnthropicResponse {
   error?: { type: string; message: string };
 }
 
-interface AnthropicRequestMessage {
+export interface AnthropicRequestMessage {
   role: "user" | "assistant";
   content: string;
 }
 
-interface AnthropicRequestSystemBlock {
+export interface AnthropicRequestSystemBlock {
   type: "text";
   text: string;
   cache_control?: { type: "ephemeral" };
 }
 
-async function callAnthropic(
+export async function callAnthropic(
   apiKey: string,
   model: string,
   system: AnthropicRequestSystemBlock[],
@@ -98,6 +98,54 @@ async function callAnthropic(
     .join("");
   if (!text) throw new Error("Claude returned an empty response");
   return text;
+}
+
+/**
+ * Call the model and parse the response, retrying with the prior bad response
+ * fed back as feedback if parsing fails.
+ */
+export async function callWithParseRetry<T>(
+  params: {
+    apiKey: string;
+    model: string;
+    system: AnthropicRequestSystemBlock[];
+    initialMessages: AnthropicRequestMessage[];
+    maxTokens: number;
+    maxAttempts: number;
+    parse: (raw: string) => T;
+    /** Extra instruction appended to the retry prompt. */
+    retryHint?: string;
+  },
+): Promise<T> {
+  const {
+    apiKey,
+    model,
+    system,
+    initialMessages,
+    maxTokens,
+    maxAttempts,
+    parse,
+    retryHint,
+  } = params;
+  const messages: AnthropicRequestMessage[] = [...initialMessages];
+  let lastError: Error | null = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const raw = await callAnthropic(apiKey, model, system, messages, maxTokens);
+    try {
+      return parse(raw);
+    } catch (e: any) {
+      lastError = e instanceof Error ? e : new Error(String(e));
+      if (attempt >= maxAttempts) break;
+      messages.push({ role: "assistant", content: raw });
+      messages.push({
+        role: "user",
+        content: `Your previous response could not be parsed: ${lastError.message}
+
+Please resend in the exact required format.${retryHint ? " " + retryHint : ""}`,
+      });
+    }
+  }
+  throw lastError ?? new Error("Failed to parse response after retries");
 }
 
 /** Strip optional markdown fences and trim whitespace. */
@@ -154,7 +202,7 @@ Once there was a little cat.
 The cat lived in the forest.`;
 }
 
-function parseSkeleton(raw: string): Skeleton {
+export function parseSkeleton(raw: string): Skeleton {
   const lines = raw.split(/\r?\n/).map((l) => l.trim());
 
   let title = "";
@@ -203,45 +251,28 @@ function parseSkeleton(raw: string): Skeleton {
   return { title, titleTranslation, sentences };
 }
 
-async function generateSkeleton(
-  description: string,
-  sentenceCount: number,
+/**
+ * Run the skeleton-generation phase against Sonnet with the given prompts and
+ * parse the plain-text response back into a Skeleton, retrying on parse error.
+ */
+export async function runSkeletonRequest(
   apiKey: string,
+  systemText: string,
+  userPrompt: string,
+  maxAttempts: number = SKELETON_MAX_ATTEMPTS,
+  maxTokens: number = 8192,
 ): Promise<Skeleton> {
-  const system: AnthropicRequestSystemBlock[] = [
-    { type: "text", text: SKELETON_SYSTEM },
-  ];
-  const userPrompt = skeletonUserPrompt(description, sentenceCount);
-  const messages: AnthropicRequestMessage[] = [
-    { role: "user", content: userPrompt },
-  ];
-
-  let lastError: Error | null = null;
-  for (let attempt = 1; attempt <= SKELETON_MAX_ATTEMPTS; attempt++) {
-    const raw = await callAnthropic(
-      apiKey,
-      STORY_MODEL,
-      system,
-      messages,
-      4096,
-    );
-    try {
-      return parseSkeleton(raw);
-    } catch (e: any) {
-      lastError = e instanceof Error ? e : new Error(String(e));
-      if (attempt >= SKELETON_MAX_ATTEMPTS) break;
-      messages.push({ role: "assistant", content: raw });
-      messages.push({
-        role: "user",
-        content: `Your previous response could not be parsed: ${lastError.message}
-
-Please resend the entire story in the exact required format. No JSON, no markdown fences, no commentary. Start with "Title:" on line 1 and "Translation:" on line 2.`,
-      });
-    }
-  }
-  throw new Error(
-    `Failed to parse story skeleton after ${SKELETON_MAX_ATTEMPTS} attempts: ${lastError?.message}`,
-  );
+  return callWithParseRetry({
+    apiKey,
+    model: STORY_MODEL,
+    system: [{ type: "text", text: systemText }],
+    initialMessages: [{ role: "user", content: userPrompt }],
+    maxTokens,
+    maxAttempts,
+    parse: parseSkeleton,
+    retryHint:
+      'No JSON, no markdown fences, no commentary. Start with "Title:" on line 1 and "Translation:" on line 2.',
+  });
 }
 
 // Long, reusable system prompt — cached with ephemeral cache_control so repeated
@@ -320,60 +351,94 @@ async function tokenizeSentence(
   english: string,
   apiKey: string,
 ): Promise<Word[]> {
-  const system: AnthropicRequestSystemBlock[] = [
-    {
-      type: "text",
-      text: TOKENIZE_SYSTEM,
-      cache_control: { type: "ephemeral" },
-    },
-  ];
-  const messages: AnthropicRequestMessage[] = [
-    { role: "user", content: tokenizeUserPrompt(chinese, english) },
-  ];
+  return callWithParseRetry({
+    apiKey,
+    model: TOKENIZE_MODEL,
+    system: [
+      {
+        type: "text",
+        text: TOKENIZE_SYSTEM,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    initialMessages: [
+      { role: "user", content: tokenizeUserPrompt(chinese, english) },
+    ],
+    maxTokens: 2048,
+    maxAttempts: TOKENIZE_MAX_ATTEMPTS,
+    parse: parseTokenizeResponse,
+    retryHint: "Return ONLY the JSON object, no markdown fences, no commentary.",
+  });
+}
 
-  let lastError: Error | null = null;
-  for (let attempt = 1; attempt <= TOKENIZE_MAX_ATTEMPTS; attempt++) {
-    const raw = await callAnthropic(
-      apiKey,
-      TOKENIZE_MODEL,
-      system,
-      messages,
-      2048,
-    );
-    try {
-      return parseTokenizeResponse(raw);
-    } catch (e: any) {
-      lastError = e instanceof Error ? e : new Error(String(e));
-      if (attempt >= TOKENIZE_MAX_ATTEMPTS) break;
-      messages.push({ role: "assistant", content: raw });
-      messages.push({
-        role: "user",
-        content: `Your previous response could not be parsed: ${lastError.message}
+/**
+ * Tokenize every sentence in a skeleton in parallel and return the populated Sentence[].
+ */
+export async function tokenizeSkeleton(
+  skeleton: Skeleton,
+  apiKey: string,
+  onProgress?: (p: GenerationProgress) => void,
+): Promise<Sentence[]> {
+  const total = skeleton.sentences.length;
+  const results: Word[][] = new Array(total);
+  let done = 0;
+  let firstError: Error | null = null;
+  onProgress?.({ phase: "tokenize", current: 0, total });
 
-Please resend ONLY the JSON object, no markdown fences, no commentary.`,
-      });
+  let cursor = 0;
+  const takeNext = () => (cursor < total ? cursor++ : -1);
+
+  const worker = async () => {
+    while (true) {
+      const i = takeNext();
+      if (i < 0) return;
+      if (firstError) return;
+      try {
+        results[i] = await tokenizeSentence(
+          skeleton.sentences[i].chinese,
+          skeleton.sentences[i].english,
+          apiKey,
+        );
+        done++;
+        onProgress?.({ phase: "tokenize", current: done, total });
+      } catch (e: any) {
+        if (!firstError)
+          firstError = e instanceof Error ? e : new Error(String(e));
+        return;
+      }
     }
-  }
-  throw new Error(
-    `Failed to tokenize "${chinese}" after ${TOKENIZE_MAX_ATTEMPTS} attempts: ${lastError?.message}`,
+  };
+
+  await Promise.all(
+    Array.from({ length: Math.min(TOKENIZE_CONCURRENCY, total) }, () =>
+      worker(),
+    ),
   );
+
+  if (firstError) throw firstError;
+
+  return skeleton.sentences.map((s, i) => ({
+    chineseText: s.chinese,
+    englishTranslation: s.english,
+    words: results[i],
+  }));
 }
 
 function slugify(text: string): string {
   return text
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
 }
 
-function makeStoryId(title: string): string {
+export function makeStoryId(title: string, prefix: string = "user"): string {
   const slug = slugify(title) || "story";
   const suffix =
     Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  return `user-${slug}-${suffix}`;
+  return `${prefix}-${slug}-${suffix}`;
 }
 
 /**
@@ -404,58 +469,18 @@ export async function generateStory(
   }
 
   onProgress?.({ phase: "story" });
-  const skeleton = await generateSkeleton(
-    trimmedDesc,
-    Math.round(sentenceCount),
+  const skeleton = await runSkeletonRequest(
     trimmedKey,
+    SKELETON_SYSTEM,
+    skeletonUserPrompt(trimmedDesc, Math.round(sentenceCount)),
   );
 
-  const total = skeleton.sentences.length;
-  const results: Word[][] = new Array(total);
-  let done = 0;
-  let firstError: Error | null = null;
-  onProgress?.({ phase: "tokenize", current: 0, total });
-
-  let cursor = 0;
-  const takeNext = () => (cursor < total ? cursor++ : -1);
-
-  const worker = async () => {
-    while (true) {
-      const i = takeNext();
-      if (i < 0) return;
-      if (firstError) return;
-      try {
-        results[i] = await tokenizeSentence(
-          skeleton.sentences[i].chinese,
-          skeleton.sentences[i].english,
-          trimmedKey,
-        );
-        done++;
-        onProgress?.({ phase: "tokenize", current: done, total });
-      } catch (e: any) {
-        if (!firstError)
-          firstError = e instanceof Error ? e : new Error(String(e));
-        return;
-      }
-    }
-  };
-
-  await Promise.all(
-    Array.from({ length: Math.min(TOKENIZE_CONCURRENCY, total) }, () =>
-      worker(),
-    ),
-  );
-
-  if (firstError) throw firstError;
+  const sentences = await tokenizeSkeleton(skeleton, trimmedKey, onProgress);
 
   return {
     id: makeStoryId(skeleton.titleTranslation || skeleton.title),
     title: skeleton.title,
     titleTranslation: skeleton.titleTranslation,
-    sentences: skeleton.sentences.map((s, i) => ({
-      chineseText: s.chinese,
-      englishTranslation: s.english,
-      words: results[i],
-    })),
+    sentences,
   };
 }

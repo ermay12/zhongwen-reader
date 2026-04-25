@@ -2,6 +2,7 @@ import { Colors } from "@/constants/theme";
 import { DictionaryProvider } from "@/hooks/useDictionary";
 import { SettingsProvider } from "@/hooks/useSettings";
 import { StoryProgressProvider } from "@/hooks/useStoryProgress";
+import { UserBooksProvider } from "@/hooks/useUserBooks";
 import { UserStoriesProvider } from "@/hooks/useUserStories";
 import { WordStoreProvider } from "@/hooks/useWordStore";
 import { Ionicons } from "@expo/vector-icons";
@@ -15,6 +16,7 @@ export default function RootLayout() {
         <StoryProgressProvider>
           <DictionaryProvider>
           <UserStoriesProvider>
+          <UserBooksProvider>
           <Stack
             screenOptions={{
               headerStyle: { backgroundColor: Colors.primary },
@@ -36,6 +38,7 @@ export default function RootLayout() {
             <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
             <Stack.Screen name="settings" options={{ title: "Settings" }} />
           </Stack>
+          </UserBooksProvider>
           </UserStoriesProvider>
           </DictionaryProvider>
         </StoryProgressProvider>

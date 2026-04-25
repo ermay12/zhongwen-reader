@@ -55,7 +55,7 @@ function stripAccents(str: string): string {
 export default function VocabScreen() {
   const { seenWordsSet, learnedWordsSet, getWordStatus, isLoaded: wordsLoaded } = useWordStore();
   const { isLoaded: progressLoaded } = useStoryProgress();
-  const { lookupWords, isReady: dictionaryReady } = useDictionary();
+  const { lookupWords } = useDictionary();
   const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
 
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
@@ -101,7 +101,7 @@ export default function VocabScreen() {
   }, [vocab, filterMode, searchQuery, getWordStatus]);
 
   useEffect(() => {
-    if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded) return;
+    if (!wordsLoaded || !progressLoaded || !userStoriesLoaded) return;
 
     let cancelled = false;
 
@@ -169,7 +169,6 @@ export default function VocabScreen() {
   }, [
     wordsLoaded,
     progressLoaded,
-    dictionaryReady,
     userStoriesLoaded,
     seenWordsSet,
     learnedWordsSet,
@@ -205,7 +204,7 @@ export default function VocabScreen() {
     setWritingWord(w);
   }, []);
 
-  if (!wordsLoaded || !progressLoaded || !dictionaryReady || !userStoriesLoaded || isVocabLoading) {
+  if (!wordsLoaded || !progressLoaded || !userStoriesLoaded || isVocabLoading) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={Colors.primary} />
