@@ -147,7 +147,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isLoaded) return;
     const today = getTodayKey();
-    const wordsCount = seenWords.size;
+    const wordsCount = learnedWords.size;
     setDailyProgress((prev) => {
       if (prev[today] === wordsCount) return prev;
       const next = { ...prev, [today]: wordsCount };
@@ -164,7 +164,7 @@ export function WordStoreProvider({ children }: { children: React.ReactNode }) {
       );
       return next;
     });
-  }, [isLoaded, seenWords, charsLearnedCount]);
+  }, [isLoaded, learnedWords, charsLearnedCount]);
 
   const persistStages = useCallback((map: Map<string, AdvancedStage>) => {
     const obj: Record<string, AdvancedStage> = {};
