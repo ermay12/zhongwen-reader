@@ -8,17 +8,17 @@ import BookFlowProgress from './BookFlowProgress';
 import ModalCard from './ModalCard';
 import { sharedModalStyles as s } from './sharedModalStyles';
 
-interface StartBookModalProps {
+interface CreateBookModalProps {
   visible: boolean;
   onClose: () => void;
 }
 
 /**
- * "Start a book" modal: collects description + chapter count + sentences/chapter,
+ * "Create a book" modal: collects description + chapter count + sentences/chapter,
  * then delegates to useBookFlow.startBook (which writes the storyboard, persists
  * the Book, and writes chapter 1).
  */
-export default function StartBookModal({ visible, onClose }: StartBookModalProps) {
+export default function CreateBookModal({ visible, onClose }: CreateBookModalProps) {
   const { flow, isBusy, reset, startBook } = useBookFlow();
 
   const [description, setDescription] = useState('');
@@ -48,7 +48,7 @@ export default function StartBookModal({ visible, onClose }: StartBookModalProps
     <ModalCard
       visible={visible}
       onRequestClose={handleClose}
-      title="Start a new book"
+      title="Create a new book"
       busy={isBusy}
     >
       {flow.kind === 'storyboard' || flow.kind === 'chapter' ? (
@@ -57,7 +57,7 @@ export default function StartBookModal({ visible, onClose }: StartBookModalProps
         <View style={s.centerBlock}>
           <Ionicons name="checkmark-circle" size={48} color={Colors.primary} />
           <Text style={s.statusText}>
-            {`Started "${flow.title}". Chapter 1 is ready to read.`}
+            {`Created "${flow.title}". Chapter 1 is ready to read.`}
           </Text>
           <View style={s.buttonRow}>
             <Pressable
@@ -129,7 +129,7 @@ export default function StartBookModal({ visible, onClose }: StartBookModalProps
               onPress={handleStart}
               style={({ pressed }) => [s.primaryButton, pressed && s.pressed]}
             >
-              <Text style={s.primaryButtonText}>Start</Text>
+              <Text style={s.primaryButtonText}>Create</Text>
             </Pressable>
           </View>
         </>

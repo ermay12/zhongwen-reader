@@ -1,9 +1,8 @@
 import BookCard from '@/components/BookCard';
-import ContinueBookModal from '@/components/ContinueBookModal';
+import CreateBookModal from '@/components/CreateBookModal';
 import CreateMenuFab from '@/components/CreateMenuFab';
 import CreateStoryModal from '@/components/CreateStoryModal';
 import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
-import StartBookModal from '@/components/StartBookModal';
 import StoryCard from '@/components/StoryCard';
 import { Colors } from '@/constants/theme';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
@@ -43,15 +42,10 @@ export default function HomeScreen() {
   const { userBooks, removeBook, isLoaded: userBooksLoaded } = useUserBooks();
 
   const [createStoryVisible, setCreateStoryVisible] = useState(false);
-  const [startBookVisible, setStartBookVisible] = useState(false);
-  const [continueBookVisible, setContinueBookVisible] = useState(false);
+  const [createBookVisible, setCreateBookVisible] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
 
   const userStoryIds = useMemo(() => new Set(userStories.map((s) => s.id)), [userStories]);
-  const hasContinuableBook = useMemo(
-    () => userBooks.some((b) => b.chapterStoryIds.length < b.chapters.length),
-    [userBooks],
-  );
 
   const homeItems = useMemo<HomeItem[]>(() => {
     // Chapter stories shouldn't appear standalone — they're consolidated under their book.
@@ -152,23 +146,17 @@ export default function HomeScreen() {
       />
 
       <CreateMenuFab
-        hasContinuableBook={hasContinuableBook}
         onCreateStory={() => setCreateStoryVisible(true)}
-        onStartBook={() => setStartBookVisible(true)}
-        onContinueBook={() => setContinueBookVisible(true)}
+        onCreateBook={() => setCreateBookVisible(true)}
       />
 
       <CreateStoryModal
         visible={createStoryVisible}
         onClose={() => setCreateStoryVisible(false)}
       />
-      <StartBookModal
-        visible={startBookVisible}
-        onClose={() => setStartBookVisible(false)}
-      />
-      <ContinueBookModal
-        visible={continueBookVisible}
-        onClose={() => setContinueBookVisible(false)}
+      <CreateBookModal
+        visible={createBookVisible}
+        onClose={() => setCreateBookVisible(false)}
       />
 
       {/* Delete Confirmation Modal */}

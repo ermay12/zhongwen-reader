@@ -4,10 +4,8 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 interface CreateMenuFabProps {
-  hasContinuableBook: boolean;
   onCreateStory: () => void;
-  onStartBook: () => void;
-  onContinueBook: () => void;
+  onCreateBook: () => void;
 }
 
 /**
@@ -16,10 +14,8 @@ interface CreateMenuFabProps {
  * the menu before the action's handler fires.
  */
 export default function CreateMenuFab({
-  hasContinuableBook,
   onCreateStory,
-  onStartBook,
-  onContinueBook,
+  onCreateBook,
 }: CreateMenuFabProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -38,14 +34,7 @@ export default function CreateMenuFab({
             icon="document-text"
             onPress={wrap(onCreateStory)}
           />
-          <FabAction label="Start a book" icon="book" onPress={wrap(onStartBook)} />
-          {hasContinuableBook && (
-            <FabAction
-              label="Continue a book"
-              icon="bookmark"
-              onPress={wrap(onContinueBook)}
-            />
-          )}
+          <FabAction label="Create a book" icon="book" onPress={wrap(onCreateBook)} />
         </View>
       )}
       <Pressable

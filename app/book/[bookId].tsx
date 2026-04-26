@@ -11,6 +11,25 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+const ONES = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
+
+/** Pinyin number with title-case first letter, supporting 1–99. */
+function numberPinyin(n: number): string {
+  let raw: string;
+  if (n < 1 || n > 99) return String(n);
+  if (n < 10) raw = ONES[n];
+  else if (n === 10) raw = 'shí';
+  else if (n < 20) raw = 'shí' + ONES[n - 10];
+  else if (n % 10 === 0) raw = ONES[n / 10] + 'shí';
+  else raw = ONES[Math.floor(n / 10)] + 'shí' + ONES[n % 10];
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+function chapterLabel(n: number): string {
+  return `Dì ${numberPinyin(n)} Zhāng (Chapter ${n})`;
+}
 
 export default function BookDetailScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
@@ -29,10 +48,10 @@ export default function BookDetailScreen() {
 
   if (!book) {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['bottom']}>
         <Stack.Screen options={{ title: 'Book' }} />
         <Text style={styles.emptyText}>Book not found.</Text>
-      </View>
+      </SafeAreaView>
     );
   }
 
@@ -47,7 +66,7 @@ export default function BookDetailScreen() {
   const isProgress = flow.kind === 'storyboard' || flow.kind === 'chapter';
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom']}>
       <Stack.Screen options={{ title: book.titleTranslation }} />
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.titleEn}>{book.titleTranslation}</Text>
@@ -93,7 +112,7 @@ export default function BookDetailScreen() {
           <Text style={styles.flowSuccess}>{`Wrote "${flow.title}".`}</Text>
         )}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -128,17 +147,14 @@ function ChapterRow({
   return (
     <View style={styles.chapterCard}>
       <View style={styles.chapterHeader}>
-        <Text style={styles.chapterNumber}>{`Chapter ${chapterNumber}`}</Text>
+        <Text style={styles.chapterNumber}>{chapterLabel(chapterNumber)}</Text>
         {completed && (
           <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
         )}
-        {inProgress && (
-          <View style={styles.inProgressDot} />
-        )}
+        {inProgress && <View style={styles.inProgressDot} />}
       </View>
       <Text style={styles.chapterTitleEn}>{chapter.titleTranslation}</Text>
       <Text style={styles.chapterTitlePinyin}>{chapter.title}</Text>
-      <Text style={styles.chapterSummary}>{chapter.summary}</Text>
 
       {isWritten && onRead ? (
         <Pressable
@@ -234,11 +250,9 @@ const styles = StyleSheet.create({
   },
   chapterNumber: {
     flex: 1,
-    fontSize: 11,
+    fontSize: 13,
     color: Colors.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   inProgressDot: {
     width: 8,
@@ -254,11 +268,6 @@ const styles = StyleSheet.create({
   chapterTitlePinyin: {
     fontSize: 14,
     color: Colors.textSecondary,
-  },
-  chapterSummary: {
-    fontSize: 13,
-    color: Colors.text,
-    lineHeight: 18,
   },
   readButton: {
     backgroundColor: Colors.translationBg,
