@@ -14,7 +14,7 @@ export type BookFlowState =
       chapterNumber: number;
       tokenize?: { current: number; total: number };
     }
-  | { kind: 'success'; title: string }
+  | { kind: 'success'; title: string; bookId: string; storyId: string }
   | { kind: 'error'; message: string };
 
 export interface StartBookArgs {
@@ -109,7 +109,12 @@ export function useBookFlow(): UseBookFlow {
         });
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
-        setFlow({ kind: 'success', title: book.titleTranslation });
+        setFlow({
+          kind: 'success',
+          title: book.titleTranslation,
+          bookId: book.id,
+          storyId: story.id,
+        });
       } catch (e: any) {
         setFlow({ kind: 'error', message: e?.message ?? 'Failed to create book.' });
       }
@@ -156,7 +161,12 @@ export function useBookFlow(): UseBookFlow {
         );
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
-        setFlow({ kind: 'success', title: story.titleTranslation });
+        setFlow({
+          kind: 'success',
+          title: story.titleTranslation,
+          bookId: book.id,
+          storyId: story.id,
+        });
       } catch (e: any) {
         setFlow({ kind: 'error', message: e?.message ?? 'Failed to write chapter.' });
       }

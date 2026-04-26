@@ -3,6 +3,7 @@ import { useBookFlow } from '@/hooks/useBookFlow';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { Book } from '@/types/book';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import BookFlowProgress from './BookFlowProgress';
@@ -51,12 +52,27 @@ export default function ContinueBookModal({ visible, onClose }: ContinueBookModa
         <View style={s.centerBlock}>
           <Ionicons name="checkmark-circle" size={48} color={Colors.primary} />
           <Text style={s.statusText}>{`Wrote "${flow.title}".`}</Text>
-          <Pressable
-            onPress={handleClose}
-            style={({ pressed }) => [s.primaryButton, pressed && s.pressed]}
-          >
-            <Text style={s.primaryButtonText}>Done</Text>
-          </Pressable>
+          <View style={s.buttonRow}>
+            <Pressable
+              onPress={() => {
+                handleClose();
+                router.push(`/book/${flow.bookId}` as any);
+              }}
+              style={({ pressed }) => [s.secondaryButton, pressed && s.pressed]}
+            >
+              <Text style={s.secondaryButtonText}>Open book</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                const storyId = flow.storyId;
+                handleClose();
+                router.push(`/story/${storyId}` as any);
+              }}
+              style={({ pressed }) => [s.primaryButton, pressed && s.pressed]}
+            >
+              <Text style={s.primaryButtonText}>Read it</Text>
+            </Pressable>
+          </View>
         </View>
       ) : (
         <>

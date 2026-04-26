@@ -36,6 +36,7 @@ export default function RootLayout() {
               }}
             />
             <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
+            <Stack.Screen name="book/[bookId]" options={{ title: "" }} />
             <Stack.Screen name="settings" options={{ title: "Settings" }} />
           </Stack>
           </UserBooksProvider>

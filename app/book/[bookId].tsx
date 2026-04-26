@@ -1,0 +1,315 @@
+import BookFlowProgress from '@/components/BookFlowProgress';
+import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
+import { Colors } from '@/constants/theme';
+import { useBookFlow } from '@/hooks/useBookFlow';
+import { useStoryProgress } from '@/hooks/useStoryProgress';
+import { useUserBooks } from '@/hooks/useUserBooks';
+import { useUserStories } from '@/hooks/useUserStories';
+import { ChapterSummary } from '@/types/book';
+import { Story } from '@/types/story';
+import { Ionicons } from '@expo/vector-icons';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import React, { useEffect } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+export default function BookDetailScreen() {
+  const { bookId } = useLocalSearchParams<{ bookId: string }>();
+  const { getBookById } = useUserBooks();
+  const { getStoryById } = useUserStories();
+  const { getProgress, hasProgress } = useStoryProgress();
+  const { flow, isBusy, continueBook, reset } = useBookFlow();
+
+  // Reset transient flow state when leaving the screen so re-entering doesn't
+  // show a stale "Wrote …" or error message from a previous visit.
+  useEffect(() => {
+    return () => reset();
+  }, [reset]);
+
+  const book = getBookById(bookId);
+
+  if (!book) {
+    return (
+      <View style={styles.container}>
+        <Stack.Screen options={{ title: 'Book' }} />
+        <Text style={styles.emptyText}>Book not found.</Text>
+      </View>
+    );
+  }
+
+  const total = book.chapters.length;
+  const writtenCount = book.chapterStoryIds.length;
+  const nextUnwrittenIdx = writtenCount < total ? writtenCount : -1;
+
+  const handleContinue = async () => {
+    await continueBook(book);
+  };
+
+  const isProgress = flow.kind === 'storyboard' || flow.kind === 'chapter';
+
+  return (
+    <View style={styles.container}>
+      <Stack.Screen options={{ title: book.titleTranslation }} />
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.titleEn}>{book.titleTranslation}</Text>
+        <Text style={styles.titlePinyin}>{book.title}</Text>
+        <Text style={styles.meta}>
+          {`${writtenCount} of ${total} chapters written`}
+        </Text>
+        {!!book.description && (
+          <View style={styles.descriptionCard}>
+            <Text style={styles.descriptionLabel}>Premise</Text>
+            <Text style={styles.descriptionText}>{book.description}</Text>
+          </View>
+        )}
+
+        {book.chapters.map((chapter, idx) => {
+          const storyId = book.chapterStoryIds[idx];
+          const story = storyId ? getStoryById(storyId) : undefined;
+          return (
+            <ChapterRow
+              key={`${idx}-${storyId ?? 'unwritten'}`}
+              chapter={chapter}
+              chapterNumber={idx + 1}
+              story={story}
+              isNextUnwritten={idx === nextUnwrittenIdx}
+              hasProgress={story ? hasProgress(story.id) : false}
+              progress={story ? getProgress(story.id) : 0}
+              writeBusy={isBusy}
+              onRead={story ? () => router.push(`/story/${story.id}` as any) : undefined}
+              onWrite={idx === nextUnwrittenIdx ? handleContinue : undefined}
+            />
+          );
+        })}
+
+        {isProgress && (
+          <View style={styles.flowProgress}>
+            <BookFlowProgress flow={flow} />
+          </View>
+        )}
+        {flow.kind === 'error' && (
+          <Text style={[ms.errorText, styles.flowMessage]}>{flow.message}</Text>
+        )}
+        {flow.kind === 'success' && (
+          <Text style={styles.flowSuccess}>{`Wrote "${flow.title}".`}</Text>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+interface ChapterRowProps {
+  chapter: ChapterSummary;
+  chapterNumber: number;
+  story: Story | undefined;
+  isNextUnwritten: boolean;
+  hasProgress: boolean;
+  progress: number;
+  writeBusy: boolean;
+  onRead?: () => void;
+  onWrite?: () => Promise<void>;
+}
+
+function ChapterRow({
+  chapter,
+  chapterNumber,
+  story,
+  isNextUnwritten,
+  hasProgress,
+  progress,
+  writeBusy,
+  onRead,
+  onWrite,
+}: ChapterRowProps) {
+  const isWritten = !!story;
+  const sentenceCount = story?.sentences.length ?? 0;
+  const completed = isWritten && hasProgress && progress >= sentenceCount - 1;
+  const inProgress = isWritten && hasProgress && !completed;
+
+  return (
+    <View style={styles.chapterCard}>
+      <View style={styles.chapterHeader}>
+        <Text style={styles.chapterNumber}>{`Chapter ${chapterNumber}`}</Text>
+        {completed && (
+          <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
+        )}
+        {inProgress && (
+          <View style={styles.inProgressDot} />
+        )}
+      </View>
+      <Text style={styles.chapterTitleEn}>{chapter.titleTranslation}</Text>
+      <Text style={styles.chapterTitlePinyin}>{chapter.title}</Text>
+      <Text style={styles.chapterSummary}>{chapter.summary}</Text>
+
+      {isWritten && onRead ? (
+        <Pressable
+          onPress={onRead}
+          style={({ pressed }) => [styles.readButton, pressed && ms.pressed]}
+        >
+          <Text style={styles.readButtonText}>
+            {completed
+              ? 'Re-read chapter'
+              : hasProgress
+                ? `Continue reading · ${progress + 1}/${sentenceCount}`
+                : 'Read chapter'}
+          </Text>
+        </Pressable>
+      ) : isNextUnwritten && onWrite ? (
+        <Pressable
+          onPress={onWrite}
+          disabled={writeBusy}
+          style={({ pressed }) => [
+            styles.writeButton,
+            (pressed || writeBusy) && ms.pressed,
+          ]}
+        >
+          <Ionicons name="create-outline" size={16} color={Colors.textLight} />
+          <Text style={styles.writeButtonText}>
+            {writeBusy ? 'Writing…' : 'Write this chapter'}
+          </Text>
+        </Pressable>
+      ) : !isWritten ? (
+        <Text style={styles.lockedText}>
+          Write the previous chapter first
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+  content: {
+    padding: 16,
+    gap: 12,
+    paddingBottom: 40,
+  },
+  titleEn: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: Colors.text,
+  },
+  titlePinyin: {
+    fontSize: 18,
+    color: Colors.textSecondary,
+  },
+  meta: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+  },
+  descriptionCard: {
+    backgroundColor: Colors.surface,
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    marginVertical: 4,
+  },
+  descriptionLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    color: Colors.textSecondary,
+    marginBottom: 4,
+  },
+  descriptionText: {
+    fontSize: 14,
+    color: Colors.text,
+    lineHeight: 20,
+  },
+  chapterCard: {
+    backgroundColor: Colors.surface,
+    padding: 14,
+    borderRadius: 12,
+    gap: 6,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  chapterHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  chapterNumber: {
+    flex: 1,
+    fontSize: 11,
+    color: Colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    fontWeight: '700',
+  },
+  inProgressDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.accent,
+  },
+  chapterTitleEn: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.text,
+  },
+  chapterTitlePinyin: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  chapterSummary: {
+    fontSize: 13,
+    color: Colors.text,
+    lineHeight: 18,
+  },
+  readButton: {
+    backgroundColor: Colors.translationBg,
+    paddingVertical: 10,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  readButtonText: {
+    color: Colors.primary,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  writeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: Colors.primary,
+    paddingVertical: 10,
+    borderRadius: 8,
+    marginTop: 6,
+  },
+  writeButtonText: {
+    color: Colors.textLight,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  lockedText: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    fontStyle: 'italic',
+    marginTop: 6,
+  },
+  flowProgress: {
+    marginTop: 8,
+  },
+  flowMessage: {
+    marginTop: 8,
+  },
+  flowSuccess: {
+    fontSize: 14,
+    color: Colors.primary,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: 8,
+  },
+  emptyText: {
+    fontSize: 15,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    padding: 24,
+  },
+});

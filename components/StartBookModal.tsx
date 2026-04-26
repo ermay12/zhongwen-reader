@@ -1,6 +1,7 @@
 import { Colors } from '@/constants/theme';
 import { useBookFlow } from '@/hooks/useBookFlow';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import BookFlowProgress from './BookFlowProgress';
@@ -58,12 +59,27 @@ export default function StartBookModal({ visible, onClose }: StartBookModalProps
           <Text style={s.statusText}>
             {`Started "${flow.title}". Chapter 1 is ready to read.`}
           </Text>
-          <Pressable
-            onPress={handleClose}
-            style={({ pressed }) => [s.primaryButton, pressed && s.pressed]}
-          >
-            <Text style={s.primaryButtonText}>Done</Text>
-          </Pressable>
+          <View style={s.buttonRow}>
+            <Pressable
+              onPress={() => {
+                handleClose();
+                router.push(`/book/${flow.bookId}` as any);
+              }}
+              style={({ pressed }) => [s.secondaryButton, pressed && s.pressed]}
+            >
+              <Text style={s.secondaryButtonText}>Open book</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                const storyId = flow.storyId;
+                handleClose();
+                router.push(`/story/${storyId}` as any);
+              }}
+              style={({ pressed }) => [s.primaryButton, pressed && s.pressed]}
+            >
+              <Text style={s.primaryButtonText}>Read Ch. 1</Text>
+            </Pressable>
+          </View>
         </View>
       ) : (
         <>

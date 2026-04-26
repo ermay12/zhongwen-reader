@@ -1,3 +1,4 @@
+import BookCard from '@/components/BookCard';
 import ContinueBookModal from '@/components/ContinueBookModal';
 import CreateMenuFab from '@/components/CreateMenuFab';
 import CreateStoryModal from '@/components/CreateStoryModal';
@@ -8,6 +9,7 @@ import { Colors } from '@/constants/theme';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
+import { Book } from '@/types/book';
 import { Story } from '@/types/story';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
@@ -21,20 +23,29 @@ import {
   View,
 } from 'react-native';
 
+type HomeItem =
+  | { kind: 'story'; story: Story }
+  | { kind: 'book'; book: Book };
+
+type PendingDelete =
+  | { kind: 'story'; story: Story }
+  | { kind: 'book'; book: Book };
+
 export default function HomeScreen() {
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
   const {
     allStories,
     userStories,
     removeUserStory,
+    getStoryById,
     isLoaded: userStoriesLoaded,
   } = useUserStories();
-  const { userBooks, isLoaded: userBooksLoaded } = useUserBooks();
+  const { userBooks, removeBook, isLoaded: userBooksLoaded } = useUserBooks();
 
   const [createStoryVisible, setCreateStoryVisible] = useState(false);
   const [startBookVisible, setStartBookVisible] = useState(false);
   const [continueBookVisible, setContinueBookVisible] = useState(false);
-  const [pendingDelete, setPendingDelete] = useState<Story | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
 
   const userStoryIds = useMemo(() => new Set(userStories.map((s) => s.id)), [userStories]);
   const hasContinuableBook = useMemo(
@@ -42,26 +53,61 @@ export default function HomeScreen() {
     [userBooks],
   );
 
-  const sortedStories = useMemo(() => {
-    return [...allStories].sort((a, b) => {
-      const aStarted = hasProgress(a.id);
-      const bStarted = hasProgress(b.id);
-      const aCompleted = aStarted && getProgress(a.id) >= a.sentences.length - 1;
-      const bCompleted = bStarted && getProgress(b.id) >= b.sentences.length - 1;
-      const rank = (started: boolean, completed: boolean) =>
-        completed ? 2 : started ? 0 : 1;
-      return rank(aStarted, aCompleted) - rank(bStarted, bCompleted);
-    });
-  }, [allStories, getProgress, hasProgress]);
+  const homeItems = useMemo<HomeItem[]>(() => {
+    // Chapter stories shouldn't appear standalone — they're consolidated under their book.
+    const inBookStoryIds = new Set<string>();
+    for (const b of userBooks) {
+      for (const sid of b.chapterStoryIds) inBookStoryIds.add(sid);
+    }
+    const standaloneStories = allStories.filter((s) => !inBookStoryIds.has(s.id));
+
+    const items: HomeItem[] = [
+      ...userBooks.map((book) => ({ kind: 'book' as const, book })),
+      ...standaloneStories.map((story) => ({ kind: 'story' as const, story })),
+    ];
+
+    // Rank: in-progress (0), not-started (1), completed (2). Sort stable within rank.
+    const isStoryCompleted = (s: Story) =>
+      hasProgress(s.id) && getProgress(s.id) >= s.sentences.length - 1;
+
+    const isBookCompleted = (b: Book) => {
+      if (b.chapterStoryIds.length < b.chapters.length) return false;
+      // All chapters written — book is completed when the last chapter is fully read.
+      const lastId = b.chapterStoryIds[b.chapterStoryIds.length - 1];
+      const lastStory = lastId ? getStoryById(lastId) : undefined;
+      if (!lastStory) return false;
+      return getProgress(lastStory.id) >= lastStory.sentences.length - 1;
+    };
+
+    const rank = (item: HomeItem): number => {
+      if (item.kind === 'story') {
+        const s = item.story;
+        const started = hasProgress(s.id);
+        const completed = started && isStoryCompleted(s);
+        return completed ? 2 : started ? 0 : 1;
+      }
+      // Books always have at least chapter 1 written, so they're never "not started".
+      return isBookCompleted(item.book) ? 2 : 0;
+    };
+
+    return items.sort((a, b) => rank(a) - rank(b));
+  }, [userBooks, allStories, hasProgress, getProgress, getStoryById]);
 
   const handleConfirmDelete = async () => {
     if (!pendingDelete) return;
-    const id = pendingDelete.id;
+    const target = pendingDelete;
     setPendingDelete(null);
     try {
-      await removeUserStory(id);
+      if (target.kind === 'story') {
+        await removeUserStory(target.story.id);
+      } else {
+        const chapterIds = await removeBook(target.book.id);
+        for (const sid of chapterIds) {
+          await removeUserStory(sid);
+        }
+      }
     } catch (e) {
-      console.error('Failed to remove user story', e);
+      console.error('Failed to delete', e);
     }
   };
 
@@ -76,19 +122,33 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <FlatList
-        data={sortedStories}
-        keyExtractor={(item) => item.id}
+        data={homeItems}
+        keyExtractor={(item) =>
+          item.kind === 'story' ? `story:${item.story.id}` : `book:${item.book.id}`
+        }
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={<Text style={styles.header}>Choose a story</Text>}
-        renderItem={({ item }) => (
-          <StoryCard
-            story={item}
-            progress={getProgress(item.id)}
-            started={hasProgress(item.id)}
-            onPress={() => router.push(`/story/${item.id}` as any)}
-            onDelete={userStoryIds.has(item.id) ? () => setPendingDelete(item) : undefined}
-          />
-        )}
+        renderItem={({ item }) =>
+          item.kind === 'story' ? (
+            <StoryCard
+              story={item.story}
+              progress={getProgress(item.story.id)}
+              started={hasProgress(item.story.id)}
+              onPress={() => router.push(`/story/${item.story.id}` as any)}
+              onDelete={
+                userStoryIds.has(item.story.id)
+                  ? () => setPendingDelete({ kind: 'story', story: item.story })
+                  : undefined
+              }
+            />
+          ) : (
+            <BookCardItem
+              book={item.book}
+              onPress={() => router.push(`/book/${item.book.id}` as any)}
+              onDelete={() => setPendingDelete({ kind: 'book', book: item.book })}
+            />
+          )
+        }
       />
 
       <CreateMenuFab
@@ -122,9 +182,13 @@ export default function HomeScreen() {
           <Pressable style={styles.deleteCard} onPress={() => {}}>
             {pendingDelete && (
               <>
-                <Text style={styles.deleteTitle}>Delete story?</Text>
+                <Text style={styles.deleteTitle}>
+                  {pendingDelete.kind === 'story' ? 'Delete story?' : 'Delete book?'}
+                </Text>
                 <Text style={styles.deleteMessage}>
-                  {`This will remove "${pendingDelete.titleTranslation}" and its references in the dictionary.`}
+                  {pendingDelete.kind === 'story'
+                    ? `This will remove "${pendingDelete.story.titleTranslation}" and its references in the dictionary.`
+                    : `This will remove "${pendingDelete.book.titleTranslation}", its ${pendingDelete.book.chapterStoryIds.length} written chapter${pendingDelete.book.chapterStoryIds.length === 1 ? '' : 's'}, and all dictionary references.`}
                 </Text>
                 <View style={ms.buttonRow}>
                   <Pressable
@@ -146,6 +210,53 @@ export default function HomeScreen() {
         </Pressable>
       </Modal>
     </View>
+  );
+}
+
+/**
+ * Wraps BookCard with the per-book progress lookups so the home screen render
+ * stays light (no inline reduce on every list item).
+ */
+function BookCardItem({
+  book,
+  onPress,
+  onDelete,
+}: {
+  book: Book;
+  onPress: () => void;
+  onDelete: () => void;
+}) {
+  const { getStoryById } = useUserStories();
+  const { hasProgress, getProgress } = useStoryProgress();
+
+  let chaptersCompleted = 0;
+  let readingChapter: number | null = null;
+  for (let i = 0; i < book.chapterStoryIds.length; i++) {
+    const story = getStoryById(book.chapterStoryIds[i]);
+    if (!story) continue;
+    if (hasProgress(story.id)) {
+      const progress = getProgress(story.id);
+      if (progress >= story.sentences.length - 1) {
+        chaptersCompleted++;
+      } else if (readingChapter === null) {
+        readingChapter = i + 1;
+      }
+    }
+  }
+
+  const completed =
+    book.chapterStoryIds.length === book.chapters.length &&
+    chaptersCompleted === book.chapters.length;
+
+  return (
+    <BookCard
+      book={book}
+      readingChapter={readingChapter}
+      chaptersCompleted={chaptersCompleted}
+      completed={completed}
+      onPress={onPress}
+      onDelete={onDelete}
+    />
   );
 }
 
