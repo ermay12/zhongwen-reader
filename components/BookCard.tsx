@@ -39,15 +39,9 @@ export default function BookCard({
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.content}>
-        <View style={styles.titleRow}>
-          <View style={styles.badge}>
-            <Ionicons name="book" size={12} color={Colors.primary} />
-            <Text style={styles.badgeText}>BOOK</Text>
-          </View>
-          <Text style={styles.title} numberOfLines={1}>
-            {book.title}
-          </Text>
-        </View>
+        <Text style={styles.title} numberOfLines={1}>
+          {book.title}
+        </Text>
         <Text style={styles.subtitle}>{book.titleTranslation}</Text>
         <Text style={styles.progress}>{progressLabel}</Text>
       </View>
@@ -91,32 +85,11 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 4,
-  },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: Colors.translationBg,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  badgeText: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: Colors.primary,
-    letterSpacing: 0.5,
-  },
   title: {
-    flex: 1,
     fontSize: 18,
     fontWeight: '700',
     color: Colors.text,
+    marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
