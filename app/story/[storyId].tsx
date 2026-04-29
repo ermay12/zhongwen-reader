@@ -1,21 +1,27 @@
 import CharacterWritingModal from '@/components/CharacterWritingModal';
+import ConfirmAudioModal from '@/components/ConfirmAudioModal';
 import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
+import { useSentencePlayback } from '@/hooks/useSentencePlayback';
 import { useSettings } from '@/hooks/useSettings';
+import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
-import { useWordStore } from '@/hooks/useWordStore';
+import { estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
 import { Sentence, Word } from '@/types/story';
-import { useLocalSearchParams, useNavigation } from 'expo-router';
-import * as Speech from 'expo-speech';
+import { Ionicons } from '@expo/vector-icons';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const WRITING_GATE_DELAY_MS = 5000;
+type AudioState =
+  | { kind: 'idle' }
+  | { kind: 'generating' }
+  | { kind: 'error'; message: string };
 
 export default function StoryScreen() {
   const { storyId } = useLocalSearchParams<{ storyId: string }>();
@@ -24,27 +30,89 @@ export default function StoryScreen() {
   const navigation = useNavigation();
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { indexSentence } = useDictionary();
-  const { getWordStatus } = useWordStore();
   const { width } = useWindowDimensions();
   const { settings } = useSettings();
+  const { hasAudio, setAudio } = useStoryAudio();
+
+  const sentences = useMemo(() => story?.sentences ?? [], [story]);
+  const playback = useSentencePlayback(storyId, sentences);
+  const audioPresent = storyId ? hasAudio(storyId) : false;
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
   const [writingWord, setWritingWord] = useState<Word | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
-  // Resets every time the active sentence changes. Practice state is per-visit only:
-  // swiping past a sentence doesn't satisfy practice; landing on it for 5s does.
-  const [sentencePracticed, setSentencePracticed] = useState<Set<string>>(new Set());
-  const [timerElapsed, setTimerElapsed] = useState(false);
-  // Banner only appears after the user actually tries to leave without practicing.
-  const [showLockBanner, setShowLockBanner] = useState(false);
+  const [audioState, setAudioState] = useState<AudioState>({ kind: 'idle' });
+  const [confirmVisible, setConfirmVisible] = useState(false);
   const hasScrolledToSaved = useRef(false);
 
-  useEffect(() => {
-    if (story) {
-      navigation.setOptions({ title: story.title });
+  const creditEstimate = useMemo(
+    () => (story ? estimateAudioCredits(story.sentences) : 0),
+    [story],
+  );
+
+  const runGenerateAudio = useCallback(async () => {
+    if (!story || !storyId) return;
+    if (audioState.kind === 'generating') return;
+    setAudioState({ kind: 'generating' });
+    try {
+      const result = await generateStoryAudio(
+        storyId,
+        story.sentences,
+        settings.elevenLabsApiKey,
+        settings.elevenLabsVoiceId,
+      );
+      await setAudio(result);
+      setAudioState({ kind: 'idle' });
+    } catch (e: any) {
+      setAudioState({
+        kind: 'error',
+        message: e?.message ?? 'Failed to generate audio.',
+      });
     }
-  }, [story, navigation]);
+  }, [audioState.kind, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId, story, storyId]);
+
+  const handleAudioButtonPress = useCallback(() => {
+    if (audioState.kind === 'generating') return;
+    setConfirmVisible(true);
+  }, [audioState.kind]);
+
+  const handleConfirm = useCallback(() => {
+    setConfirmVisible(false);
+    runGenerateAudio();
+  }, [runGenerateAudio]);
+
+  const handleOpenSettings = useCallback(() => {
+    setConfirmVisible(false);
+    router.push('/settings' as any);
+  }, []);
+
+  useEffect(() => {
+    if (!story) return;
+    navigation.setOptions({
+      title: story.title,
+      headerRight: () => (
+        <Pressable
+          onPress={handleAudioButtonPress}
+          style={({ pressed }) => [
+            styles.headerButton,
+            pressed && styles.headerButtonPressed,
+          ]}
+          accessibilityLabel={audioPresent ? 'Regenerate audio' : 'Generate audio'}
+        >
+          {audioState.kind === 'generating' ? (
+            <ActivityIndicator size="small" color={Colors.textLight} />
+          ) : (
+            <Ionicons
+              name={audioPresent ? 'musical-notes' : 'musical-notes-outline'}
+              size={22}
+              color={Colors.textLight}
+            />
+          )}
+        </Pressable>
+      ),
+    });
+  }, [story, navigation, audioPresent, audioState.kind, handleAudioButtonPress]);
 
   // Scroll to saved progress once loaded
   useEffect(() => {
@@ -61,35 +129,6 @@ export default function StoryScreen() {
     }
   }, [isLoaded, storyId, story, getProgress, indexSentence]);
 
-  // 5s timer + practice set + banner all reset whenever the current sentence changes.
-  useEffect(() => {
-    setTimerElapsed(false);
-    setSentencePracticed(new Set());
-    setShowLockBanner(false);
-    const t = setTimeout(() => setTimerElapsed(true), WRITING_GATE_DELAY_MS);
-    return () => clearTimeout(t);
-  }, [currentPage]);
-
-  // Words in the current sentence that need writing practice and haven't been practiced this session.
-  const pendingWritingWords = useMemo(() => {
-    if (!story) return [] as string[];
-    const sentence = story.sentences[currentPage];
-    if (!sentence) return [];
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (const w of sentence.words) {
-      if (!w.chinese || !w.normalizedPinyin) continue;
-      if (seen.has(w.chinese)) continue;
-      if (getWordStatus(w.chinese) !== 'writing') continue;
-      if (sentencePracticed.has(w.chinese)) continue;
-      seen.add(w.chinese);
-      out.push(w.chinese);
-    }
-    return out;
-  }, [story, currentPage, getWordStatus, sentencePracticed]);
-
-  const isLocked = timerElapsed && pendingWritingWords.length > 0;
-
   const handlePageChange = useCallback(
     (index: number) => {
       setCurrentPage(index);
@@ -98,34 +137,24 @@ export default function StoryScreen() {
         indexSentence(storyId, index, story.sentences[index].words);
       }
       if (story) {
-        Speech.stop();
-        Speech.speak(story.sentences[index].chineseText, { language: 'zh-CN', rate: settings.sentencePlaybackRate, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
+        playback.play(index);
       }
     },
-    [storyId, setProgress, story, settings.ttsVoiceIdentifier, settings.sentencePlaybackRate, indexSentence],
+    [storyId, setProgress, story, playback, indexSentence],
   );
 
   const handleSliderChange = useCallback(
     (index: number) => {
       if (index === currentPage) return;
-      if (isLocked && index > currentPage) {
-        setShowLockBanner(true);
-        return;
-      }
       flatListRef.current?.scrollToIndex({ index, animated: false });
       handlePageChange(index);
     },
-    [currentPage, handlePageChange, isLocked],
+    [currentPage, handlePageChange],
   );
 
   const handleWordPress = useCallback((word: Word) => {
-    const status = word.chinese ? getWordStatus(word.chinese) : 'new';
-    if (status === 'writing') {
-      setWritingWord(word);
-    } else {
-      setSelectedWord(word);
-    }
-  }, [getWordStatus]);
+    setSelectedWord(word);
+  }, []);
 
   const handleCloseModal = useCallback(() => {
     setSelectedWord(null);
@@ -135,17 +164,9 @@ export default function StoryScreen() {
     setWritingWord(null);
   }, []);
 
-  const handleWritingSubmit = useCallback((w: Word) => {
+  const handleWritingSubmit = useCallback(() => {
+    // Writing practice from the reader is purely optional — no SRS recording.
     setWritingWord(null);
-    if (w.chinese) {
-      setSentencePracticed((prev) => {
-        if (prev.has(w.chinese)) return prev;
-        const next = new Set(prev);
-        next.add(w.chinese);
-        return next;
-      });
-    }
-    setSelectedWord(w);
   }, []);
 
   const handleStartWritingPractice = useCallback((w: Word) => {
@@ -179,6 +200,23 @@ export default function StoryScreen() {
         onIndexChange={handleSliderChange}
       />
 
+      {audioState.kind === 'generating' && (
+        <View style={styles.audioBanner}>
+          <ActivityIndicator size="small" color={Colors.primary} />
+          <Text style={styles.audioBannerText}>Generating audio…</Text>
+        </View>
+      )}
+      {audioState.kind === 'error' && (
+        <Pressable
+          onPress={() => setAudioState({ kind: 'idle' })}
+          style={styles.audioErrorBanner}
+        >
+          <Ionicons name="warning-outline" size={16} color={Colors.wordWritingText} />
+          <Text style={styles.audioErrorText}>{audioState.message}</Text>
+          <Ionicons name="close" size={16} color={Colors.wordWritingText} />
+        </Pressable>
+      )}
+
       <FlatList
         ref={flatListRef}
         data={story.sentences}
@@ -193,12 +231,6 @@ export default function StoryScreen() {
         })}
         onMomentumScrollEnd={(e) => {
           const index = Math.round(e.nativeEvent.contentOffset.x / width);
-          if (isLocked && index > currentPage) {
-            // Snap back; surface the "practice to continue" banner now that the user tried.
-            flatListRef.current?.scrollToIndex({ index: currentPage, animated: true });
-            setShowLockBanner(true);
-            return;
-          }
           if (index !== currentPage) {
             handlePageChange(index);
           }
@@ -208,9 +240,7 @@ export default function StoryScreen() {
             <SentencePage
               sentence={item}
               onWordPress={handleWordPress}
-              practicedSet={index === currentPage ? sentencePracticed : undefined}
-              isWritingLocked={index === currentPage && isLocked && showLockBanner}
-              pendingWritingWords={index === currentPage ? pendingWritingWords : undefined}
+              onPlaySentence={() => playback.play(index)}
             />
           </View>
         )}
@@ -225,6 +255,18 @@ export default function StoryScreen() {
         word={writingWord}
         onClose={handleCloseWriting}
         onSubmit={handleWritingSubmit}
+      />
+      <ConfirmAudioModal
+        visible={confirmVisible}
+        storyLabel={story.titleTranslation || story.title}
+        sentenceCount={story.sentences.length}
+        creditEstimate={creditEstimate}
+        voiceId={settings.elevenLabsVoiceId}
+        alreadyHasAudio={audioPresent}
+        apiKeyReady={!!settings.elevenLabsApiKey}
+        onConfirm={handleConfirm}
+        onCancel={() => setConfirmVisible(false)}
+        onOpenSettings={handleOpenSettings}
       />
     </SafeAreaView>
   );
@@ -244,5 +286,45 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 18,
     color: Colors.textSecondary,
+  },
+  headerButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 4,
+  },
+  headerButtonPressed: {
+    opacity: 0.6,
+  },
+  audioBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    backgroundColor: Colors.translationBg,
+  },
+  audioBannerText: {
+    color: Colors.text,
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  audioErrorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    backgroundColor: '#FDECEA',
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.wordWritingText,
+  },
+  audioErrorText: {
+    flex: 1,
+    color: Colors.wordWritingText,
+    fontSize: 13,
+    fontWeight: '600',
   },
 });

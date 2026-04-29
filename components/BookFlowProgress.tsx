@@ -29,5 +29,15 @@ export default function BookFlowProgress({ flow }: { flow: BookFlowState }) {
       </View>
     );
   }
+  if (flow.kind === 'audio') {
+    return (
+      <View style={sharedModalStyles.centerBlock}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+        <Text style={sharedModalStyles.statusText}>
+          {`Generating audio for chapter ${flow.chapterNumber}…`}
+        </Text>
+      </View>
+    );
+  }
   return null;
 }

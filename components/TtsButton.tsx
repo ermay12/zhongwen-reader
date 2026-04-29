@@ -10,12 +10,19 @@ interface TtsButtonProps {
   language?: string;
   size?: number;
   rate?: number;
+  /** When provided, overrides the default Speech.speak behavior — used by sentence-level
+   *  playback that may route through ElevenLabs audio instead. */
+  onPress?: () => void;
 }
 
-export default function TtsButton({ text, language = 'zh-CN', rate = 0.3, size = 24 }: TtsButtonProps) {
+export default function TtsButton({ text, language = 'zh-CN', rate = 0.3, size = 24, onPress }: TtsButtonProps) {
   const { settings } = useSettings();
 
   const handlePress = () => {
+    if (onPress) {
+      onPress();
+      return;
+    }
     Speech.stop();
     Speech.speak(text, { language, rate, ...(settings.ttsVoiceIdentifier ? { voice: settings.ttsVoiceIdentifier } : {}) });
   };

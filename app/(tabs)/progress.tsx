@@ -1,4 +1,5 @@
 import { Colors } from '@/constants/theme';
+import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { DailyProgress, useWordStore } from '@/hooks/useWordStore';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -121,13 +122,18 @@ export default function ProgressScreen() {
   const {
     learnedCount,
     seenCount,
-    charsLearnedCount,
     dailyProgress,
-    dailyCharsProgress,
-    isLoaded,
+    isLoaded: wordsLoaded,
   } = useWordStore();
+  const {
+    isLoaded: srsLoaded,
+    readingLevel2PlusCount,
+    writingLevel2PlusCount,
+    dailyReading,
+    dailyWriting,
+  } = useSpacedRepetition();
 
-  if (!isLoaded) {
+  if (!wordsLoaded || !srsLoaded) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={Colors.primary} />
@@ -136,26 +142,35 @@ export default function ProgressScreen() {
   }
 
   const wordsChartDays = chartDayCount(dailyProgress);
-  const charsChartDays = chartDayCount(dailyCharsProgress);
+  const readingChartDays = chartDayCount(dailyReading);
+  const writingChartDays = chartDayCount(dailyWriting);
 
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Ionicons name="library" size={28} color={Colors.primary} />
+            <Ionicons name="library" size={24} color={Colors.primary} />
             <Text style={styles.statNumber}>{seenCount}</Text>
-            <Text style={styles.statLabel}>Words</Text>
+            <Text style={styles.statLabel}>Words seen</Text>
           </View>
           <View style={styles.statCard}>
-            <Ionicons name="checkmark-circle" size={28} color="#F5C842" />
+            <Ionicons name="checkmark-circle" size={24} color="#F5C842" />
             <Text style={styles.statNumber}>{learnedCount}</Text>
-            <Text style={styles.statLabel}>Learned</Text>
+            <Text style={styles.statLabel}>Words learned</Text>
+          </View>
+        </View>
+
+        <View style={styles.statsRow}>
+          <View style={styles.statCard}>
+            <Ionicons name="eye" size={24} color={Colors.primary} />
+            <Text style={styles.statNumber}>{readingLevel2PlusCount}</Text>
+            <Text style={styles.statLabel}>Reading L2+</Text>
           </View>
           <View style={styles.statCard}>
-            <Ionicons name="create" size={28} color={Colors.textSecondary} />
-            <Text style={styles.statNumber}>{charsLearnedCount}</Text>
-            <Text style={styles.statLabel}>Characters</Text>
+            <Ionicons name="brush" size={24} color={Colors.primary} />
+            <Text style={styles.statNumber}>{writingLevel2PlusCount}</Text>
+            <Text style={styles.statLabel}>Writing L2+</Text>
           </View>
         </View>
 
@@ -167,10 +182,18 @@ export default function ProgressScreen() {
           barColorActive={Colors.primary}
         />
 
-        <Text style={styles.sectionHeader}>Characters Learned (Last {charsChartDays} Days)</Text>
+        <Text style={styles.sectionHeader}>Reading Level 2+ (Last {readingChartDays} Days)</Text>
         <BarChart
-          progress={dailyCharsProgress}
-          emptyLabel="Practice writing characters to see your progress!"
+          progress={dailyReading}
+          emptyLabel="Practice reading hanzi to see your progress!"
+          barColor={Colors.primaryLight}
+          barColorActive={Colors.primary}
+        />
+
+        <Text style={styles.sectionHeader}>Writing Level 2+ (Last {writingChartDays} Days)</Text>
+        <BarChart
+          progress={dailyWriting}
+          emptyLabel="Practice writing hanzi to see your progress!"
           barColor={Colors.primaryLight}
           barColorActive={Colors.primary}
         />
@@ -205,17 +228,17 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: 16,
+    padding: 14,
     alignItems: 'center',
-    gap: 6,
+    gap: 4,
   },
   statNumber: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: Colors.text,
   },
   statLabel: {
-    fontSize: 13,
+    fontSize: 12,
     color: Colors.textSecondary,
     fontWeight: '500',
   },

@@ -14,20 +14,14 @@ import WordPlaybackControls from '@/components/WordPlaybackControls';
 interface SentencePageProps {
   sentence: Sentence;
   onWordPress: (word: Word) => void;
-  /** Chinese keys of words practiced this story session (treated as 'learned' visually). */
-  practicedSet?: ReadonlySet<string>;
-  /** When true, show a lock banner prompting the user to finish writing practice. */
-  isWritingLocked?: boolean;
-  /** Chinese keys still pending practice; used in the banner. */
-  pendingWritingWords?: string[];
+  /** Replacement for the sentence-level TTS button — called instead of Speech.speak. */
+  onPlaySentence?: () => void;
 }
 
 export default function SentencePage({
   sentence,
   onWordPress,
-  practicedSet,
-  isWritingLocked,
-  pendingWritingWords,
+  onPlaySentence,
 }: SentencePageProps) {
   const { settings } = useSettings();
   const [showTranslation, setShowTranslation] = useState(false);
@@ -94,19 +88,9 @@ export default function SentencePage({
             word={word}
             onPress={onWordPress}
             isFamiliar={familiarWords.has(word.chinese)}
-            isPracticed={practicedSet?.has(word.chinese)}
           />
         ))}
       </View>
-
-      {isWritingLocked && pendingWritingWords && pendingWritingWords.length > 0 && (
-        <View style={styles.lockBanner}>
-          <Ionicons name="lock-closed" size={16} color={Colors.wordWritingText} />
-          <Text style={styles.lockBannerText}>
-            Practice writing {pendingWritingWords.join(' · ')} to continue
-          </Text>
-        </View>
-      )}
 
       <View style={styles.controls}>
         <Pressable
@@ -128,7 +112,11 @@ export default function SentencePage({
         )}
 
         <View style={styles.audioRow}>
-          <TtsButton text={sentence.chineseText} rate={settings.sentencePlaybackRate} />
+          <TtsButton
+            text={sentence.chineseText}
+            rate={settings.sentencePlaybackRate}
+            onPress={onPlaySentence}
+          />
           <Pressable
             onPress={handleCopy}
             style={({ pressed }) => [styles.copyButton, pressed && styles.pressed]}
@@ -197,23 +185,5 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  lockBanner: {
-    marginTop: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Colors.wordWritingText,
-    backgroundColor: '#FDECEA',
-  },
-  lockBannerText: {
-    flex: 1,
-    color: Colors.wordWritingText,
-    fontSize: 14,
-    fontWeight: '600',
   },
 });

@@ -42,6 +42,7 @@ export default function SettingsScreen() {
   const [loading, setLoading] = useState(true);
   const [voicesExpanded, setVoicesExpanded] = useState(false);
   const [apiKeyVisible, setApiKeyVisible] = useState(false);
+  const [elevenLabsKeyVisible, setElevenLabsKeyVisible] = useState(false);
 
   useEffect(() => {
     async function loadVoices(retries = 2) {
@@ -293,6 +294,55 @@ export default function SettingsScreen() {
         </View>
         <Text style={styles.familiarHint}>
           Used for generating custom stories. Stored only on this device.
+        </Text>
+      </View>
+
+      {/* ElevenLabs API Key */}
+      <Text style={styles.sectionHeader}>ElevenLabs API Key</Text>
+      <View style={styles.card}>
+        <View style={styles.apiKeyRow}>
+          <TextInput
+            style={styles.apiKeyInput}
+            value={settings.elevenLabsApiKey}
+            onChangeText={(v) => setSetting('elevenLabsApiKey', v)}
+            placeholder="sk_..."
+            placeholderTextColor={Colors.textSecondary}
+            autoCapitalize="none"
+            autoCorrect={false}
+            secureTextEntry={!elevenLabsKeyVisible}
+          />
+          <Pressable
+            onPress={() => setElevenLabsKeyVisible((prev) => !prev)}
+            style={({ pressed }) => [styles.apiKeyEye, pressed && styles.pressed]}
+          >
+            <Ionicons
+              name={elevenLabsKeyVisible ? 'eye-off-outline' : 'eye-outline'}
+              size={20}
+              color={Colors.textSecondary}
+            />
+          </Pressable>
+        </View>
+        <Text style={styles.familiarHint}>
+          Optional. When set, you can generate per-sentence audio for stories and chapters.
+        </Text>
+      </View>
+
+      {/* ElevenLabs Voice ID */}
+      <Text style={styles.sectionHeader}>ElevenLabs Voice ID</Text>
+      <View style={styles.card}>
+        <View style={styles.apiKeyRow}>
+          <TextInput
+            style={styles.apiKeyInput}
+            value={settings.elevenLabsVoiceId}
+            onChangeText={(v) => setSetting('elevenLabsVoiceId', v.trim())}
+            placeholder="W8lBaQb9YIoddhxfQNLP"
+            placeholderTextColor={Colors.textSecondary}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+        </View>
+        <Text style={styles.familiarHint}>
+          Default is Siqi Liu (Mandarin). Paste any ElevenLabs voice ID.
         </Text>
       </View>
 

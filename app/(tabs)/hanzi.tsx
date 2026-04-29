@@ -1,0 +1,209 @@
+import { Colors } from '@/constants/theme';
+import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
+import { characterCounts } from '@/lib/spacedRepetition';
+import { SrsMode } from '@/types/spacedRepetition';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useMemo } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+interface ModeCardProps {
+  mode: SrsMode;
+  title: string;
+  description: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  l1: number;
+  l2: number;
+  l3: number;
+  canPractice: boolean;
+}
+
+function ModeCard({ mode, title, description, icon, l1, l2, l3, canPractice }: ModeCardProps) {
+  const total = l1 + l2 + l3;
+  return (
+    <View style={styles.modeCard}>
+      <View style={styles.modeHeader}>
+        <Ionicons name={icon} size={24} color={Colors.primary} />
+        <Text style={styles.modeTitle}>{title}</Text>
+      </View>
+      <Text style={styles.modeDescription}>{description}</Text>
+
+      <View style={styles.levelRow}>
+        <View style={styles.levelCell}>
+          <Text style={[styles.levelNumber, { color: Colors.wordWritingText }]}>{l1}</Text>
+          <Text style={styles.levelCellLabel}>Level 1</Text>
+        </View>
+        <View style={styles.levelCell}>
+          <Text style={[styles.levelNumber, { color: '#F5C842' }]}>{l2}</Text>
+          <Text style={styles.levelCellLabel}>Level 2</Text>
+        </View>
+        <View style={styles.levelCell}>
+          <Text style={[styles.levelNumber, { color: Colors.primary }]}>{l3}</Text>
+          <Text style={styles.levelCellLabel}>Level 3</Text>
+        </View>
+      </View>
+
+      <Pressable
+        onPress={() => router.push({ pathname: '/hanzi/practice' as any, params: { mode } })}
+        disabled={!canPractice}
+        style={({ pressed }) => [
+          styles.practiceButton,
+          !canPractice && styles.practiceButtonDisabled,
+          pressed && canPractice && styles.pressed,
+        ]}
+      >
+        <Text style={styles.practiceButtonText}>
+          {total === 0 ? 'Start practicing' : 'Continue practicing'}
+        </Text>
+      </Pressable>
+
+      {!canPractice && (
+        <Text style={styles.lockedText}>
+          Mark some words as “learned” first — characters from learned words become available here.
+        </Text>
+      )}
+    </View>
+  );
+}
+
+export default function HanziScreen() {
+  const {
+    isLoaded,
+    readingState,
+    writingState,
+    candidates,
+  } = useSpacedRepetition();
+
+  const readingCounts = useMemo(() => characterCounts(readingState), [readingState]);
+  const writingCounts = useMemo(() => characterCounts(writingState), [writingState]);
+
+  if (!isLoaded) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
+
+  const haveAnyChars = candidates.length > 0;
+  const readingCanPractice = haveAnyChars || Object.keys(readingState.characters).length > 0;
+  const writingCanPractice = haveAnyChars || Object.keys(writingState.characters).length > 0;
+
+  return (
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.header}>Hanzi Practice</Text>
+        <Text style={styles.subheader}>
+          Drill the characters from words you’ve marked as learned. Reading and writing progress is tracked separately.
+        </Text>
+
+        <View style={styles.legend}>
+          <Text style={styles.legendTitle}>The three levels</Text>
+          <View style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: Colors.wordWritingText }]} />
+            <Text style={styles.legendText}>
+              <Text style={styles.legendStrong}>Level 1</Text> — don’t know it well yet (shown often)
+            </Text>
+          </View>
+          <View style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: '#F5C842' }]} />
+            <Text style={styles.legendText}>
+              <Text style={styles.legendStrong}>Level 2</Text> — know it OK (shown less)
+            </Text>
+          </View>
+          <View style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: Colors.primary }]} />
+            <Text style={styles.legendText}>
+              <Text style={styles.legendStrong}>Level 3</Text> — mastered (shown rarely)
+            </Text>
+          </View>
+        </View>
+
+        <ModeCard
+          mode="reading"
+          title="Reading"
+          description="A character is shown — type its pinyin."
+          icon="eye-outline"
+          l1={readingCounts[1]}
+          l2={readingCounts[2]}
+          l3={readingCounts[3]}
+          canPractice={readingCanPractice}
+        />
+
+        <ModeCard
+          mode="writing"
+          title="Writing"
+          description="The pinyin is shown — write the character."
+          icon="brush-outline"
+          l1={writingCounts[1]}
+          l2={writingCounts[2]}
+          l3={writingCounts[3]}
+          canPractice={writingCanPractice}
+        />
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Colors.background },
+  loading: {
+    flex: 1, backgroundColor: Colors.background,
+    justifyContent: 'center', alignItems: 'center',
+  },
+  content: { padding: 16, paddingBottom: 32, gap: 16 },
+  header: { fontSize: 22, fontWeight: '600', color: Colors.text },
+  subheader: { fontSize: 14, color: Colors.textSecondary, lineHeight: 20 },
+  legend: {
+    backgroundColor: Colors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 14,
+    gap: 8,
+  },
+  legendTitle: {
+    fontSize: 13, fontWeight: '600', color: Colors.textSecondary,
+    textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 2,
+  },
+  legendRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  legendDot: { width: 10, height: 10, borderRadius: 5 },
+  legendText: { flex: 1, fontSize: 13, color: Colors.text },
+  legendStrong: { fontWeight: '700' },
+  modeCard: {
+    backgroundColor: Colors.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 16,
+    gap: 12,
+  },
+  modeHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  modeTitle: { fontSize: 18, fontWeight: '600', color: Colors.text },
+  modeDescription: { fontSize: 14, color: Colors.textSecondary },
+  levelRow: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 4 },
+  levelCell: { alignItems: 'center', gap: 2 },
+  levelNumber: { fontSize: 26, fontWeight: '700' },
+  levelCellLabel: { fontSize: 12, color: Colors.textSecondary, fontWeight: '500' },
+  practiceButton: {
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  practiceButtonDisabled: {
+    backgroundColor: Colors.border,
+  },
+  practiceButtonText: {
+    color: Colors.textLight,
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  lockedText: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    fontStyle: 'italic',
+  },
+  pressed: { opacity: 0.6 },
+});

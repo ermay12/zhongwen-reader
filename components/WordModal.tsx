@@ -1,6 +1,6 @@
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
-import { useDictionary, DictionaryEntry } from '@/hooks/useDictionary';
+import { DictionaryEntry, useDictionary } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
 import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
@@ -23,44 +23,19 @@ interface WordModalProps {
   onStartWritingPractice?: (word: Word) => void;
 }
 
-export const STAGE_LABEL: Record<WordStatus, string> = {
-  'new': 'New',
-  'seen': 'Learning',
-  'learned': 'Learned',
-  'writing': 'Writing practice',
-  'char-only': 'Character only',
-  'mastered': 'Mastered',
+export const STATUS_LABEL: Record<WordStatus, string> = {
+  new: 'New',
+  seen: 'Learning',
+  learned: 'Learned',
 };
 
-function getStageButtons(status: WordStatus): { back?: string; forward?: string } {
-  switch (status) {
-    case 'new':
-    case 'seen':
-      return { forward: 'I know this word' };
-    case 'learned':
-      return { back: 'Still learning', forward: 'Next: character only →' };
-    case 'char-only':
-      return { back: '← Back', forward: 'Start writing practice →' };
-    case 'writing':
-      return { back: '← Back', forward: 'Mark as mastered →' };
-    case 'mastered':
-      return { back: '← Back to writing practice' };
-  }
-}
-
 export default function WordModal({ word, onClose, onStartWritingPractice }: WordModalProps) {
-  const {
-    markSeen,
-    getWordStatus,
-    advanceStage,
-    retreatStage,
-  } = useWordStore();
+  const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
   const { getStoryById } = useUserStories();
 
   const status: WordStatus = word && word.chinese ? getWordStatus(word.chinese) : 'new';
-  const { back, forward } = getStageButtons(status);
 
   const [showSentences, setShowSentences] = useState(false);
   const [dictEntry, setDictEntry] = useState<DictionaryEntry | null>(null);
@@ -107,23 +82,12 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
     return refs;
   }, [dictEntry, getStoryById]);
 
-  const handleBack = () => {
+  const handleToggleLearned = () => {
     if (!word) return;
-    retreatStage(word.chinese);
-  };
-
-  const handleForward = () => {
-    if (!word) return;
-    if (status === 'char-only' && onStartWritingPractice) {
-      // Advance to 'writing' and jump straight into the writing test.
-      advanceStage(word.chinese);
-      onClose();
-      onStartWritingPractice(word);
-      return;
-    }
-    advanceStage(word.chinese);
-    if (status === 'seen' || status === 'new') {
-      onClose();
+    if (status === 'learned') {
+      unmarkLearned(word.chinese);
+    } else {
+      markLearned(word.chinese);
     }
   };
 
@@ -165,27 +129,25 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
 
               <TtsButton text={word.chinese} size={28} />
 
-              <View style={styles.stageBadge}>
-                <Text style={styles.stageBadgeText}>Stage: {STAGE_LABEL[status]}</Text>
-              </View>
-
-              <View style={styles.stageButtonRow}>
-                {back && (
-                  <Pressable
-                    onPress={handleBack}
-                    style={({ pressed }) => [styles.stageButtonSecondary, pressed && styles.pressed]}
+              <View style={styles.actionRow}>
+                <Pressable
+                  onPress={handleToggleLearned}
+                  style={({ pressed }) => [
+                    styles.actionButton,
+                    status === 'learned' ? styles.actionButtonSecondary : styles.actionButtonPrimary,
+                    pressed && styles.pressed,
+                  ]}
+                >
+                  <Text
+                    style={
+                      status === 'learned'
+                        ? styles.actionButtonSecondaryText
+                        : styles.actionButtonPrimaryText
+                    }
                   >
-                    <Text style={styles.stageButtonSecondaryText} numberOfLines={2}>{back}</Text>
-                  </Pressable>
-                )}
-                {forward && (
-                  <Pressable
-                    onPress={handleForward}
-                    style={({ pressed }) => [styles.stageButtonPrimary, pressed && styles.pressed]}
-                  >
-                    <Text style={styles.stageButtonPrimaryText} numberOfLines={2}>{forward}</Text>
-                  </Pressable>
-                )}
+                    {status === 'learned' ? 'Mark as still learning' : 'I know this word'}
+                  </Text>
+                </Pressable>
               </View>
 
               <Pressable
@@ -309,55 +271,50 @@ const styles = StyleSheet.create({
     color: Colors.text,
     textAlign: 'center',
   },
-  stageBadge: {
-    backgroundColor: Colors.translationBg,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    marginTop: 4,
-  },
-  stageBadgeText: {
-    fontSize: 13,
-    color: Colors.textSecondary,
-    fontWeight: '600',
-  },
-  stageButtonRow: {
+  actionRow: {
     flexDirection: 'row',
     gap: 8,
     width: '100%',
     marginTop: 4,
   },
-  stageButtonPrimary: {
+  actionButton: {
     flex: 1,
-    backgroundColor: Colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stageButtonSecondary: {
-    flex: 1,
+  actionButtonPrimary: {
+    backgroundColor: Colors.primary,
+  },
+  actionButtonSecondary: {
     backgroundColor: Colors.translationBg,
     borderWidth: 1,
     borderColor: Colors.border,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  stageButtonPrimaryText: {
+  actionButtonPrimaryText: {
     color: Colors.textLight,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
   },
-  stageButtonSecondaryText: {
+  actionButtonSecondaryText: {
     color: Colors.text,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
+  },
+  practiceLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+  },
+  practiceLinkText: {
+    fontSize: 14,
+    color: Colors.primary,
+    fontWeight: '500',
   },
   pressed: {
     opacity: 0.6,

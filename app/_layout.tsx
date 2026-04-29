@@ -1,6 +1,8 @@
 import { Colors } from "@/constants/theme";
 import { DictionaryProvider } from "@/hooks/useDictionary";
 import { SettingsProvider } from "@/hooks/useSettings";
+import { SpacedRepetitionProvider } from "@/hooks/useSpacedRepetition";
+import { StoryAudioProvider } from "@/hooks/useStoryAudio";
 import { StoryProgressProvider } from "@/hooks/useStoryProgress";
 import { UserBooksProvider } from "@/hooks/useUserBooks";
 import { UserStoriesProvider } from "@/hooks/useUserStories";
@@ -15,8 +17,10 @@ export default function RootLayout() {
       <WordStoreProvider>
         <StoryProgressProvider>
           <DictionaryProvider>
+          <StoryAudioProvider>
           <UserStoriesProvider>
           <UserBooksProvider>
+          <SpacedRepetitionProvider>
           <Stack
             screenOptions={{
               headerStyle: { backgroundColor: Colors.primary },
@@ -37,10 +41,13 @@ export default function RootLayout() {
             />
             <Stack.Screen name="story/[storyId]" options={{ title: "" }} />
             <Stack.Screen name="book/[bookId]" options={{ title: "" }} />
+            <Stack.Screen name="hanzi/practice" options={{ title: "" }} />
             <Stack.Screen name="settings" options={{ title: "Settings" }} />
           </Stack>
+          </SpacedRepetitionProvider>
           </UserBooksProvider>
           </UserStoriesProvider>
+          </StoryAudioProvider>
           </DictionaryProvider>
         </StoryProgressProvider>
       </WordStoreProvider>

@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Story } from '@/types/story';
 import { stories as staticStories } from '@/data/storyIndex';
 import { useDictionary } from '@/hooks/useDictionary';
+import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 
 const USER_STORY_IDS_KEY = '@zhongguo/userStoryIds';
@@ -24,6 +25,7 @@ export function UserStoriesProvider({ children }: { children: React.ReactNode })
   const [isLoaded, setIsLoaded] = useState(false);
   const { purgeStory } = useDictionary();
   const { removeProgress } = useStoryProgress();
+  const { removeAudio } = useStoryAudio();
 
   useEffect(() => {
     async function load() {
@@ -80,13 +82,14 @@ export function UserStoriesProvider({ children }: { children: React.ReactNode })
       await AsyncStorage.removeItem(USER_STORY_PREFIX + id);
       await purgeStory(id);
       removeProgress(id);
+      await removeAudio(id);
       setUserStories((prev) => {
         const next = prev.filter((s) => s.id !== id);
         persistIds(next).catch((e) => console.error('Failed to persist user story ids', e));
         return next;
       });
     },
-    [persistIds, purgeStory, removeProgress],
+    [persistIds, purgeStory, removeProgress, removeAudio],
   );
 
   const allStories = useMemo(

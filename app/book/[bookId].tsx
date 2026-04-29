@@ -1,16 +1,20 @@
 import BookFlowProgress from '@/components/BookFlowProgress';
+import ConfirmAudioModal from '@/components/ConfirmAudioModal';
 import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
 import { Colors } from '@/constants/theme';
 import { useBookFlow } from '@/hooks/useBookFlow';
+import { useSettings } from '@/hooks/useSettings';
+import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
+import { estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
 import { ChapterSummary } from '@/types/book';
 import { Story } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import React, { useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ONES = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
@@ -37,6 +41,18 @@ export default function BookDetailScreen() {
   const { getStoryById } = useUserStories();
   const { getProgress, hasProgress } = useStoryProgress();
   const { flow, isBusy, continueBook, reset } = useBookFlow();
+  const { settings } = useSettings();
+  const { hasAudio, setAudio } = useStoryAudio();
+
+  // Per-chapter audio-only generation state, keyed by storyId.
+  const [audioGenIds, setAudioGenIds] = useState<Set<string>>(new Set());
+  const [audioError, setAudioError] = useState<string | null>(null);
+  // Whether the next chapter write should also generate audio.
+  const [withAudio, setWithAudio] = useState(false);
+  // Story currently pending confirmation for after-the-fact audio generation.
+  const [confirmStory, setConfirmStory] = useState<Story | null>(null);
+
+  const elevenLabsReady = !!settings.elevenLabsApiKey;
 
   // Reset transient flow state when leaving the screen so re-entering doesn't
   // show a stale "Wrote …" or error message from a previous visit.
@@ -45,6 +61,53 @@ export default function BookDetailScreen() {
   }, [reset]);
 
   const book = getBookById(bookId);
+
+  const requestAudioGeneration = useCallback((story: Story) => {
+    if (audioGenIds.has(story.id)) return;
+    setAudioError(null);
+    setConfirmStory(story);
+  }, [audioGenIds]);
+
+  const runAudioGeneration = useCallback(
+    async (story: Story) => {
+      if (audioGenIds.has(story.id)) return;
+      setAudioGenIds((prev) => {
+        const next = new Set(prev);
+        next.add(story.id);
+        return next;
+      });
+      try {
+        const result = await generateStoryAudio(
+          story.id,
+          story.sentences,
+          settings.elevenLabsApiKey,
+          settings.elevenLabsVoiceId,
+        );
+        await setAudio(result);
+      } catch (e: any) {
+        setAudioError(e?.message ?? 'Failed to generate audio.');
+      } finally {
+        setAudioGenIds((prev) => {
+          if (!prev.has(story.id)) return prev;
+          const next = new Set(prev);
+          next.delete(story.id);
+          return next;
+        });
+      }
+    },
+    [audioGenIds, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId],
+  );
+
+  const handleConfirmAudio = useCallback(() => {
+    const target = confirmStory;
+    setConfirmStory(null);
+    if (target) runAudioGeneration(target);
+  }, [confirmStory, runAudioGeneration]);
+
+  const handleOpenSettings = useCallback(() => {
+    setConfirmStory(null);
+    router.push('/settings' as any);
+  }, []);
 
   if (!book) {
     return (
@@ -60,10 +123,10 @@ export default function BookDetailScreen() {
   const nextUnwrittenIdx = writtenCount < total ? writtenCount : -1;
 
   const handleContinue = async () => {
-    await continueBook(book);
+    await continueBook(book, { withAudio: withAudio && elevenLabsReady });
   };
 
-  const isProgress = flow.kind === 'storyboard' || flow.kind === 'chapter';
+  const isProgress = flow.kind === 'storyboard' || flow.kind === 'chapter' || flow.kind === 'audio';
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
@@ -81,9 +144,29 @@ export default function BookDetailScreen() {
           </View>
         )}
 
+        <View style={styles.audioToggleRow}>
+          <View style={styles.audioToggleLabel}>
+            <Text style={styles.audioToggleTitle}>
+              Generate audio with new chapters
+            </Text>
+            {!elevenLabsReady && (
+              <Text style={styles.audioToggleHint}>
+                Set an ElevenLabs API key in Settings to enable.
+              </Text>
+            )}
+          </View>
+          <Switch
+            value={withAudio && elevenLabsReady}
+            onValueChange={setWithAudio}
+            disabled={!elevenLabsReady || isBusy}
+          />
+        </View>
+
         {book.chapters.map((chapter, idx) => {
           const storyId = book.chapterStoryIds[idx];
           const story = storyId ? getStoryById(storyId) : undefined;
+          const audioReady = storyId ? hasAudio(storyId) : false;
+          const audioBusy = storyId ? audioGenIds.has(storyId) : false;
           return (
             <ChapterRow
               key={`${idx}-${storyId ?? 'unwritten'}`}
@@ -94,8 +177,14 @@ export default function BookDetailScreen() {
               hasProgress={story ? hasProgress(story.id) : false}
               progress={story ? getProgress(story.id) : 0}
               writeBusy={isBusy}
+              audioReady={audioReady}
+              audioBusy={audioBusy}
+              elevenLabsReady={elevenLabsReady}
               onRead={story ? () => router.push(`/story/${story.id}` as any) : undefined}
               onWrite={idx === nextUnwrittenIdx ? handleContinue : undefined}
+              onGenerateAudio={
+                story && !audioReady ? () => requestAudioGeneration(story) : undefined
+              }
             />
           );
         })}
@@ -111,7 +200,22 @@ export default function BookDetailScreen() {
         {flow.kind === 'success' && (
           <Text style={styles.flowSuccess}>{`Wrote "${flow.title}".`}</Text>
         )}
+        {audioError && (
+          <Text style={[ms.errorText, styles.flowMessage]}>{audioError}</Text>
+        )}
       </ScrollView>
+      <ConfirmAudioModal
+        visible={!!confirmStory}
+        storyLabel={confirmStory?.titleTranslation || confirmStory?.title || ''}
+        sentenceCount={confirmStory?.sentences.length ?? 0}
+        creditEstimate={confirmStory ? estimateAudioCredits(confirmStory.sentences) : 0}
+        voiceId={settings.elevenLabsVoiceId}
+        alreadyHasAudio={confirmStory ? hasAudio(confirmStory.id) : false}
+        apiKeyReady={elevenLabsReady}
+        onConfirm={handleConfirmAudio}
+        onCancel={() => setConfirmStory(null)}
+        onOpenSettings={handleOpenSettings}
+      />
     </SafeAreaView>
   );
 }
@@ -124,8 +228,12 @@ interface ChapterRowProps {
   hasProgress: boolean;
   progress: number;
   writeBusy: boolean;
+  audioReady: boolean;
+  audioBusy: boolean;
+  elevenLabsReady: boolean;
   onRead?: () => void;
   onWrite?: () => Promise<void>;
+  onGenerateAudio?: () => void;
 }
 
 function ChapterRow({
@@ -136,8 +244,12 @@ function ChapterRow({
   hasProgress,
   progress,
   writeBusy,
+  audioReady,
+  audioBusy,
+  elevenLabsReady,
   onRead,
   onWrite,
+  onGenerateAudio,
 }: ChapterRowProps) {
   const isWritten = !!story;
   const sentenceCount = story?.sentences.length ?? 0;
@@ -148,6 +260,9 @@ function ChapterRow({
     <View style={styles.chapterCard}>
       <View style={styles.chapterHeader}>
         <Text style={styles.chapterNumber}>{chapterLabel(chapterNumber)}</Text>
+        {audioReady && (
+          <Ionicons name="musical-notes" size={16} color={Colors.primary} />
+        )}
         {completed && (
           <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
         )}
@@ -188,6 +303,26 @@ function ChapterRow({
           Write the previous chapter first
         </Text>
       ) : null}
+
+      {isWritten && !audioReady && onGenerateAudio && (
+        <Pressable
+          onPress={onGenerateAudio}
+          disabled={audioBusy || !elevenLabsReady}
+          style={({ pressed }) => [
+            styles.audioGenButton,
+            (pressed || audioBusy || !elevenLabsReady) && ms.pressed,
+          ]}
+        >
+          {audioBusy ? (
+            <ActivityIndicator size="small" color={Colors.primary} />
+          ) : (
+            <Ionicons name="musical-notes-outline" size={14} color={Colors.primary} />
+          )}
+          <Text style={styles.audioGenButtonText}>
+            {audioBusy ? 'Generating audio…' : 'Generate audio'}
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -234,6 +369,29 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.text,
     lineHeight: 20,
+  },
+  audioToggleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: Colors.surface,
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  audioToggleLabel: {
+    flex: 1,
+  },
+  audioToggleTitle: {
+    fontSize: 14,
+    color: Colors.text,
+    fontWeight: '500',
+  },
+  audioToggleHint: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginTop: 2,
   },
   chapterCard: {
     backgroundColor: Colors.surface,
@@ -301,6 +459,22 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 6,
+  },
+  audioGenButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 8,
+    borderRadius: 8,
+    marginTop: 6,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+  },
+  audioGenButtonText: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '600',
   },
   flowProgress: {
     marginTop: 8,

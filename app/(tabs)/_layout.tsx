@@ -25,6 +25,15 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="hanzi"
+        options={{
+          title: 'Hanzi',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="brush-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="vocab"
         options={{
           title: 'Vocab',

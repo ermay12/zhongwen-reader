@@ -9,7 +9,12 @@ interface Settings {
   sentenceFontSize: number;
   familiarThreshold: number;
   claudeApiKey: string;
+  elevenLabsApiKey: string;
+  elevenLabsVoiceId: string;
 }
+
+// Siqi Liu — multilingual voice that handles Mandarin well.
+const DEFAULT_ELEVENLABS_VOICE_ID = 'W8lBaQb9YIoddhxfQNLP';
 
 const defaults: Settings = {
   ttsVoiceIdentifier: null,
@@ -17,6 +22,8 @@ const defaults: Settings = {
   sentenceFontSize: 18,
   familiarThreshold: 5,
   claudeApiKey: '',
+  elevenLabsApiKey: '',
+  elevenLabsVoiceId: DEFAULT_ELEVENLABS_VOICE_ID,
 };
 
 interface SettingsContextValue {

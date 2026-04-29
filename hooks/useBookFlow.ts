@@ -1,7 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useSettings } from '@/hooks/useSettings';
+import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
+import { generateStoryAudio } from '@/lib/generateAudio';
 import { generateChapter, generateStoryboard } from '@/lib/generateBook';
 import { Book } from '@/types/book';
 
@@ -14,6 +16,7 @@ export type BookFlowState =
       chapterNumber: number;
       tokenize?: { current: number; total: number };
     }
+  | { kind: 'audio'; bookTitle: string; chapterNumber: number }
   | { kind: 'success'; title: string; bookId: string; storyId: string }
   | { kind: 'error'; message: string };
 
@@ -21,6 +24,11 @@ export interface StartBookArgs {
   description: string;
   chapterCount: number;
   sentencesPerChapter: number;
+  withAudio?: boolean;
+}
+
+export interface ContinueBookArgs {
+  withAudio?: boolean;
 }
 
 export interface UseBookFlow {
@@ -29,7 +37,7 @@ export interface UseBookFlow {
   reset: () => void;
   setError: (message: string) => void;
   startBook: (args: StartBookArgs) => Promise<void>;
-  continueBook: (book: Book) => Promise<void>;
+  continueBook: (book: Book, args?: ContinueBookArgs) => Promise<void>;
 }
 
 /**
@@ -42,9 +50,11 @@ export function useBookFlow(): UseBookFlow {
   const { settings } = useSettings();
   const { addUserStory, getStoryById } = useUserStories();
   const { addBook, appendChapterId } = useUserBooks();
+  const { setAudio } = useStoryAudio();
   const [flow, setFlow] = useState<BookFlowState>({ kind: 'idle' });
 
-  const isBusy = flow.kind === 'storyboard' || flow.kind === 'chapter';
+  const isBusy =
+    flow.kind === 'storyboard' || flow.kind === 'chapter' || flow.kind === 'audio';
 
   const reset = useCallback(() => setFlow({ kind: 'idle' }), []);
   const setError = useCallback(
@@ -53,7 +63,7 @@ export function useBookFlow(): UseBookFlow {
   );
 
   const startBook = useCallback(
-    async ({ description, chapterCount, sentencesPerChapter }: StartBookArgs) => {
+    async ({ description, chapterCount, sentencesPerChapter, withAudio }: StartBookArgs) => {
       if (isBusy) return;
       const trimmed = description.trim();
       if (!trimmed) {
@@ -109,6 +119,30 @@ export function useBookFlow(): UseBookFlow {
         });
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
+
+        if (withAudio && settings.elevenLabsApiKey) {
+          setFlow({
+            kind: 'audio',
+            bookTitle: book.titleTranslation,
+            chapterNumber: 1,
+          });
+          try {
+            const audio = await generateStoryAudio(
+              story.id,
+              story.sentences,
+              settings.elevenLabsApiKey,
+              settings.elevenLabsVoiceId,
+            );
+            await setAudio(audio);
+          } catch (audioErr: any) {
+            setFlow({
+              kind: 'error',
+              message: `Book and chapter saved, but audio generation failed: ${audioErr?.message ?? audioErr}`,
+            });
+            return;
+          }
+        }
+
         setFlow({
           kind: 'success',
           title: book.titleTranslation,
@@ -119,11 +153,21 @@ export function useBookFlow(): UseBookFlow {
         setFlow({ kind: 'error', message: e?.message ?? 'Failed to create book.' });
       }
     },
-    [addBook, addUserStory, appendChapterId, isBusy, settings.claudeApiKey],
+    [
+      addBook,
+      addUserStory,
+      appendChapterId,
+      isBusy,
+      setAudio,
+      settings.claudeApiKey,
+      settings.elevenLabsApiKey,
+      settings.elevenLabsVoiceId,
+    ],
   );
 
   const continueBook = useCallback(
-    async (book: Book) => {
+    async (book: Book, args?: ContinueBookArgs) => {
+      const withAudio = args?.withAudio;
       if (isBusy) return;
       if (!settings.claudeApiKey) {
         setFlow({
@@ -161,6 +205,26 @@ export function useBookFlow(): UseBookFlow {
         );
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
+
+        if (withAudio && settings.elevenLabsApiKey) {
+          setFlow({ kind: 'audio', bookTitle: book.titleTranslation, chapterNumber });
+          try {
+            const audio = await generateStoryAudio(
+              story.id,
+              story.sentences,
+              settings.elevenLabsApiKey,
+              settings.elevenLabsVoiceId,
+            );
+            await setAudio(audio);
+          } catch (audioErr: any) {
+            setFlow({
+              kind: 'error',
+              message: `Chapter saved, but audio generation failed: ${audioErr?.message ?? audioErr}`,
+            });
+            return;
+          }
+        }
+
         setFlow({
           kind: 'success',
           title: story.titleTranslation,
@@ -171,7 +235,16 @@ export function useBookFlow(): UseBookFlow {
         setFlow({ kind: 'error', message: e?.message ?? 'Failed to write chapter.' });
       }
     },
-    [addUserStory, appendChapterId, getStoryById, isBusy, settings.claudeApiKey],
+    [
+      addUserStory,
+      appendChapterId,
+      getStoryById,
+      isBusy,
+      setAudio,
+      settings.claudeApiKey,
+      settings.elevenLabsApiKey,
+      settings.elevenLabsVoiceId,
+    ],
   );
 
   return { flow, isBusy, reset, setError, startBook, continueBook };

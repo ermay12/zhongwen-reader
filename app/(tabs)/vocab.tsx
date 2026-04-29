@@ -1,5 +1,5 @@
 import CharacterWritingModal from '@/components/CharacterWritingModal';
-import WordModal, { STAGE_LABEL } from '@/components/WordModal';
+import WordModal, { STATUS_LABEL } from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
@@ -28,28 +28,22 @@ interface VocabEntry {
   frequency: number;
 }
 
-type FilterMode = 'all' | 'seen' | 'learned' | 'char-only' | 'writing' | 'mastered';
+type FilterMode = 'all' | 'seen' | 'learned';
 
 const FILTER_OPTIONS: { key: FilterMode; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'seen', label: 'Learning' },
   { key: 'learned', label: 'Learned' },
-  { key: 'char-only', label: 'Char only' },
-  { key: 'writing', label: 'Writing' },
-  { key: 'mastered', label: 'Mastered' },
 ];
 
 const EMPTY_TEXT: Record<FilterMode, string> = {
   all: 'No words yet. Start reading stories to build your vocabulary!',
   seen: 'No words being learned yet. Start reading stories to build your vocabulary!',
   learned: 'No learned words yet. Tap "I know this word" on words you have mastered.',
-  'char-only': 'No words at the character-only stage yet.',
-  writing: 'No words in writing practice yet.',
-  mastered: 'No mastered words yet.',
 };
 
 function stripAccents(str: string): string {
-  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return str.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 export default function VocabScreen() {
@@ -66,19 +60,10 @@ export default function VocabScreen() {
   const [writingWord, setWritingWord] = useState<Word | null>(null);
 
   const counts = useMemo(() => {
-    const c: Record<FilterMode, number> = {
-      all: vocab.length,
-      seen: 0,
-      learned: 0,
-      'char-only': 0,
-      writing: 0,
-      mastered: 0,
-    };
+    const c: Record<FilterMode, number> = { all: vocab.length, seen: 0, learned: 0 };
     for (const entry of vocab) {
       const status = getWordStatus(entry.chinese);
-      if (status === 'seen' || status === 'learned' || status === 'char-only' || status === 'writing' || status === 'mastered') {
-        c[status]++;
-      }
+      if (status === 'seen' || status === 'learned') c[status]++;
     }
     return c;
   }, [vocab, getWordStatus]);
@@ -228,8 +213,8 @@ export default function VocabScreen() {
         </View>
         <View style={styles.trailingColumn}>
           <Text style={styles.frequencyText}>×{item.frequency}</Text>
-          <View style={styles.stageBadge}>
-            <Text style={styles.stageBadgeText}>{STAGE_LABEL[status]}</Text>
+          <View style={styles.statusBadge}>
+            <Text style={styles.statusBadgeText}>{STATUS_LABEL[status]}</Text>
           </View>
         </View>
       </Pressable>
@@ -437,13 +422,13 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 4,
   },
-  stageBadge: {
+  statusBadge: {
     backgroundColor: Colors.translationBg,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  stageBadgeText: {
+  statusBadgeText: {
     fontSize: 11,
     fontWeight: '600',
     color: Colors.textSecondary,
