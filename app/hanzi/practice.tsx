@@ -408,11 +408,15 @@ export default function PracticeScreen() {
         </View>
       ) : (
         <View style={styles.body}>
-          <Text style={styles.bigPinyin}>{current.pinyin}</Text>
-          {current.english ? (
-            <Text style={styles.englishCue}>{current.english}</Text>
-          ) : null}
-          <TtsButton text={current.character} size={26} />
+          {!(phase === 'prompt' && revealed) && (
+            <>
+              <Text style={styles.bigPinyin}>{current.pinyin}</Text>
+              {current.english ? (
+                <Text style={styles.englishCue}>{current.english}</Text>
+              ) : null}
+              <TtsButton text={current.character} size={26} />
+            </>
+          )}
 
           {phase === 'prompt' ? (
             <>
