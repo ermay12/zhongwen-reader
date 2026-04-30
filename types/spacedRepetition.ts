@@ -14,7 +14,6 @@ export interface SrsState {
   characters: Record<string, SrsCharacterState>;
   meta: Record<string, SrsCharacterMeta>;
   counter: number;
-  picksSinceNew: number;
   lastPicked: string | null;
 }
 

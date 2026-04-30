@@ -6,17 +6,16 @@ import { SrsCandidate, SrsLevel, SrsState } from '@/types/spacedRepetition';
 // up ~10x more than level-3 chars in active rotation. Level-3 still surfaces
 // occasionally so retention is tested.
 //
-// ACTIVE_POOL_TARGET: ceiling on the number of (level-1 + level-2) characters
-// in rotation. Once reached, no new characters are introduced until the user
-// graduates one to level 3 (mastered), freeing a slot.
+// LEVEL_1_TARGET: keep introducing new characters until this many are at
+// level 1. As soon as a level-1 char graduates, the next pick backfills.
 //
-// INTRODUCE_EVERY: minimum picks between consecutive new-character introductions
-// while the pool is below ACTIVE_POOL_TARGET. Gives the system a "start slow,
-// add more as you progress" cadence.
+// ACTIVE_POOL_CAP: hard ceiling on (level-1 + level-2). Even if level 1 is
+// below LEVEL_1_TARGET, no new characters are introduced once the active
+// pool exceeds this — keeps the working set bounded as level-2 accumulates.
 export const SRS_TUNING = {
   LEVEL_WEIGHT: { 1: 10, 2: 4, 3: 1 } as Record<SrsLevel, number>,
-  ACTIVE_POOL_TARGET: 8,
-  INTRODUCE_EVERY: 4,
+  LEVEL_1_TARGET: 4,
+  ACTIVE_POOL_CAP: 19,
 };
 
 export function emptySrsState(): SrsState {
@@ -24,17 +23,19 @@ export function emptySrsState(): SrsState {
     characters: {},
     meta: {},
     counter: 0,
-    picksSinceNew: 0,
     lastPicked: null,
   };
 }
 
-function activePoolSize(state: SrsState): number {
-  let n = 0;
+function levelCounts(state: SrsState): { l1: number; l2: number } {
+  let l1 = 0;
+  let l2 = 0;
   for (const ch in state.characters) {
-    if (state.characters[ch].level !== 3) n++;
+    const lvl = state.characters[ch].level;
+    if (lvl === 1) l1++;
+    else if (lvl === 2) l2++;
   }
-  return n;
+  return { l1, l2 };
 }
 
 export function getCharacterLevel(state: SrsState, character: string): SrsLevel | undefined {
@@ -62,11 +63,11 @@ export interface PickResult {
  * character; `null` if there's nothing to practice (no existing chars and no
  * candidates).
  *
- * Introduction rule:
- *   - new chars are added at level 1
- *   - only when activePoolSize(state) < ACTIVE_POOL_TARGET
- *   - first character bypasses INTRODUCE_EVERY (so the user gets started)
- *   - subsequent introductions are gated by INTRODUCE_EVERY picks
+ * Introduction rule (new chars are added at level 1):
+ *   - keep level 1 topped up to LEVEL_1_TARGET — whenever the level-1 count
+ *     drops below it, the next pick backfills with a new character
+ *   - but never if (level 1 + level 2) already exceeds ACTIVE_POOL_CAP, so the
+ *     working set stays bounded as chars accumulate at level 2
  *
  * Selection rule (for existing chars):
  *   - weighted random pick by SRS_TUNING.LEVEL_WEIGHT
@@ -77,14 +78,9 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
   const knownKeys = Object.keys(known);
   const fresh = candidates.filter((c) => !(c.character in known));
 
-  const empty = knownKeys.length === 0;
-  const active = activePoolSize(state);
-  const canIntroduce = fresh.length > 0 && active < SRS_TUNING.ACTIVE_POOL_TARGET;
-  // Always backfill when there's no active char left to study (first pick, or
-  // every active char graduated to level 3); otherwise gate by INTRODUCE_EVERY
-  // so the pool grows steadily rather than flooding all at once.
+  const { l1, l2 } = levelCounts(state);
   const shouldIntroduce =
-    canIntroduce && (empty || active === 0 || state.picksSinceNew >= SRS_TUNING.INTRODUCE_EVERY);
+    fresh.length > 0 && l1 < SRS_TUNING.LEVEL_1_TARGET && l1 + l2 <= SRS_TUNING.ACTIVE_POOL_CAP;
 
   if (shouldIntroduce) {
     const next = fresh[0];
@@ -95,7 +91,6 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
         [next.character]: { pinyin: next.pinyin, english: next.english },
       },
       counter: state.counter + 1,
-      picksSinceNew: 0,
       lastPicked: next.character,
     };
     return {
@@ -107,7 +102,7 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
     };
   }
 
-  if (empty) return null;
+  if (knownKeys.length === 0) return null;
 
   // Weighted random pick. Exclude lastPicked if we have alternatives.
   const eligible = knownKeys.filter(
@@ -129,7 +124,6 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
   const newState: SrsState = {
     ...state,
     counter: state.counter + 1,
-    picksSinceNew: state.picksSinceNew + 1,
     lastPicked: chosen,
   };
   return {
