@@ -137,12 +137,6 @@ export default function BookDetailScreen() {
         <Text style={styles.meta}>
           {`${writtenCount} of ${total} chapters written`}
         </Text>
-        {!!book.description && (
-          <View style={styles.descriptionCard}>
-            <Text style={styles.descriptionLabel}>Premise</Text>
-            <Text style={styles.descriptionText}>{book.description}</Text>
-          </View>
-        )}
 
         <View style={styles.audioToggleRow}>
           <View style={styles.audioToggleLabel}>
@@ -167,6 +161,7 @@ export default function BookDetailScreen() {
           const story = storyId ? getStoryById(storyId) : undefined;
           const audioReady = storyId ? hasAudio(storyId) : false;
           const audioBusy = storyId ? audioGenIds.has(storyId) : false;
+          const isWritingThis = idx === nextUnwrittenIdx && isProgress;
           return (
             <ChapterRow
               key={`${idx}-${storyId ?? 'unwritten'}`}
@@ -177,6 +172,7 @@ export default function BookDetailScreen() {
               hasProgress={story ? hasProgress(story.id) : false}
               progress={story ? getProgress(story.id) : 0}
               writeBusy={isBusy}
+              writeFlow={isWritingThis ? flow : undefined}
               audioReady={audioReady}
               audioBusy={audioBusy}
               elevenLabsReady={elevenLabsReady}
@@ -189,11 +185,6 @@ export default function BookDetailScreen() {
           );
         })}
 
-        {isProgress && (
-          <View style={styles.flowProgress}>
-            <BookFlowProgress flow={flow} />
-          </View>
-        )}
         {flow.kind === 'error' && (
           <Text style={[ms.errorText, styles.flowMessage]}>{flow.message}</Text>
         )}
@@ -228,6 +219,7 @@ interface ChapterRowProps {
   hasProgress: boolean;
   progress: number;
   writeBusy: boolean;
+  writeFlow?: import('@/hooks/useBookFlow').BookFlowState;
   audioReady: boolean;
   audioBusy: boolean;
   elevenLabsReady: boolean;
@@ -244,6 +236,7 @@ function ChapterRow({
   hasProgress,
   progress,
   writeBusy,
+  writeFlow,
   audioReady,
   audioBusy,
   elevenLabsReady,
@@ -285,19 +278,23 @@ function ChapterRow({
           </Text>
         </Pressable>
       ) : isNextUnwritten && onWrite ? (
-        <Pressable
-          onPress={onWrite}
-          disabled={writeBusy}
-          style={({ pressed }) => [
-            styles.writeButton,
-            (pressed || writeBusy) && ms.pressed,
-          ]}
-        >
-          <Ionicons name="create-outline" size={16} color={Colors.textLight} />
-          <Text style={styles.writeButtonText}>
-            {writeBusy ? 'Writing…' : 'Write this chapter'}
-          </Text>
-        </Pressable>
+        writeFlow ? (
+          <View style={styles.writeProgress}>
+            <BookFlowProgress flow={writeFlow} />
+          </View>
+        ) : (
+          <Pressable
+            onPress={onWrite}
+            disabled={writeBusy}
+            style={({ pressed }) => [
+              styles.writeButton,
+              (pressed || writeBusy) && ms.pressed,
+            ]}
+          >
+            <Ionicons name="create-outline" size={16} color={Colors.primary} />
+            <Text style={styles.writeButtonText}>Write this chapter</Text>
+          </Pressable>
+        )
       ) : !isWritten ? (
         <Text style={styles.lockedText}>
           Write the previous chapter first
@@ -428,14 +425,14 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   readButton: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: Colors.primary,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 6,
   },
   readButtonText: {
-    color: Colors.primary,
+    color: Colors.textLight,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -444,15 +441,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.translationBg,
     paddingVertical: 10,
     borderRadius: 8,
     marginTop: 6,
   },
   writeButtonText: {
-    color: Colors.textLight,
+    color: Colors.primary,
     fontSize: 14,
     fontWeight: '600',
+  },
+  writeProgress: {
+    marginTop: 6,
+    paddingVertical: 12,
+    backgroundColor: Colors.translationBg,
+    borderRadius: 8,
   },
   lockedText: {
     fontSize: 12,
@@ -475,9 +478,6 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     fontSize: 13,
     fontWeight: '600',
-  },
-  flowProgress: {
-    marginTop: 8,
   },
   flowMessage: {
     marginTop: 8,
