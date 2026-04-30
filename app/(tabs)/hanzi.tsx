@@ -1,11 +1,46 @@
 import { Colors } from '@/constants/theme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { characterCounts } from '@/lib/spacedRepetition';
-import { SrsMode } from '@/types/spacedRepetition';
+import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+function levelFraction(level: SrsLevel | undefined): number {
+  if (level === 3) return 1;
+  if (level === 2) return 0.5;
+  return 0;
+}
+
+function ProgressBar({ label, level }: { label: string; level: SrsLevel | undefined }) {
+  return (
+    <View style={styles.charBarRow}>
+      <Text style={styles.charBarLabel}>{label}</Text>
+      <View style={styles.charBarTrack}>
+        <View style={[styles.charBarFill, { width: `${levelFraction(level) * 100}%` }]} />
+      </View>
+    </View>
+  );
+}
+
+interface CharacterCardProps {
+  character: string;
+  pinyin: string;
+  readingLevel: SrsLevel | undefined;
+  writingLevel: SrsLevel | undefined;
+}
+
+function CharacterCard({ character, pinyin, readingLevel, writingLevel }: CharacterCardProps) {
+  return (
+    <View style={styles.charCard}>
+      <Text style={styles.charCardHanzi}>{character}</Text>
+      <Text style={styles.charCardPinyin} numberOfLines={1}>{pinyin || ' '}</Text>
+      <ProgressBar label="R" level={readingLevel} />
+      <ProgressBar label="W" level={writingLevel} />
+    </View>
+  );
+}
 
 interface ModeCardProps {
   mode: SrsMode;
@@ -77,6 +112,33 @@ export default function HanziScreen() {
   const readingCounts = useMemo(() => characterCounts(readingState), [readingState]);
   const writingCounts = useMemo(() => characterCounts(writingState), [writingState]);
 
+  const practicedChars = useMemo(() => {
+    const set = new Set<string>();
+    for (const ch in readingState.characters) set.add(ch);
+    for (const ch in writingState.characters) set.add(ch);
+
+    const freqMap = new Map<string, number>();
+    const pinyinMap = new Map<string, string>();
+    for (const c of candidates) {
+      freqMap.set(c.character, c.frequency);
+      pinyinMap.set(c.character, c.pinyin);
+    }
+
+    return [...set]
+      .map((ch) => ({
+        character: ch,
+        pinyin:
+          pinyinMap.get(ch) ??
+          readingState.meta[ch]?.pinyin ??
+          writingState.meta[ch]?.pinyin ??
+          '',
+        readingLevel: readingState.characters[ch]?.level,
+        writingLevel: writingState.characters[ch]?.level,
+        frequency: freqMap.get(ch) ?? 0,
+      }))
+      .sort((a, b) => b.frequency - a.frequency);
+  }, [readingState, writingState, candidates]);
+
   if (!isLoaded) {
     return (
       <View style={styles.loading}>
@@ -140,6 +202,23 @@ export default function HanziScreen() {
           l3={writingCounts[3]}
           canPractice={writingCanPractice}
         />
+
+        {practicedChars.length > 0 && (
+          <View style={styles.charSection}>
+            <Text style={styles.charSectionTitle}>Your characters</Text>
+            <View style={styles.charGrid}>
+              {practicedChars.map((c) => (
+                <CharacterCard
+                  key={c.character}
+                  character={c.character}
+                  pinyin={c.pinyin}
+                  readingLevel={c.readingLevel}
+                  writingLevel={c.writingLevel}
+                />
+              ))}
+            </View>
+          </View>
+        )}
       </ScrollView>
     </View>
   );
@@ -206,4 +285,54 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   pressed: { opacity: 0.6 },
+  charSection: { gap: 10, marginTop: 4 },
+  charSectionTitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  charGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  charCard: {
+    width: '31.5%',
+    backgroundColor: Colors.surface,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    gap: 4,
+    alignItems: 'center',
+  },
+  charCardHanzi: { fontSize: 28, fontWeight: '600', color: Colors.text },
+  charCardPinyin: { fontSize: 12, color: Colors.textSecondary, marginBottom: 4 },
+  charBarRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'stretch',
+  },
+  charBarLabel: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: Colors.textSecondary,
+    width: 10,
+  },
+  charBarTrack: {
+    flex: 1,
+    height: 6,
+    backgroundColor: Colors.border,
+    borderRadius: 3,
+    overflow: 'hidden',
+  },
+  charBarFill: {
+    height: '100%',
+    backgroundColor: Colors.primary,
+    borderRadius: 3,
+  },
 });
