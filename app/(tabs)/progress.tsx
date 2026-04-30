@@ -104,9 +104,13 @@ function BarChart({ progress, emptyLabel, barColor, barColorActive }: BarChartPr
                         ]}
                       />
                     </View>
-                    <Text style={[styles.xLabel, !labelIndices.has(i) && styles.xLabelHidden]}>
-                      {labelIndices.has(i) ? formatDateLabel(days[i]) : ' '}
-                    </Text>
+                    <View style={styles.xLabelArea}>
+                      {labelIndices.has(i) && (
+                        <Text numberOfLines={1} style={styles.xLabel}>
+                          {formatDateLabel(days[i])}
+                        </Text>
+                      )}
+                    </View>
                   </View>
                 );
               })}
@@ -304,13 +308,20 @@ const styles = StyleSheet.create({
     width: '100%',
     minWidth: 6,
   },
-  xLabel: {
-    fontSize: 9,
-    height: 30,
-    color: Colors.textSecondary,
+  xLabelArea: {
+    width: '100%',
+    height: 14,
     marginTop: 4,
+    overflow: 'visible',
   },
-  xLabelHidden: {
-    opacity: 0,
+  xLabel: {
+    position: 'absolute',
+    top: 0,
+    left: '50%',
+    width: 50,
+    marginLeft: -25,
+    textAlign: 'center',
+    fontSize: 10,
+    color: Colors.textSecondary,
   },
 });
