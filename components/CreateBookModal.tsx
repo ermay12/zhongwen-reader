@@ -1,10 +1,9 @@
 import { Colors } from '@/constants/theme';
 import { useBookFlow } from '@/hooks/useBookFlow';
-import { useSettings } from '@/hooks/useSettings';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import BookFlowProgress from './BookFlowProgress';
 import ModalCard from './ModalCard';
 import { sharedModalStyles as s } from './sharedModalStyles';
@@ -21,14 +20,10 @@ interface CreateBookModalProps {
  */
 export default function CreateBookModal({ visible, onClose }: CreateBookModalProps) {
   const { flow, isBusy, reset, startBook } = useBookFlow();
-  const { settings } = useSettings();
 
   const [description, setDescription] = useState('');
   const [chapterCountInput, setChapterCountInput] = useState('10');
   const [sentencesPerChapterInput, setSentencesPerChapterInput] = useState('200');
-  const [withAudio, setWithAudio] = useState(false);
-
-  const elevenLabsReady = !!settings.elevenLabsApiKey;
 
   const handleClose = () => {
     if (isBusy) return;
@@ -41,7 +36,6 @@ export default function CreateBookModal({ visible, onClose }: CreateBookModalPro
       description,
       chapterCount: parseInt(chapterCountInput, 10),
       sentencesPerChapter: parseInt(sentencesPerChapterInput, 10),
-      withAudio: withAudio && elevenLabsReady,
     });
   };
 
@@ -123,19 +117,6 @@ export default function CreateBookModal({ visible, onClose }: CreateBookModalPro
             />
             <Text style={s.lengthHint}>(50–500)</Text>
           </View>
-          <View style={toggleStyles.row}>
-            <View style={toggleStyles.labelBlock}>
-              <Text style={toggleStyles.label}>Generate audio for Ch. 1 (ElevenLabs)</Text>
-              {!elevenLabsReady && (
-                <Text style={toggleStyles.hint}>Set an ElevenLabs API key in Settings to enable.</Text>
-              )}
-            </View>
-            <Switch
-              value={withAudio && elevenLabsReady}
-              onValueChange={setWithAudio}
-              disabled={!elevenLabsReady || isBusy}
-            />
-          </View>
           {flow.kind === 'error' && <Text style={s.errorText}>{flow.message}</Text>}
           <View style={s.buttonRow}>
             <Pressable
@@ -156,25 +137,3 @@ export default function CreateBookModal({ visible, onClose }: CreateBookModalPro
     </ModalCard>
   );
 }
-
-const toggleStyles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 12,
-  },
-  labelBlock: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 14,
-    color: Colors.text,
-    fontWeight: '500',
-  },
-  hint: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    marginTop: 2,
-  },
-});

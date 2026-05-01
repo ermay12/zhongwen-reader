@@ -1,5 +1,6 @@
 import BookFlowProgress from '@/components/BookFlowProgress';
 import ConfirmAudioModal from '@/components/ConfirmAudioModal';
+import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
 import { Colors } from '@/constants/theme';
 import { useBookFlow } from '@/hooks/useBookFlow';
@@ -14,7 +15,7 @@ import { Story } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ONES = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
@@ -47,10 +48,9 @@ export default function BookDetailScreen() {
   // Per-chapter audio-only generation state, keyed by storyId.
   const [audioGenIds, setAudioGenIds] = useState<Set<string>>(new Set());
   const [audioError, setAudioError] = useState<string | null>(null);
-  // Whether the next chapter write should also generate audio.
-  const [withAudio, setWithAudio] = useState(false);
   // Story currently pending confirmation for after-the-fact audio generation.
   const [confirmStory, setConfirmStory] = useState<Story | null>(null);
+  const [optionsVisible, setOptionsVisible] = useState(false);
 
   const elevenLabsReady = !!settings.elevenLabsApiKey;
 
@@ -123,38 +123,36 @@ export default function BookDetailScreen() {
   const nextUnwrittenIdx = writtenCount < total ? writtenCount : -1;
 
   const handleContinue = async () => {
-    await continueBook(book, { withAudio: withAudio && elevenLabsReady });
+    await continueBook(book);
   };
 
   const isProgress = flow.kind === 'storyboard' || flow.kind === 'chapter' || flow.kind === 'audio';
 
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
-      <Stack.Screen options={{ title: book.titleTranslation }} />
+      <Stack.Screen
+        options={{
+          title: book.titleTranslation,
+          headerRight: () => (
+            <Pressable
+              onPress={() => setOptionsVisible(true)}
+              style={({ pressed }) => [
+                styles.headerButton,
+                pressed && styles.headerButtonPressed,
+              ]}
+              accessibilityLabel="Reading options"
+            >
+              <Ionicons name="options-outline" size={22} color={Colors.textLight} />
+            </Pressable>
+          ),
+        }}
+      />
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.titleEn}>{book.titleTranslation}</Text>
         <Text style={styles.titlePinyin}>{book.title}</Text>
         <Text style={styles.meta}>
           {`${writtenCount} of ${total} chapters written`}
         </Text>
-
-        <View style={styles.audioToggleRow}>
-          <View style={styles.audioToggleLabel}>
-            <Text style={styles.audioToggleTitle}>
-              Generate audio with new chapters
-            </Text>
-            {!elevenLabsReady && (
-              <Text style={styles.audioToggleHint}>
-                Set an ElevenLabs API key in Settings to enable.
-              </Text>
-            )}
-          </View>
-          <Switch
-            value={withAudio && elevenLabsReady}
-            onValueChange={setWithAudio}
-            disabled={!elevenLabsReady || isBusy}
-          />
-        </View>
 
         {book.chapters.map((chapter, idx) => {
           const storyId = book.chapterStoryIds[idx];
@@ -195,6 +193,10 @@ export default function BookDetailScreen() {
           <Text style={[ms.errorText, styles.flowMessage]}>{audioError}</Text>
         )}
       </ScrollView>
+      <ReadingOptionsModal
+        visible={optionsVisible}
+        onClose={() => setOptionsVisible(false)}
+      />
       <ConfirmAudioModal
         visible={!!confirmStory}
         storyLabel={confirmStory?.titleTranslation || confirmStory?.title || ''}
@@ -367,28 +369,16 @@ const styles = StyleSheet.create({
     color: Colors.text,
     lineHeight: 20,
   },
-  audioToggleRow: {
-    flexDirection: 'row',
+  headerButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
-    gap: 12,
-    backgroundColor: Colors.surface,
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    justifyContent: 'center',
+    marginRight: 4,
   },
-  audioToggleLabel: {
-    flex: 1,
-  },
-  audioToggleTitle: {
-    fontSize: 14,
-    color: Colors.text,
-    fontWeight: '500',
-  },
-  audioToggleHint: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    marginTop: 2,
+  headerButtonPressed: {
+    opacity: 0.6,
   },
   chapterCard: {
     backgroundColor: Colors.surface,

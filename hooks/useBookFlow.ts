@@ -24,11 +24,6 @@ export interface StartBookArgs {
   description: string;
   chapterCount: number;
   sentencesPerChapter: number;
-  withAudio?: boolean;
-}
-
-export interface ContinueBookArgs {
-  withAudio?: boolean;
 }
 
 export interface UseBookFlow {
@@ -37,7 +32,7 @@ export interface UseBookFlow {
   reset: () => void;
   setError: (message: string) => void;
   startBook: (args: StartBookArgs) => Promise<void>;
-  continueBook: (book: Book, args?: ContinueBookArgs) => Promise<void>;
+  continueBook: (book: Book) => Promise<void>;
 }
 
 /**
@@ -63,7 +58,7 @@ export function useBookFlow(): UseBookFlow {
   );
 
   const startBook = useCallback(
-    async ({ description, chapterCount, sentencesPerChapter, withAudio }: StartBookArgs) => {
+    async ({ description, chapterCount, sentencesPerChapter }: StartBookArgs) => {
       if (isBusy) return;
       const trimmed = description.trim();
       if (!trimmed) {
@@ -120,7 +115,7 @@ export function useBookFlow(): UseBookFlow {
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
 
-        if (withAudio && settings.elevenLabsApiKey) {
+        if (settings.elevenLabsApiKey && settings.elevenLabsVoiceId) {
           setFlow({
             kind: 'audio',
             bookTitle: book.titleTranslation,
@@ -166,8 +161,7 @@ export function useBookFlow(): UseBookFlow {
   );
 
   const continueBook = useCallback(
-    async (book: Book, args?: ContinueBookArgs) => {
-      const withAudio = args?.withAudio;
+    async (book: Book) => {
       if (isBusy) return;
       if (!settings.claudeApiKey) {
         setFlow({
@@ -206,7 +200,7 @@ export function useBookFlow(): UseBookFlow {
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
 
-        if (withAudio && settings.elevenLabsApiKey) {
+        if (settings.elevenLabsApiKey && settings.elevenLabsVoiceId) {
           setFlow({ kind: 'audio', bookTitle: book.titleTranslation, chapterNumber });
           try {
             const audio = await generateStoryAudio(

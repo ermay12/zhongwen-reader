@@ -2,6 +2,7 @@ import CharacterWritingModal from '@/components/CharacterWritingModal';
 import ConfirmAudioModal from '@/components/ConfirmAudioModal';
 import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
+import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
@@ -44,6 +45,7 @@ export default function StoryScreen() {
   const [currentPage, setCurrentPage] = useState(0);
   const [audioState, setAudioState] = useState<AudioState>({ kind: 'idle' });
   const [confirmVisible, setConfirmVisible] = useState(false);
+  const [optionsVisible, setOptionsVisible] = useState(false);
   const hasScrolledToSaved = useRef(false);
 
   const creditEstimate = useMemo(
@@ -72,10 +74,15 @@ export default function StoryScreen() {
     }
   }, [audioState.kind, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId, story, storyId]);
 
-  const handleAudioButtonPress = useCallback(() => {
+  const handleGenerateAudioFromOptions = useCallback(() => {
     if (audioState.kind === 'generating') return;
+    setOptionsVisible(false);
     setConfirmVisible(true);
   }, [audioState.kind]);
+
+  const handleOpenOptions = useCallback(() => {
+    setOptionsVisible(true);
+  }, []);
 
   const handleConfirm = useCallback(() => {
     setConfirmVisible(false);
@@ -93,26 +100,22 @@ export default function StoryScreen() {
       title: story.title,
       headerRight: () => (
         <Pressable
-          onPress={handleAudioButtonPress}
+          onPress={handleOpenOptions}
           style={({ pressed }) => [
             styles.headerButton,
             pressed && styles.headerButtonPressed,
           ]}
-          accessibilityLabel={audioPresent ? 'Regenerate audio' : 'Generate audio'}
+          accessibilityLabel="Reading options"
         >
           {audioState.kind === 'generating' ? (
             <ActivityIndicator size="small" color={Colors.textLight} />
           ) : (
-            <Ionicons
-              name={audioPresent ? 'musical-notes' : 'musical-notes-outline'}
-              size={22}
-              color={Colors.textLight}
-            />
+            <Ionicons name="options-outline" size={22} color={Colors.textLight} />
           )}
         </Pressable>
       ),
     });
-  }, [story, navigation, audioPresent, audioState.kind, handleAudioButtonPress]);
+  }, [story, navigation, audioState.kind, handleOpenOptions]);
 
   // Scroll to saved progress once loaded
   useEffect(() => {
@@ -136,11 +139,11 @@ export default function StoryScreen() {
         setProgress(storyId, index);
         indexSentence(storyId, index, story.sentences[index].words);
       }
-      if (story) {
+      if (story && settings.autoPlayOnPage) {
         playback.play(index);
       }
     },
-    [storyId, setProgress, story, playback, indexSentence],
+    [storyId, setProgress, story, playback, indexSentence, settings.autoPlayOnPage],
   );
 
   const handleSliderChange = useCallback(
@@ -255,6 +258,12 @@ export default function StoryScreen() {
         word={writingWord}
         onClose={handleCloseWriting}
         onSubmit={handleWritingSubmit}
+      />
+      <ReadingOptionsModal
+        visible={optionsVisible}
+        onClose={() => setOptionsVisible(false)}
+        onGenerateAudio={handleGenerateAudioFromOptions}
+        audioPresent={audioPresent}
       />
       <ConfirmAudioModal
         visible={confirmVisible}

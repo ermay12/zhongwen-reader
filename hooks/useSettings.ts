@@ -8,6 +8,7 @@ interface Settings {
   sentencePlaybackRate: number;
   sentenceFontSize: number;
   familiarThreshold: number;
+  autoPlayOnPage: boolean;
   claudeApiKey: string;
   elevenLabsApiKey: string;
   elevenLabsVoiceId: string;
@@ -21,6 +22,7 @@ const defaults: Settings = {
   sentencePlaybackRate: 0.3,
   sentenceFontSize: 18,
   familiarThreshold: 5,
+  autoPlayOnPage: true,
   claudeApiKey: '',
   elevenLabsApiKey: '',
   elevenLabsVoiceId: DEFAULT_ELEVENLABS_VOICE_ID,

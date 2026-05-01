@@ -6,7 +6,7 @@ import { generateStoryAudio } from '@/lib/generateAudio';
 import { generateStory, GenerationProgress } from '@/lib/generateStory';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 import ModalCard from './ModalCard';
 import { sharedModalStyles as s } from './sharedModalStyles';
 
@@ -34,11 +34,10 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
 
   const [description, setDescription] = useState('');
   const [sentenceCountInput, setSentenceCountInput] = useState('25');
-  const [generateAudio, setGenerateAudio] = useState(false);
   const [creation, setCreation] = useState<CreationState>({ kind: 'idle' });
 
   const isBusy = creation.kind === 'generating';
-  const elevenLabsReady = !!settings.elevenLabsApiKey;
+  const audioReady = !!settings.elevenLabsApiKey && !!settings.elevenLabsVoiceId;
 
   const handleClose = () => {
     if (isBusy) return;
@@ -76,7 +75,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
       });
       await addUserStory(story);
 
-      if (generateAudio && elevenLabsReady) {
+      if (audioReady) {
         setCreation({ kind: 'generating', progress: { phase: 'audio' } });
         try {
           const audio = await generateStoryAudio(
@@ -156,19 +155,6 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
             />
             <Text style={s.lengthHint}>(5–100)</Text>
           </View>
-          <View style={toggleStyles.row}>
-            <View style={toggleStyles.labelBlock}>
-              <Text style={toggleStyles.label}>Generate audio (ElevenLabs)</Text>
-              {!elevenLabsReady && (
-                <Text style={toggleStyles.hint}>Set an ElevenLabs API key in Settings to enable.</Text>
-              )}
-            </View>
-            <Switch
-              value={generateAudio && elevenLabsReady}
-              onValueChange={setGenerateAudio}
-              disabled={!elevenLabsReady || isBusy}
-            />
-          </View>
           {creation.kind === 'error' && <Text style={s.errorText}>{creation.message}</Text>}
           <View style={s.buttonRow}>
             <Pressable
@@ -189,25 +175,3 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
     </ModalCard>
   );
 }
-
-const toggleStyles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 12,
-  },
-  labelBlock: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 14,
-    color: Colors.text,
-    fontWeight: '500',
-  },
-  hint: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    marginTop: 2,
-  },
-});
