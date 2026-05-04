@@ -52,6 +52,8 @@ interface ReadingOptionsModalProps {
   onGenerateAudio?: () => void;
   /** Whether the active context already has audio. Used to label the action. */
   audioPresent?: boolean;
+  /** When provided and audio is present, a "clear audio" action is rendered. */
+  onClearAudio?: () => void;
 }
 
 /**
@@ -59,13 +61,16 @@ interface ReadingOptionsModalProps {
  * Surfaces a curated subset of Settings (playback speed, font size, familiar
  * threshold, TTS voice, auto-play) so the user can tune the reading experience
  * without leaving the page. Optionally exposes an ElevenLabs "generate audio"
- * action — only rendered when a handler is passed and an API key is set.
+ * action — only rendered when a handler is passed and an API key is set —
+ * and a "clear audio" action when audio is present, which reverts playback
+ * to device TTS.
  */
 export default function ReadingOptionsModal({
   visible,
   onClose,
   onGenerateAudio,
   audioPresent,
+  onClearAudio,
 }: ReadingOptionsModalProps) {
   const { settings, setSetting } = useSettings();
   const [voices, setVoices] = useState<VoiceOption[]>([SYSTEM_DEFAULT]);
@@ -266,24 +271,42 @@ export default function ReadingOptionsModal({
           )}
         </View>
 
-        {/* ElevenLabs actions — only when an API key is configured AND a handler is passed */}
-        {elevenLabsReady && onGenerateAudio && (
+        {/* Audio actions — Generate is gated on an ElevenLabs key, Clear only on audio being present. */}
+        {((elevenLabsReady && onGenerateAudio) || (audioPresent && onClearAudio)) && (
           <>
             <View style={styles.divider} />
-            <Pressable
-              onPress={onGenerateAudio}
-              style={({ pressed }) => [styles.audioAction, pressed && s.pressed]}
-            >
-              <Ionicons
-                name={audioPresent ? 'musical-notes' : 'musical-notes-outline'}
-                size={20}
-                color={Colors.primary}
-              />
-              <Text style={styles.audioActionText}>
-                {audioPresent ? 'Regenerate audio' : 'Generate audio'}
-              </Text>
-              <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
-            </Pressable>
+            {elevenLabsReady && onGenerateAudio && (
+              <Pressable
+                onPress={onGenerateAudio}
+                style={({ pressed }) => [styles.audioAction, pressed && s.pressed]}
+              >
+                <Ionicons
+                  name={audioPresent ? 'musical-notes' : 'musical-notes-outline'}
+                  size={20}
+                  color={Colors.primary}
+                />
+                <Text style={styles.audioActionText}>
+                  {audioPresent ? 'Regenerate audio' : 'Generate audio'}
+                </Text>
+                <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
+              </Pressable>
+            )}
+            {audioPresent && onClearAudio && (
+              <Pressable
+                onPress={onClearAudio}
+                style={({ pressed }) => [
+                  styles.audioAction,
+                  styles.audioActionSecondary,
+                  pressed && s.pressed,
+                ]}
+              >
+                <Ionicons name="trash-outline" size={20} color={Colors.wordWritingText} />
+                <Text style={[styles.audioActionText, styles.audioActionTextDanger]}>
+                  Clear audio (use device voice)
+                </Text>
+                <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
+              </Pressable>
+            )}
           </>
         )}
       </ScrollView>
@@ -461,10 +484,17 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: Colors.translationBg,
   },
+  audioActionSecondary: {
+    backgroundColor: 'transparent',
+    marginTop: 6,
+  },
   audioActionText: {
     flex: 1,
     fontSize: 15,
     fontWeight: '600',
     color: Colors.text,
+  },
+  audioActionTextDanger: {
+    color: Colors.wordWritingText,
   },
 });

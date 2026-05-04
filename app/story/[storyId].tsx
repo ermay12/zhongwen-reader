@@ -33,7 +33,7 @@ export default function StoryScreen() {
   const { indexSentence } = useDictionary();
   const { width } = useWindowDimensions();
   const { settings } = useSettings();
-  const { hasAudio, setAudio } = useStoryAudio();
+  const { hasAudio, setAudio, removeAudio } = useStoryAudio();
 
   const sentences = useMemo(() => story?.sentences ?? [], [story]);
   const playback = useSentencePlayback(storyId, sentences);
@@ -79,6 +79,13 @@ export default function StoryScreen() {
     setOptionsVisible(false);
     setConfirmVisible(true);
   }, [audioState.kind]);
+
+  const handleClearAudio = useCallback(async () => {
+    if (!storyId) return;
+    setOptionsVisible(false);
+    playback.stop();
+    await removeAudio(storyId);
+  }, [storyId, playback, removeAudio]);
 
   const handleOpenOptions = useCallback(() => {
     setOptionsVisible(true);
@@ -264,6 +271,7 @@ export default function StoryScreen() {
         onClose={() => setOptionsVisible(false)}
         onGenerateAudio={handleGenerateAudioFromOptions}
         audioPresent={audioPresent}
+        onClearAudio={handleClearAudio}
       />
       <ConfirmAudioModal
         visible={confirmVisible}

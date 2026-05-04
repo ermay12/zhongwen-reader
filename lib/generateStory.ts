@@ -2,8 +2,8 @@ import { Sentence, Story, Word } from "@/types/story";
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const ANTHROPIC_VERSION = "2023-06-01";
-export const STORY_MODEL = "claude-sonnet-4-6";
-export const TOKENIZE_MODEL = "claude-haiku-4-5-20251001";
+export const STORY_MODEL = "claude-opus-4-7";
+export const TOKENIZE_MODEL = "claude-sonnet-4-6";
 const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
 const TOKENIZE_MAX_ATTEMPTS = 4;
@@ -104,19 +104,17 @@ export async function callAnthropic(
  * Call the model and parse the response, retrying with the prior bad response
  * fed back as feedback if parsing fails.
  */
-export async function callWithParseRetry<T>(
-  params: {
-    apiKey: string;
-    model: string;
-    system: AnthropicRequestSystemBlock[];
-    initialMessages: AnthropicRequestMessage[];
-    maxTokens: number;
-    maxAttempts: number;
-    parse: (raw: string) => T;
-    /** Extra instruction appended to the retry prompt. */
-    retryHint?: string;
-  },
-): Promise<T> {
+export async function callWithParseRetry<T>(params: {
+  apiKey: string;
+  model: string;
+  system: AnthropicRequestSystemBlock[];
+  initialMessages: AnthropicRequestMessage[];
+  maxTokens: number;
+  maxAttempts: number;
+  parse: (raw: string) => T;
+  /** Extra instruction appended to the retry prompt. */
+  retryHint?: string;
+}): Promise<T> {
   const {
     apiKey,
     model,
@@ -252,7 +250,7 @@ export function parseSkeleton(raw: string): Skeleton {
 }
 
 /**
- * Run the skeleton-generation phase against Sonnet with the given prompts and
+ * Run the skeleton-generation phase against Opus with the given prompts and
  * parse the plain-text response back into a Skeleton, retrying on parse error.
  */
 export async function runSkeletonRequest(
@@ -367,7 +365,8 @@ async function tokenizeSentence(
     maxTokens: 2048,
     maxAttempts: TOKENIZE_MAX_ATTEMPTS,
     parse: parseTokenizeResponse,
-    retryHint: "Return ONLY the JSON object, no markdown fences, no commentary.",
+    retryHint:
+      "Return ONLY the JSON object, no markdown fences, no commentary.",
   });
 }
 
@@ -443,8 +442,8 @@ export function makeStoryId(title: string, prefix: string = "user"): string {
 
 /**
  * Generate a user story using the Claude API.
- * Phase 1: ask Sonnet for a plain-text skeleton (title + alternating Chinese/English lines).
- * Phase 2: ask Haiku to tokenize each sentence in parallel (with prompt caching + bounded retries).
+ * Phase 1: ask Opus for a plain-text skeleton (title + alternating Chinese/English lines).
+ * Phase 2: ask Sonnet to tokenize each sentence in parallel (with prompt caching + bounded retries).
  */
 export async function generateStory(
   description: string,
