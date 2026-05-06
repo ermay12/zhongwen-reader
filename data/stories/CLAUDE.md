@@ -200,7 +200,7 @@ Before finalizing a story, verify:
 
 ## Content Guidelines
 
-- **Target level**: HSK 1-3 (beginner to lower-intermediate). Use simple sentence structures.
+- **Target level**: Use simple sentence structures.
 - **Sentence length**: Keep sentences short — ideally 5-12 words. Split complex sentences into multiple simpler ones.
 - **Vocabulary**: Introduce new words gradually. Reuse core vocabulary across sentences so the reader sees words multiple times.
 - **Story types**: Folk tales, fables, and simple narratives work well. They have clear plots and repetitive structures that reinforce vocabulary.

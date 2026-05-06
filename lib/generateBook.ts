@@ -14,7 +14,7 @@ const STORYBOARD_MAX_ATTEMPTS = 2;
 /**
  * Progress for the "start a book" flow:
  *  - storyboard:  outlining the chapter list
- *  - chapter:     writing chapter prose (Sonnet)
+ *  - chapter:     writing chapter prose (Opus)
  *  - tokenize:    tokenizing chapter sentences
  */
 export interface BookProgress {
@@ -27,7 +27,7 @@ export interface BookProgress {
   chapterNumber?: number;
 }
 
-const STORYBOARD_SYSTEM = `You are a Chinese language teacher planning a multi-chapter story for HSK 1-3 learners.
+const STORYBOARD_SYSTEM = `You are a Chinese language teacher planning a multi-chapter story for Chinese learners.
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`;
 
 function storyboardUserPrompt(
@@ -43,7 +43,7 @@ ${description}
 Requirements:
 - The full story should have a clear arc: setup, rising action, climax, resolution.
 - Each chapter must advance the plot meaningfully and end on a moment that pulls the reader into the next.
-- Each chapter will later be written in HSK 1-3 vocabulary, so plan content the learner can follow.
+- Each chapter will later be written in beginner/intermediate vocabulary, so plan content the learner can follow.
 - Keep recurring characters and settings consistent across chapters.
 
 OUTPUT FORMAT — follow EXACTLY, no deviation, no markdown, no commentary:
@@ -144,17 +144,13 @@ function parseStoryboard(
       .replace(/^translation\s*[:：]\s*/i, "")
       .trim();
     if (!englishTitle) {
-      throw new Error(
-        `Chapter ${chapterIndex} is missing its English title`,
-      );
+      throw new Error(`Chapter ${chapterIndex} is missing its English title`);
     }
 
     i++;
     while (i < lines.length && !lines[i]) i++;
     if (i >= lines.length || !/^summary\s*[:：]/i.test(lines[i])) {
-      throw new Error(
-        `Chapter ${chapterIndex} is missing its "Summary:" line`,
-      );
+      throw new Error(`Chapter ${chapterIndex} is missing its "Summary:" line`);
     }
     let summary = lines[i].replace(/^summary\s*[:：]\s*/i, "").trim();
     i++;
@@ -193,7 +189,7 @@ function makeBookId(title: string): string {
 }
 
 /**
- * Phase 1 of "start a book": ask Sonnet to outline the book chapter-by-chapter.
+ * Phase 1 of "start a book": ask Opus to outline the book chapter-by-chapter.
  * The returned Book has an empty `chapterStoryIds` — the caller writes chapter 1
  * separately via `generateChapter`.
  */
@@ -211,11 +207,7 @@ export async function generateStoryboard(
   if (!trimmedDesc) {
     throw new Error("Please provide a description of the book.");
   }
-  if (
-    !Number.isFinite(chapterCount) ||
-    chapterCount < 5 ||
-    chapterCount > 30
-  ) {
+  if (!Number.isFinite(chapterCount) || chapterCount < 5 || chapterCount > 30) {
     throw new Error("Chapter count must be between 5 and 30.");
   }
   if (
@@ -308,7 +300,6 @@ ${chapter.summary}
 
 Requirements:
 - Write approximately ${sentenceCount} sentences in this chapter.
-- HSK 1-3 level vocabulary and grammar.
 - Each sentence: 5-12 words, simple structure.
 - Reuse core vocabulary so learners see words multiple times.
 - Maintain narrative continuity with the storyboard${prev ? " and the previous chapter" : ""}; do not contradict earlier events.
@@ -365,7 +356,7 @@ export async function generateChapter(
 
   const skeleton = await runSkeletonRequest(
     trimmedKey,
-    `You are a Chinese language teacher writing chapters of a multi-chapter story for HSK 1-3 learners.
+    `You are a Chinese language teacher writing chapters of a multi-chapter story for Chinese learners.
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`,
     chapterUserPrompt(book, chapterIndex, prevChapterStory, sentenceCount),
     2,

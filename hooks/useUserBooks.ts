@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Book } from '@/types/book';
 
 const USER_BOOK_IDS_KEY = '@zhongguo/userBookIds';
@@ -19,6 +19,12 @@ const UserBooksContext = createContext<UserBooksContextValue | null>(null);
 export function UserBooksProvider({ children }: { children: React.ReactNode }) {
   const [userBooks, setUserBooks] = useState<Book[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  // Mirror state into a ref so async callbacks can read the latest books
+  // without depending on setState's updater being invoked synchronously.
+  const userBooksRef = useRef<Book[]>([]);
+  useEffect(() => {
+    userBooksRef.current = userBooks;
+  }, [userBooks]);
 
   useEffect(() => {
     async function load() {
@@ -73,22 +79,19 @@ export function UserBooksProvider({ children }: { children: React.ReactNode }) {
 
   const appendChapterId = useCallback(
     async (bookId: string, storyId: string) => {
-      let updated: Book | undefined;
-      setUserBooks((prev) => {
-        const next = prev.map((b) => {
-          if (b.id !== bookId) return b;
-          if (b.chapterStoryIds.includes(storyId)) {
-            updated = b;
-            return b;
-          }
-          updated = { ...b, chapterStoryIds: [...b.chapterStoryIds, storyId] };
-          return updated;
-        });
-        return next;
-      });
-      if (updated) {
-        await persistBook(updated);
-      }
+      const target = userBooksRef.current.find((b) => b.id === bookId);
+      if (!target) return;
+      if (target.chapterStoryIds.includes(storyId)) return;
+      const updated: Book = {
+        ...target,
+        chapterStoryIds: [...target.chapterStoryIds, storyId],
+      };
+      // Persist first so a crash mid-update can't leave us with an in-memory
+      // chapter that's missing from disk on next launch.
+      await persistBook(updated);
+      setUserBooks((prev) =>
+        prev.map((b) => (b.id === bookId ? updated : b)),
+      );
     },
     [persistBook],
   );

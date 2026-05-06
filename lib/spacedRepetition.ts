@@ -1,4 +1,4 @@
-import { SrsCandidate, SrsLevel, SrsState } from '@/types/spacedRepetition';
+import { SrsCandidate, SrsLevel, SrsState } from "@/types/spacedRepetition";
 
 // Tuning constants. Tweak here to iterate on the SRS feel.
 //
@@ -14,7 +14,7 @@ import { SrsCandidate, SrsLevel, SrsState } from '@/types/spacedRepetition';
 // pool exceeds this — keeps the working set bounded as level-2 accumulates.
 export const SRS_TUNING = {
   LEVEL_WEIGHT: { 1: 10, 2: 4, 3: 1 } as Record<SrsLevel, number>,
-  LEVEL_1_TARGET: 4,
+  LEVEL_1_TARGET: 2,
   ACTIVE_POOL_CAP: 19,
 };
 
@@ -38,7 +38,10 @@ function levelCounts(state: SrsState): { l1: number; l2: number } {
   return { l1, l2 };
 }
 
-export function getCharacterLevel(state: SrsState, character: string): SrsLevel | undefined {
+export function getCharacterLevel(
+  state: SrsState,
+  character: string,
+): SrsLevel | undefined {
   return state.characters[character]?.level;
 }
 
@@ -73,14 +76,19 @@ export interface PickResult {
  *   - weighted random pick by SRS_TUNING.LEVEL_WEIGHT
  *   - last-picked char is excluded if there are >=2 known chars (no immediate repeats)
  */
-export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResult | null {
+export function pickNext(
+  state: SrsState,
+  candidates: SrsCandidate[],
+): PickResult | null {
   const known = state.characters;
   const knownKeys = Object.keys(known);
   const fresh = candidates.filter((c) => !(c.character in known));
 
   const { l1, l2 } = levelCounts(state);
   const shouldIntroduce =
-    fresh.length > 0 && l1 < SRS_TUNING.LEVEL_1_TARGET && l1 + l2 <= SRS_TUNING.ACTIVE_POOL_CAP;
+    fresh.length > 0 &&
+    l1 < SRS_TUNING.LEVEL_1_TARGET &&
+    l1 + l2 <= SRS_TUNING.ACTIVE_POOL_CAP;
 
   if (shouldIntroduce) {
     const next = fresh[0];
@@ -109,7 +117,8 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
     (k) => knownKeys.length === 1 || k !== state.lastPicked,
   );
   let totalWeight = 0;
-  for (const k of eligible) totalWeight += SRS_TUNING.LEVEL_WEIGHT[known[k].level];
+  for (const k of eligible)
+    totalWeight += SRS_TUNING.LEVEL_WEIGHT[known[k].level];
   let r = Math.random() * totalWeight;
   let chosen = eligible[0];
   for (const k of eligible) {
@@ -120,7 +129,7 @@ export function pickNext(state: SrsState, candidates: SrsCandidate[]): PickResul
     }
   }
 
-  const meta = state.meta[chosen] ?? { pinyin: '', english: '' };
+  const meta = state.meta[chosen] ?? { pinyin: "", english: "" };
   const newState: SrsState = {
     ...state,
     counter: state.counter + 1,
@@ -150,12 +159,30 @@ export function recordReview(
 }
 
 const TONE_MAP: Record<string, string> = {
-  ā: 'a1', á: 'a2', ǎ: 'a3', à: 'a4',
-  ē: 'e1', é: 'e2', ě: 'e3', è: 'e4',
-  ī: 'i1', í: 'i2', ǐ: 'i3', ì: 'i4',
-  ō: 'o1', ó: 'o2', ǒ: 'o3', ò: 'o4',
-  ū: 'u1', ú: 'u2', ǔ: 'u3', ù: 'u4',
-  ǖ: 'ü1', ǘ: 'ü2', ǚ: 'ü3', ǜ: 'ü4',
+  ā: "a1",
+  á: "a2",
+  ǎ: "a3",
+  à: "a4",
+  ē: "e1",
+  é: "e2",
+  ě: "e3",
+  è: "e4",
+  ī: "i1",
+  í: "i2",
+  ǐ: "i3",
+  ì: "i4",
+  ō: "o1",
+  ó: "o2",
+  ǒ: "o3",
+  ò: "o4",
+  ū: "u1",
+  ú: "u2",
+  ǔ: "u3",
+  ù: "u4",
+  ǖ: "ü1",
+  ǘ: "ü2",
+  ǚ: "ü3",
+  ǜ: "ü4",
 };
 
 /**
@@ -169,8 +196,8 @@ export function toneToNumbers(input: string): string {
   const parts = lower.split(/\s+/).filter(Boolean);
   return parts
     .map((syllable) => {
-      let digit = '';
-      let body = '';
+      let digit = "";
+      let body = "";
       for (const ch of syllable) {
         const mapped = TONE_MAP[ch];
         if (mapped) {
@@ -185,7 +212,7 @@ export function toneToNumbers(input: string): string {
       // either form on input via normalizePinyinForCompare.
       return body + digit;
     })
-    .join('');
+    .join("");
 }
 
 /**
@@ -196,11 +223,11 @@ export function toneToNumbers(input: string): string {
  */
 export function normalizePinyinForCompare(input: string): string {
   // 'v' is a common keyboard shorthand for 'ü' in pinyin input methods.
-  const vNormalized = input.replace(/v/gi, 'ü');
+  const vNormalized = input.replace(/v/gi, "ü");
   const numbered = toneToNumbers(vNormalized);
-  const collapsed = numbered.replace(/\s+/g, '');
+  const collapsed = numbered.replace(/\s+/g, "");
   // Treat neutral tone (no mark) and "5" interchangeably so "ma" matches "ma5".
-  return collapsed.replace(/5(?=[a-zü]|$)/g, '');
+  return collapsed.replace(/5(?=[a-zü]|$)/g, "");
 }
 
 export function pinyinMatches(input: string, target: string): boolean {

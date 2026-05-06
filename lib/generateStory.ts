@@ -7,6 +7,10 @@ export const TOKENIZE_MODEL = "claude-sonnet-4-6";
 const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
 const TOKENIZE_MAX_ATTEMPTS = 4;
+// Hard ceiling per Claude API call. Without this, a dropped TCP connection on
+// mobile leaves a tokenizer worker stuck in `await fetch(...)` forever, which
+// hangs Promise.all in tokenizeSkeleton with no UI signal.
+const REQUEST_TIMEOUT_MS = 120_000;
 
 const CJK_REGEX = /[㐀-鿿]/;
 
@@ -56,7 +60,10 @@ export async function callAnthropic(
   messages: AnthropicRequestMessage[],
   maxTokens: number,
 ): Promise<string> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   let response: Response;
+  let bodyText: string;
   try {
     response = await fetch(ANTHROPIC_URL, {
       method: "POST",
@@ -72,12 +79,20 @@ export async function callAnthropic(
         system,
         messages,
       }),
+      signal: controller.signal,
     });
+    bodyText = await response.text();
   } catch (e: any) {
+    if (e?.name === "AbortError") {
+      throw new Error(
+        `Claude API call timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s — check your network`,
+      );
+    }
     throw new Error(`Network error calling Claude: ${e?.message ?? e}`);
+  } finally {
+    clearTimeout(timeoutId);
   }
 
-  const bodyText = await response.text();
   let parsed: AnthropicResponse;
   try {
     parsed = JSON.parse(bodyText);
@@ -156,7 +171,7 @@ function extractJson(raw: string): string {
   return s.trim();
 }
 
-const SKELETON_SYSTEM = `You are a Chinese language teacher writing short stories for HSK 1-3 learners.
+const SKELETON_SYSTEM = `You are a Chinese language teacher writing short stories for Chinese learners.
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`;
 
 function skeletonUserPrompt(
@@ -170,7 +185,6 @@ ${description}
 """
 
 Requirements:
-- HSK 1-3 level vocabulary and grammar.
 - Each sentence: 5-12 words, simple structure.
 - Reuse core vocabulary across sentences so learners see words multiple times.
 - Natural-sounding Chinese, not word-for-word translation from English.
@@ -401,8 +415,13 @@ export async function tokenizeSkeleton(
         done++;
         onProgress?.({ phase: "tokenize", current: done, total });
       } catch (e: any) {
-        if (!firstError)
-          firstError = e instanceof Error ? e : new Error(String(e));
+        if (!firstError) {
+          const msg = e instanceof Error ? e.message : String(e);
+          const preview = skeleton.sentences[i].chinese.slice(0, 30);
+          firstError = new Error(
+            `Tokenize failed at sentence ${i + 1}/${total} ("${preview}"…): ${msg}`,
+          );
+        }
         return;
       }
     }

@@ -35,8 +35,20 @@ interface SpacedRepetitionContextValue {
   refreshCandidates: () => Promise<void>;
   /** Pick the next character for the given mode. Returns null when there's nothing to practice. */
   pickNextFor: (mode: SrsMode) => PickOutcome | null;
-  /** Record the level chosen by the user for the just-reviewed character. */
-  recordReviewFor: (mode: SrsMode, character: string, level: SrsLevel) => void;
+  /**
+   * Record the level chosen by the user for the just-reviewed character. When
+   * the character is not yet in the SRS pool, `meta` (pinyin/english) must be
+   * provided so the picker can render it later — otherwise the meta from
+   * whatever introduced the char is preserved.
+   */
+  recordReviewFor: (
+    mode: SrsMode,
+    character: string,
+    level: SrsLevel,
+    meta?: { pinyin: string; english: string },
+  ) => void;
+  /** Remove a character from the SRS pool entirely ("Don't study"). No-op if absent. */
+  removeCharacterFor: (mode: SrsMode, character: string) => void;
   /** Reading level for a character, or undefined if it's not yet in the SRS pool. */
   readingLevelFor: (character: string) => SrsLevel | undefined;
   /** Writing level for a character. */
@@ -221,12 +233,21 @@ export function SpacedRepetitionProvider({ children }: { children: React.ReactNo
     };
   }, [commitReading, commitWriting]);
 
-  const recordReviewFor = useCallback((mode: SrsMode, character: string, level: SrsLevel) => {
+  const recordReviewFor = useCallback((
+    mode: SrsMode,
+    character: string,
+    level: SrsLevel,
+    meta?: { pinyin: string; english: string },
+  ) => {
     const prevState = mode === 'reading' ? readingRef.current : writingRef.current;
     const prevLevel = prevState.characters[character]?.level;
     const wasL2Plus = (prevLevel ?? 0) >= 2;
     const willBeL2Plus = level >= 2;
-    const nextState = recordReview(prevState, character, level);
+    const reviewed = recordReview(prevState, character, level);
+    const nextState: SrsState =
+      meta && !prevState.meta[character]
+        ? { ...reviewed, meta: { ...reviewed.meta, [character]: meta } }
+        : reviewed;
 
     if (mode === 'reading') commitReading(nextState);
     else commitWriting(nextState);
@@ -253,6 +274,21 @@ export function SpacedRepetitionProvider({ children }: { children: React.ReactNo
       }
     }
   }, [commitReading, commitWriting, persistDaily]);
+
+  const removeCharacterFor = useCallback((mode: SrsMode, character: string) => {
+    const prevState = mode === 'reading' ? readingRef.current : writingRef.current;
+    if (!(character in prevState.characters)) return;
+    const { [character]: _droppedChar, ...restChars } = prevState.characters;
+    const { [character]: _droppedMeta, ...restMeta } = prevState.meta;
+    const nextState: SrsState = {
+      ...prevState,
+      characters: restChars,
+      meta: restMeta,
+      lastPicked: prevState.lastPicked === character ? null : prevState.lastPicked,
+    };
+    if (mode === 'reading') commitReading(nextState);
+    else commitWriting(nextState);
+  }, [commitReading, commitWriting]);
 
   const readingLevelFor = useCallback(
     (character: string) => getCharacterLevel(readingState, character),
@@ -298,6 +334,7 @@ export function SpacedRepetitionProvider({ children }: { children: React.ReactNo
     refreshCandidates,
     pickNextFor,
     recordReviewFor,
+    removeCharacterFor,
     readingLevelFor,
     writingLevelFor,
     readingLevel2PlusCount: readingL2Plus,
