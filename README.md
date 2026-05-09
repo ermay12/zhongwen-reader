@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# 中国 Reader 📖
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Read your way into Chinese.** A mobile app that turns AI-generated stories into a tap-to-learn reading experience — with pinyin training wheels that come off as you go, stroke-order writing practice, and a spaced-repetition system that quietly tracks every character you've ever met.
 
-## Get started
+Built with Expo / React Native. Runs on iOS and Android.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## What it does
 
-2. Start the app
+🐉 **Read short stories sentence-by-sentence** — every word is tappable, with pinyin, English, and tap-to-pronounce TTS.
 
-   ```bash
-   npx expo start
-   ```
+✨ **Generate your own stories and books on demand** — type "a folktale about a dumpling that runs away" and Claude writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
 
-In the output, you'll find options to open the app in a
+🔊 **Optional ElevenLabs narration** — bring your own key and any story can speak with a real voice instead of TTS.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+🎴 **A reading SRS that hides pinyin as you learn** — once you've mastered every character in a word, the pinyin disappears. No flashcard chore, no separate "review session" — the reader itself becomes the deck.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+✍️ **Stroke-order writing practice** — over 9,000 vendored stroke-order SVGs (from the wonderful [makemeahanzi](https://github.com/skishore/makemeahanzi)) means you can practice writing any character you've learned, fully offline.
 
-## Get a fresh project
+🧠 **Two independent SRS modes: reading & writing** — because recognizing 警 and reproducing 警 from scratch are very different skills.
 
-When you're ready, run:
+📈 **Daily progress charts** — words learned, chars read at L2+, chars written at L2+, all by day.
+
+---
+
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start            # dev server (Expo Go or simulator)
+npx expo run:ios          # native iOS build
+npx expo run:android      # native Android build
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Optional: drop a Claude API key into Settings to generate stories/books, and an ElevenLabs key for narration.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## How it's wired (for the curious)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **Routing:** Expo Router (file-based, nested stacks + tabs)
+- **State:** plain React Context, with everything persisted to AsyncStorage. No Redux, no Zustand, no MMKV.
+- **Story generation:** two-phase — Opus writes a plain-text skeleton, then Sonnet tokenizes each sentence in parallel (with prompt caching on the tokenizer system prompt). Bounded parse-retries feed errors back into the model.
+- **SRS algorithm:** lives in one tiny file (`lib/spacedRepetition.ts`). Weighted-random pick by level, with a cap on the active pool so the working set stays bounded as you accumulate L2 chars.
+- **Audio:** ElevenLabs `with-timestamps` returns character-level alignment, which we walk to derive per-sentence start/end seconds. `expo-audio` does `seekTo + scheduled pause` for sentence playback.
+- **Stroke-order SVGs:** vendored as static assets and registered via an auto-generated codepoint→require map. The XML is preprocessed at render time to inline `<style>` fills and bake `transform-origin` into a `transform` attribute, since `react-native-svg` honors neither.
 
-## Join the community
+See `CLAUDE.md` for the full architecture tour.
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## License
+
+This project bundles stroke-order SVGs from [skishore/makemeahanzi](https://github.com/skishore/makemeahanzi), released under the [Arphic Public License](https://en.wikipedia.org/wiki/Arphic_Public_License) (for the font data) and LGPL (for the rest).

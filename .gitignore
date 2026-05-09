@@ -18,6 +18,12 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# Build artifacts
+*.aab
+*.apk
+*.ipa
+build-*.aab
+
 # Metro
 .metro-health-check*
 
