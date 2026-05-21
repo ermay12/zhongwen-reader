@@ -185,8 +185,6 @@ ${description}
 """
 
 Requirements:
-- Each sentence: 5-12 words, simple structure.
-- Reuse core vocabulary across sentences so learners see words multiple times.
 - Natural-sounding Chinese, not word-for-word translation from English.
 - Use Chinese full-width punctuation (，。！？) in the Chinese text.
 

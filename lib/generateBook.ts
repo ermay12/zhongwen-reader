@@ -1,4 +1,4 @@
-import { Book, ChapterSummary } from "@/types/book";
+import { Book, BookCharacter, ChapterSummary } from "@/types/book";
 import { Story } from "@/types/story";
 import {
   callWithParseRetry,
@@ -40,22 +40,38 @@ function storyboardUserPrompt(
 ${description}
 """
 
-Requirements:
-- The full story should have a clear arc: setup, rising action, climax, resolution.
-- Each chapter must advance the plot meaningfully and end on a moment that pulls the reader into the next.
-- Each chapter will later be written in beginner/intermediate vocabulary, so plan content the learner can follow.
-- Keep recurring characters and settings consistent across chapters.
+Plan the story's spine BEFORE the chapter list. Keep every element lean — one well-chosen line beats a paragraph of filler.
+
+Story requirements:
+- A clear central conflict or dramatic question that drives the whole book.
+- 1-5 main characters. Each needs a distinct arc — where they start emotionally/morally, where they end, and what (internal or external) drives the change.
+- 1-3 thematic threads the story explores.
+- Whole-book arc: setup, rising action, climax, resolution.
+- Each chapter must (a) advance the central conflict AND (b) develop at least one character. End on a beat that pulls the reader forward.
+- Recurring characters and settings stay consistent across chapters.
+- Each chapter will later be written in beginner/intermediate Chinese, so keep concepts the learner can follow.
 
 OUTPUT FORMAT — follow EXACTLY, no deviation, no markdown, no commentary:
 
 Line 1: Title: <pinyin book title with tone marks>
 Line 2: Translation: <English book title>
 Line 3: (blank)
+Line 4: Premise: <1-2 sentences in English on the central conflict / dramatic question>
+Line 5: (blank)
+Line 6: Characters:
+
+Then, for each main character, exactly one line in this shape (no extra commentary):
+- <Pinyin name with tone marks> (<short English role>): <one-sentence English arc — start, end, what drives them>
+
+Then a blank line, then:
+Themes: <2-4 short English themes, comma-separated>
+
+Then a blank line.
 
 Then, for each chapter, exactly three labeled lines followed by a blank line:
 - Chapter <N>: <pinyin chapter title with tone marks>
 - Translation: <English chapter title>
-- Summary: <2-4 sentences in English describing what happens in this chapter>
+- Summary: <2-4 English sentences. Must cover: what happens, which character grows or struggles, and how the central conflict advances.>
 - (blank line)
 
 Number chapters from 1 to ${chapterCount} in order. Do not include any other lines.
@@ -65,19 +81,52 @@ Example (format only — do not copy the content):
 Title: Xiǎo Māo de Mào Xiǎn
 Translation: The Adventures of Little Cat
 
+Premise: A timid kitten leaves home to find her missing brother and learns that real courage means trusting the friends she meets along the way.
+
+Characters:
+- Xiǎo Māo (protagonist, a young kitten): Starts homesick and afraid of her own shadow; ends as the one who chooses to lead the rescue, having learned to trust others.
+- Sōng Shǔ (a scatter-brained squirrel): A reluctant helper whose loyalty to Xiǎo Māo grows as he risks more for her.
+- Lǎo Yīng (a wise old owl): A cautious mentor who must put himself in harm's way when his warnings aren't enough.
+
+Themes: courage, friendship, growing up, trust
+
 Chapter 1: Lí Jiā
 Translation: Leaving Home
-Summary: Little Cat lives in a quiet forest with her mother. One day she decides to explore the world beyond the trees. She packs a small bag and sets out at dawn.
+Summary: Xiǎo Māo discovers her brother is missing and sneaks out at dawn. Her timidity nearly turns her back twice — the central question is planted: can she really do this alone? She crosses the forest edge for the first time in her life.
 
 Chapter 2: Sēn Lín de Péng Yǒu
 Translation: Friends in the Forest
-Summary: Little Cat meets a curious squirrel and a wise old owl. They warn her about the river ahead and offer to guide her partway. By nightfall the three are travelling together.`;
+Summary: Xiǎo Māo meets Sōng Shǔ and Lǎo Yīng. Lǎo Yīng warns her about the river ahead, but she refuses to turn back — a first flash of resolve. By nightfall the three are travelling together, and the conflict sharpens: the river will demand more than caution.`;
 }
 
 interface ParsedStoryboard {
   title: string;
   titleTranslation: string;
+  premise: string;
+  characters: BookCharacter[];
+  themes: string;
   chapters: ChapterSummary[];
+}
+
+const LABEL_RE =
+  /^(title|translation|premise|characters?|themes?|chapter\s+\d+)\s*[:：]/i;
+
+function parseCharacterBullet(bullet: string): BookCharacter {
+  const withRole = /^(.+?)\s*[(（]\s*(.+?)\s*[)）]\s*[:：]\s*(.+)$/.exec(
+    bullet,
+  );
+  if (withRole) {
+    return {
+      name: withRole[1].trim(),
+      role: withRole[2].trim(),
+      arc: withRole[3].trim(),
+    };
+  }
+  const noRole = /^(.+?)\s*[:：]\s*(.+)$/.exec(bullet);
+  if (noRole) {
+    return { name: noRole[1].trim(), role: "", arc: noRole[2].trim() };
+  }
+  return { name: bullet, role: "", arc: "" };
 }
 
 function parseStoryboard(
@@ -87,11 +136,20 @@ function parseStoryboard(
   const lines = raw.split(/\r?\n/).map((l) => l.trim());
   let title = "";
   let titleTranslation = "";
+  let premise = "";
+  let themes = "";
+  const characters: BookCharacter[] = [];
   const chapters: ChapterSummary[] = [];
 
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
+    if (/^chapter\s+\d+\s*[:：]/i.test(line)) break;
+    if (!line) {
+      i++;
+      continue;
+    }
+
     if (!title && /^title\s*[:：]/i.test(line)) {
       title = line.replace(/^title\s*[:：]\s*/i, "").trim();
       i++;
@@ -102,13 +160,55 @@ function parseStoryboard(
       i++;
       continue;
     }
-    if (/^chapter\s+\d+\s*[:：]/i.test(line)) break;
+    if (!premise && /^premise\s*[:：]/i.test(line)) {
+      let p = line.replace(/^premise\s*[:：]\s*/i, "").trim();
+      i++;
+      while (i < lines.length) {
+        const next = lines[i];
+        if (!next) break;
+        if (LABEL_RE.test(next)) break;
+        if (/^[-•*]\s/.test(next)) break;
+        p += (p ? " " : "") + next;
+        i++;
+      }
+      premise = p;
+      continue;
+    }
+    if (/^characters?\s*[:：]/i.test(line)) {
+      const inline = line.replace(/^characters?\s*[:：]\s*/i, "").trim();
+      if (inline) characters.push(parseCharacterBullet(inline));
+      i++;
+      while (i < lines.length) {
+        const next = lines[i];
+        if (!next) {
+          i++;
+          continue;
+        }
+        if (LABEL_RE.test(next)) break;
+        if (!/^[-•*]\s/.test(next)) break;
+        const bullet = next.replace(/^[-•*]\s+/, "").trim();
+        if (bullet) characters.push(parseCharacterBullet(bullet));
+        i++;
+      }
+      continue;
+    }
+    if (!themes && /^themes?\s*[:：]/i.test(line)) {
+      themes = line.replace(/^themes?\s*[:：]\s*/i, "").trim();
+      i++;
+      continue;
+    }
     i++;
   }
 
   if (!title) throw new Error('Storyboard is missing the "Title:" line');
   if (!titleTranslation)
     throw new Error('Storyboard is missing the "Translation:" line');
+  if (!premise) throw new Error('Storyboard is missing the "Premise:" line');
+  if (characters.length < 1)
+    throw new Error(
+      `Storyboard needs at least 1 main character under "Characters:" (got ${characters.length})`,
+    );
+  if (!themes) throw new Error('Storyboard is missing the "Themes:" line');
 
   while (i < lines.length) {
     const line = lines[i];
@@ -181,7 +281,7 @@ function parseStoryboard(
     );
   }
 
-  return { title, titleTranslation, chapters };
+  return { title, titleTranslation, premise, characters, themes, chapters };
 }
 
 function makeBookId(title: string): string {
@@ -226,10 +326,10 @@ export async function generateStoryboard(
     initialMessages: [
       { role: "user", content: storyboardUserPrompt(trimmedDesc, rounded) },
     ],
-    maxTokens: 4096,
+    maxTokens: 5120,
     maxAttempts: STORYBOARD_MAX_ATTEMPTS,
     parse: (raw) => parseStoryboard(raw, rounded),
-    retryHint: `Output exactly ${rounded} chapters, numbered 1 through ${rounded}, in the labeled plain-text format.`,
+    retryHint: `Use the labeled plain-text format with all required sections: Title, Translation, Premise, Characters (2-5 entries as "- Name (role): arc" bullets), Themes, then exactly ${rounded} chapters numbered 1 through ${rounded}.`,
   });
 
   return {
@@ -237,6 +337,9 @@ export async function generateStoryboard(
     title: parsed.title,
     titleTranslation: parsed.titleTranslation,
     description: trimmedDesc,
+    premise: parsed.premise,
+    characters: parsed.characters,
+    themes: parsed.themes,
     chapters: parsed.chapters,
     chapterStoryIds: [],
     sentencesPerChapter: Math.round(sentencesPerChapter),
@@ -247,6 +350,23 @@ function formatStoryboard(book: Book): string {
   const lines: string[] = [];
   lines.push(`Title: ${book.title}`);
   lines.push(`Translation: ${book.titleTranslation}`);
+  if (book.premise) {
+    lines.push("");
+    lines.push(`Premise: ${book.premise}`);
+  }
+  if (book.characters && book.characters.length) {
+    lines.push("");
+    lines.push("Characters:");
+    for (const c of book.characters) {
+      const roleSuffix = c.role ? ` (${c.role})` : "";
+      const arcSuffix = c.arc ? `: ${c.arc}` : "";
+      lines.push(`- ${c.name}${roleSuffix}${arcSuffix}`);
+    }
+  }
+  if (book.themes) {
+    lines.push("");
+    lines.push(`Themes: ${book.themes}`);
+  }
   lines.push("");
   book.chapters.forEach((c, idx) => {
     lines.push(`Chapter ${idx + 1}: ${c.title}`);
@@ -300,9 +420,11 @@ ${chapter.summary}
 
 Requirements:
 - Write approximately ${sentenceCount} sentences in this chapter.
-- Each sentence: 5-12 words, simple structure.
-- Reuse core vocabulary so learners see words multiple times.
 - Maintain narrative continuity with the storyboard${prev ? " and the previous chapter" : ""}; do not contradict earlier events.
+- Advance the book's central conflict / dramatic question (see Premise) — this chapter should move the stakes, not stall.
+- Honor each character's arc and voice as planned in the Characters section. Choices, reactions, and dialogue must fit who they are at this point in their arc, not contradict it.
+- Let the book's Themes surface through action, choices, and consequences — never stated as a moral and never lampshaded.
+- Show character development through behavior and small moments; avoid telling the reader what a character is feeling when you can show it.
 - Natural-sounding Chinese, not word-for-word translation from English.
 - Use Chinese full-width punctuation (，。！？) in the Chinese text.
 
