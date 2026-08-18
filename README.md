@@ -16,7 +16,7 @@ Built with Expo / React Native. Runs on iOS and Android.
 
 🐉 **Read short stories sentence-by-sentence.** Every word is tappable, with pinyin, English, and tap-to-pronounce audio. As you mark words as known, the pinyin quietly fades away — the reader itself becomes the deck.
 
-✨ **Generate your own stories and books on demand.** Type *"a folktale about a dumpling that runs away"* and Claude writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
+✨ **Generate your own stories and books on demand.** Type _"a folktale about a dumpling that runs away"_ and Claude writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
 
 🔊 **Optional ElevenLabs narration.** Bring your own key and any story can speak with a real voice instead of TTS.
 
@@ -104,6 +104,9 @@ The Release scheme embeds the JS bundle (`main.jsbundle`) into the app, so nothi
 ### Android — release APK / AAB
 
 ```bash
+# Android prebuild
+npx expo prebuild -p android
+
 # Install a release build straight onto a connected device:
 npx expo run:android --variant release
 

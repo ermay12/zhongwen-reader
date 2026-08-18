@@ -21,10 +21,15 @@ export function UserBooksProvider({ children }: { children: React.ReactNode }) {
   const [isLoaded, setIsLoaded] = useState(false);
   // Mirror state into a ref so async callbacks can read the latest books
   // without depending on setState's updater being invoked synchronously.
+  // Every mutation below commits through `commit`, which updates the ref first
+  // and only then schedules the re-render.
   const userBooksRef = useRef<Book[]>([]);
-  useEffect(() => {
-    userBooksRef.current = userBooks;
-  }, [userBooks]);
+  userBooksRef.current = userBooks;
+
+  const commit = useCallback((next: Book[]) => {
+    userBooksRef.current = next;
+    setUserBooks(next);
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -43,6 +48,7 @@ export function UserBooksProvider({ children }: { children: React.ReactNode }) {
             console.error('Failed to parse user book', e);
           }
         }
+        userBooksRef.current = loaded;
         setUserBooks(loaded);
       } catch (e) {
         console.error('Failed to load user books', e);
@@ -65,16 +71,15 @@ export function UserBooksProvider({ children }: { children: React.ReactNode }) {
   const addBook = useCallback(
     async (book: Book) => {
       await persistBook(book);
-      setUserBooks((prev) => {
-        const existingIdx = prev.findIndex((b) => b.id === book.id);
-        const next = existingIdx >= 0
-          ? prev.map((b, i) => (i === existingIdx ? book : b))
-          : [book, ...prev];
-        persistIds(next).catch((e) => console.error('Failed to persist book ids', e));
-        return next;
-      });
+      const prev = userBooksRef.current;
+      const existingIdx = prev.findIndex((b) => b.id === book.id);
+      const next = existingIdx >= 0
+        ? prev.map((b, i) => (i === existingIdx ? book : b))
+        : [book, ...prev];
+      commit(next);
+      persistIds(next).catch((e) => console.error('Failed to persist book ids', e));
     },
-    [persistBook, persistIds],
+    [commit, persistBook, persistIds],
   );
 
   const appendChapterId = useCallback(
@@ -89,27 +94,26 @@ export function UserBooksProvider({ children }: { children: React.ReactNode }) {
       // Persist first so a crash mid-update can't leave us with an in-memory
       // chapter that's missing from disk on next launch.
       await persistBook(updated);
-      setUserBooks((prev) =>
-        prev.map((b) => (b.id === bookId ? updated : b)),
-      );
+      commit(userBooksRef.current.map((b) => (b.id === bookId ? updated : b)));
     },
-    [persistBook],
+    [commit, persistBook],
   );
 
   const removeBook = useCallback(
     async (id: string): Promise<string[]> => {
-      let removedChapterIds: string[] = [];
-      setUserBooks((prev) => {
-        const target = prev.find((b) => b.id === id);
-        if (target) removedChapterIds = [...target.chapterStoryIds];
-        const next = prev.filter((b) => b.id !== id);
-        persistIds(next).catch((e) => console.error('Failed to persist book ids', e));
-        return next;
-      });
+      // Read from the ref, not from inside a setState updater: React runs the
+      // updater during the next render, so anything captured there is still
+      // empty by the time this function returns — which would orphan every
+      // chapter story the caller is supposed to delete.
+      const target = userBooksRef.current.find((b) => b.id === id);
+      const removedChapterIds = target ? [...target.chapterStoryIds] : [];
+      const next = userBooksRef.current.filter((b) => b.id !== id);
+      commit(next);
+      persistIds(next).catch((e) => console.error('Failed to persist book ids', e));
       await AsyncStorage.removeItem(USER_BOOK_PREFIX + id);
       return removedChapterIds;
     },
-    [persistIds],
+    [commit, persistIds],
   );
 
   const getBookById = useCallback(

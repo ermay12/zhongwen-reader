@@ -36,6 +36,45 @@ function chapterLabel(n: number): string {
   return `Dì ${numberPinyin(n)} Zhāng (Chapter ${n})`;
 }
 
+type ResumeTarget = {
+  story: Story;
+  chapterNumber: number;
+  /** Sentence index the reader will open at. */
+  progress: number;
+  sentenceCount: number;
+  state: 'in-progress' | 'unread' | 'completed';
+};
+
+/**
+ * Where the header "Continue reading" button jumps to: the first written chapter
+ * that's started but unfinished, else the first unread chapter, else the last
+ * written chapter (everything is read, so the button re-reads it).
+ */
+function pickResumeChapter(
+  chapterStoryIds: string[],
+  getStoryById: (id: string) => Story | undefined,
+  hasProgress: (id: string) => boolean,
+  getProgress: (id: string) => number,
+): ResumeTarget | null {
+  let lastRead: ResumeTarget | null = null;
+
+  for (let i = 0; i < chapterStoryIds.length; i++) {
+    const story = getStoryById(chapterStoryIds[i]);
+    if (!story) continue;
+    const sentenceCount = story.sentences.length;
+    const started = hasProgress(story.id);
+    const progress = started ? Math.min(getProgress(story.id), Math.max(sentenceCount - 1, 0)) : 0;
+    const completed = started && progress >= sentenceCount - 1;
+    const base = { story, chapterNumber: i + 1, progress, sentenceCount };
+
+    if (!started) return { ...base, state: 'unread' };
+    if (!completed) return { ...base, state: 'in-progress' };
+    lastRead = { ...base, state: 'completed' };
+  }
+
+  return lastRead;
+}
+
 export default function BookDetailScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
   const { getBookById } = useUserBooks();
@@ -122,6 +161,15 @@ export default function BookDetailScreen() {
   const writtenCount = book.chapterStoryIds.length;
   const nextUnwrittenIdx = writtenCount < total ? writtenCount : -1;
 
+  const resume = pickResumeChapter(book.chapterStoryIds, getStoryById, hasProgress, getProgress);
+  const resumeLabel = resume
+    ? resume.state === 'in-progress'
+      ? `Continue Ch. ${resume.chapterNumber} · ${resume.progress + 1}/${resume.sentenceCount}`
+      : resume.state === 'unread'
+        ? `Start Ch. ${resume.chapterNumber}`
+        : `Re-read Ch. ${resume.chapterNumber}`
+    : '';
+
   const handleContinue = async () => {
     await continueBook(book);
   };
@@ -154,6 +202,21 @@ export default function BookDetailScreen() {
           {`${writtenCount} of ${total} chapters written`}
         </Text>
 
+        {resume && (
+          <Pressable
+            onPress={() => router.push(`/story/${resume.story.id}` as any)}
+            style={({ pressed }) => [styles.resumeButton, pressed && ms.pressed]}
+            accessibilityLabel={resumeLabel}
+          >
+            <Ionicons
+              name={resume.state === 'in-progress' ? 'play' : 'book-outline'}
+              size={16}
+              color={Colors.textLight}
+            />
+            <Text style={styles.resumeButtonText}>{resumeLabel}</Text>
+          </Pressable>
+        )}
+
         {book.chapters.map((chapter, idx) => {
           const storyId = book.chapterStoryIds[idx];
           const story = storyId ? getStoryById(storyId) : undefined;
@@ -167,6 +230,7 @@ export default function BookDetailScreen() {
               chapterNumber={idx + 1}
               story={story}
               isNextUnwritten={idx === nextUnwrittenIdx}
+              isCurrent={!!storyId && resume?.story.id === storyId}
               hasProgress={story ? hasProgress(story.id) : false}
               progress={story ? getProgress(story.id) : 0}
               writeBusy={isBusy}
@@ -218,6 +282,8 @@ interface ChapterRowProps {
   chapterNumber: number;
   story: Story | undefined;
   isNextUnwritten: boolean;
+  /** The chapter the header resume button points at — the only filled read button. */
+  isCurrent: boolean;
   hasProgress: boolean;
   progress: number;
   writeBusy: boolean;
@@ -235,6 +301,7 @@ function ChapterRow({
   chapterNumber,
   story,
   isNextUnwritten,
+  isCurrent,
   hasProgress,
   progress,
   writeBusy,
@@ -269,9 +336,13 @@ function ChapterRow({
       {isWritten && onRead ? (
         <Pressable
           onPress={onRead}
-          style={({ pressed }) => [styles.readButton, pressed && ms.pressed]}
+          style={({ pressed }) => [
+            styles.readButton,
+            !isCurrent && styles.readButtonSecondary,
+            pressed && ms.pressed,
+          ]}
         >
-          <Text style={styles.readButtonText}>
+          <Text style={[styles.readButtonText, !isCurrent && styles.readButtonTextSecondary]}>
             {completed
               ? 'Re-read chapter'
               : hasProgress
@@ -349,6 +420,22 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.textSecondary,
   },
+  resumeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginTop: 4,
+    marginBottom: 4,
+  },
+  resumeButtonText: {
+    color: Colors.textLight,
+    fontSize: 15,
+    fontWeight: '700',
+  },
   descriptionCard: {
     backgroundColor: Colors.surface,
     padding: 12,
@@ -416,6 +503,8 @@ const styles = StyleSheet.create({
   },
   readButton: {
     backgroundColor: Colors.primary,
+    borderWidth: 1,
+    borderColor: Colors.primary,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
@@ -425,6 +514,15 @@ const styles = StyleSheet.create({
     color: Colors.textLight,
     fontSize: 14,
     fontWeight: '600',
+  },
+  readButtonSecondary: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  readButtonTextSecondary: {
+    color: Colors.primary,
+    fontWeight: '500',
   },
   writeButton: {
     flexDirection: 'row',

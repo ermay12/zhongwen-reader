@@ -3,7 +3,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useUserStories } from '@/hooks/useUserStories';
 import { useWordStore } from '@/hooks/useWordStore';
-import { emptySrsState, getCharacterLevel, pickNext, recordReview } from '@/lib/spacedRepetition';
+import {
+  emptySrsState,
+  getCharacterLevel,
+  pickNext,
+  recordReview,
+  removeCharacter,
+} from '@/lib/spacedRepetition';
 import { SrsCandidate, SrsLevel, SrsMode, SrsState } from '@/types/spacedRepetition';
 import { Word } from '@/types/story';
 import { DailyProgress } from '@/hooks/useWordStore';
@@ -47,7 +53,11 @@ interface SpacedRepetitionContextValue {
     level: SrsLevel,
     meta?: { pinyin: string; english: string },
   ) => void;
-  /** Remove a character from the SRS pool entirely ("Don't study"). No-op if absent. */
+  /**
+   * Remove a character from the SRS pool and suppress it ("Don't study"), so
+   * the picker won't reintroduce it from the candidate pool. Picking a level
+   * for it again lifts the suppression.
+   */
   removeCharacterFor: (mode: SrsMode, character: string) => void;
   /** Reading level for a character, or undefined if it's not yet in the SRS pool. */
   readingLevelFor: (character: string) => SrsLevel | undefined;
@@ -213,11 +223,16 @@ export function SpacedRepetitionProvider({ children }: { children: React.ReactNo
     setCandidates(result);
   }, [learnedWordsSet, lookupWords, getStoryById, wordsLoaded, userStoriesLoaded]);
 
-  // Refresh candidates whenever the learned-word set changes so out-of-session
-  // additions are reflected without needing a manual call.
+  // Build the pool once at startup so the Hanzi tab has something to show
+  // immediately. It is NOT rebuilt on every learned-word change: that scans the
+  // dictionary and every story, and marking words happens mid-story where the
+  // result isn't even used. The Hanzi screens refresh on focus instead.
+  const didInitialRefresh = useRef(false);
   useEffect(() => {
+    if (!wordsLoaded || !userStoriesLoaded || didInitialRefresh.current) return;
+    didInitialRefresh.current = true;
     refreshCandidates();
-  }, [refreshCandidates]);
+  }, [wordsLoaded, userStoriesLoaded, refreshCandidates]);
 
   const pickNextFor = useCallback((mode: SrsMode): PickOutcome | null => {
     const state = mode === 'reading' ? readingRef.current : writingRef.current;
@@ -277,15 +292,7 @@ export function SpacedRepetitionProvider({ children }: { children: React.ReactNo
 
   const removeCharacterFor = useCallback((mode: SrsMode, character: string) => {
     const prevState = mode === 'reading' ? readingRef.current : writingRef.current;
-    if (!(character in prevState.characters)) return;
-    const { [character]: _droppedChar, ...restChars } = prevState.characters;
-    const { [character]: _droppedMeta, ...restMeta } = prevState.meta;
-    const nextState: SrsState = {
-      ...prevState,
-      characters: restChars,
-      meta: restMeta,
-      lastPicked: prevState.lastPicked === character ? null : prevState.lastPicked,
-    };
+    const nextState = removeCharacter(prevState, character);
     if (mode === 'reading') commitReading(nextState);
     else commitWriting(nextState);
   }, [commitReading, commitWriting]);

@@ -1,12 +1,10 @@
-import { strokeOrderSvgs } from '@/assets/svgs-still';
+import StrokeOrderSvg from '@/components/StrokeOrderSvg';
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { Word } from '@/types/story';
 import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
 import { Ionicons } from '@expo/vector-icons';
-import { Asset } from 'expo-asset';
-import * as FileSystem from 'expo-file-system/legacy';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -21,7 +19,6 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SvgXml } from 'react-native-svg';
 
 interface CharacterWritingModalProps {
   word: Word | null;
@@ -67,179 +64,6 @@ function splitCharMeta(word: Word): CharMeta[] {
   }));
 }
 
-const svgCache = new Map<number, string>();
-
-// react-native-svg doesn't apply CSS rules defined inside <style> blocks, so we
-// inline class-based fills as attributes and strip the <style> block. Also
-// converts inline `style="transform: …"` on text elements to the `transform`
-// attribute (with transform-origin baked in).
-function inlineSvgStyles(xml: string): string {
-  // Collect `.className { fill: #xxx; }` rules from <style>.
-  const classFill: Record<string, string> = {};
-  // Collect a `text { … }` rule's key/value pairs.
-  const textProps: Record<string, string> = {};
-  const styleBlock = xml.match(/<style[^>]*>([\s\S]*?)<\/style>/);
-  if (styleBlock) {
-    const css = styleBlock[1];
-    const classRe = /\.([\w-]+)\s*{\s*fill:\s*([^;}]+)\s*;?\s*}/g;
-    let m: RegExpExecArray | null;
-    while ((m = classRe.exec(css)) !== null) {
-      classFill[m[1]] = m[2].trim();
-    }
-    const textBlock = css.match(/text\s*{([^}]*)}/);
-    if (textBlock) {
-      for (const decl of textBlock[1].split(';')) {
-        const [k, v] = decl.split(':').map((s) => s?.trim());
-        if (k && v) textProps[k] = v;
-      }
-    }
-  }
-
-  // Strip all <style> blocks.
-  xml = xml.replace(/<style[^>]*>[\s\S]*?<\/style>/g, '');
-
-  // Replace `class="strokeN"` with `fill="#..."` on paths.
-  xml = xml.replace(/class="([^"]+)"/g, (full, cls: string) => {
-    const fill = classFill[cls];
-    return fill ? `fill="${fill}"` : '';
-  });
-
-  // Text elements: add fill/stroke/font from the `text { … }` CSS rule, and
-  // convert inline `style="transform-origin:Xpx Ypx; transform:scale(1,-1);"`
-  // into a transform attribute with the origin baked in.
-  xml = xml.replace(/<text([^>]*)>/g, (_full, attrs: string) => {
-    const styleMatch = attrs.match(/style="([^"]*)"/);
-    let newAttrs = attrs.replace(/style="[^"]*"/, '');
-    if (styleMatch) {
-      const style = styleMatch[1];
-      const originMatch = style.match(/transform-origin:\s*([\d.]+)px\s+([\d.]+)px/);
-      const transformMatch = style.match(/transform:\s*([^;]+)/);
-      if (transformMatch) {
-        const t = transformMatch[1].trim();
-        if (originMatch) {
-          const [, ox, oy] = originMatch;
-          newAttrs += ` transform="translate(${ox} ${oy}) ${t} translate(-${ox} -${oy})"`;
-        } else {
-          newAttrs += ` transform="${t}"`;
-        }
-      }
-    }
-    // Translate CSS font/fill/stroke into SVG attribute names.
-    const attrMap: Record<string, string> = {
-      'font-family': 'font-family',
-      'font-size': 'font-size',
-      'font-weight': 'font-weight',
-      fill: 'fill',
-      stroke: 'stroke',
-      'stroke-width': 'stroke-width',
-      'stroke-linecap': 'stroke-linecap',
-      'stroke-linejoin': 'stroke-linejoin',
-      'paint-order': 'paint-order',
-    };
-    const numericAttrs = new Set(['font-size', 'stroke-width']);
-    for (const [k, v] of Object.entries(textProps)) {
-      const svgAttr = attrMap[k];
-      if (!svgAttr) continue;
-      const re = new RegExp(`\\b${svgAttr}="`);
-      if (re.test(newAttrs)) continue;
-      const cleaned = numericAttrs.has(svgAttr) ? v.replace(/px$/, '') : v;
-      newAttrs += ` ${svgAttr}="${cleaned}"`;
-    }
-    return `<text${newAttrs}>`;
-  });
-
-  return xml;
-}
-
-function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }) {
-  const [xml, setXml] = useState<string | null>(() => svgCache.get(codepoint) ?? null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const cached = svgCache.get(codepoint);
-    if (cached) {
-      setXml(cached);
-      setError(null);
-      return;
-    }
-    const source = strokeOrderSvgs[codepoint];
-    if (!source) {
-      setXml(null);
-      setError('missing');
-      return;
-    }
-    (async () => {
-      const log: string[] = [];
-      const tryRead = async (label: string, fn: () => Promise<string>) => {
-        try {
-          const r = await fn();
-          log.push(`${label}:ok`);
-          return r;
-        } catch (e: any) {
-          log.push(`${label}:${e?.message ?? e}`);
-          return null;
-        }
-      };
-      try {
-        const asset = Asset.fromModule(source);
-        log.push(`pre:uri=${asset.uri} localUri=${asset.localUri}`);
-        await asset.downloadAsync().catch((e: any) => log.push(`dl:${e?.message ?? e}`));
-        log.push(`post:uri=${asset.uri} localUri=${asset.localUri}`);
-
-        const uri = asset.localUri ?? asset.uri;
-        if (!uri) throw new Error(`no uri | ${log.join(' | ')}`);
-
-        let raw: string | null = null;
-        if (!raw && (uri.startsWith('http://') || uri.startsWith('https://'))) {
-          raw = await tryRead('fetch', async () => (await fetch(uri)).text());
-        }
-        if (!raw && uri.startsWith('file://')) {
-          raw = await tryRead('fs-read', () => FileSystem.readAsStringAsync(uri));
-        }
-        if (!raw) {
-          const dest = `${FileSystem.cacheDirectory}stroke-${codepoint}.svg`;
-          raw = await tryRead('fs-dl', async () => {
-            const res = await FileSystem.downloadAsync(uri, dest);
-            return FileSystem.readAsStringAsync(res.uri);
-          });
-        }
-        if (!raw) throw new Error(log.join(' | '));
-
-        const text = inlineSvgStyles(raw);
-        if (cancelled) return;
-        svgCache.set(codepoint, text);
-        setXml(text);
-        setError(null);
-      } catch (e: any) {
-        if (cancelled) return;
-        console.warn('[StrokeOrderSvg]', codepoint, e?.message ?? e);
-        setError(e?.message ?? 'load failed');
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [codepoint]);
-
-  if (!xml) {
-    return (
-      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center', padding: 4 }}>
-        <Text style={{ fontSize: size * 0.5, color: Colors.text }}>
-          {String.fromCodePoint(codepoint)}
-        </Text>
-        {error && (
-          <Text style={{ fontSize: 9, color: Colors.textSecondary, textAlign: 'center' }} numberOfLines={6}>
-            {error}
-          </Text>
-        )}
-      </View>
-    );
-  }
-
-  return <SvgXml xml={xml} width={size} height={size} />;
-}
-
 interface LevelChoiceRowProps {
   label: string;
   selected: LevelChoice;
@@ -247,7 +71,7 @@ interface LevelChoiceRowProps {
 }
 
 function LevelChoiceRow({ label, selected, onPick }: LevelChoiceRowProps) {
-  const options: Array<{ value: LevelChoice; label: string; color: string }> = [
+  const options: { value: LevelChoice; label: string; color: string }[] = [
     { value: 1, label: 'Level 1', color: Colors.wordWritingText },
     { value: 2, label: 'Level 2', color: '#F5C842' },
     { value: 3, label: 'Level 3', color: Colors.primary },

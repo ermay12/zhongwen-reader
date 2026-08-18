@@ -54,7 +54,7 @@ export default function VocabScreen() {
 
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
   const [vocab, setVocab] = useState<VocabEntry[]>([]);
-  const [isVocabLoading, setIsVocabLoading] = useState(true);
+  const [initialLoadDone, setInitialLoadDone] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
   const [writingWord, setWritingWord] = useState<Word | null>(null);
@@ -91,14 +91,12 @@ export default function VocabScreen() {
     let cancelled = false;
 
     async function loadVocab() {
-      setIsVocabLoading(true);
-
       const allKeys = [...seenWordsSet];
 
       if (allKeys.length === 0) {
         if (!cancelled) {
           setVocab([]);
-          setIsVocabLoading(false);
+          setInitialLoadDone(true);
         }
         return;
       }
@@ -143,7 +141,7 @@ export default function VocabScreen() {
 
       if (!cancelled) {
         setVocab(entries);
-        setIsVocabLoading(false);
+        setInitialLoadDone(true);
       }
     }
 
@@ -189,7 +187,7 @@ export default function VocabScreen() {
     setWritingWord(w);
   }, []);
 
-  if (!wordsLoaded || !progressLoaded || !userStoriesLoaded || isVocabLoading) {
+  if (!wordsLoaded || !progressLoaded || !userStoriesLoaded || !initialLoadDone) {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={Colors.primary} />

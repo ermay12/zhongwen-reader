@@ -5,6 +5,7 @@ import { SentenceAudioRange, StoryAudio } from '@/types/audio';
 const ELEVENLABS_BASE = 'https://api.elevenlabs.io/v1/text-to-speech';
 const MODEL_ID = 'eleven_multilingual_v2';
 const SENTENCE_SEPARATOR = '\n';
+const REQUEST_TIMEOUT_MS = 300_000;
 
 export interface AudioGenerationProgress {
   phase: 'request' | 'parse' | 'write';
@@ -112,8 +113,7 @@ function deriveTimestamps(
   return result;
 }
 
-async function readErrorBody(response: Response): Promise<string> {
-  const text = await response.text();
+function readErrorBody(text: string, status: number): string {
   try {
     const parsed = JSON.parse(text) as ElevenLabsErrorBody;
     if (parsed?.detail) {
@@ -124,7 +124,7 @@ async function readErrorBody(response: Response): Promise<string> {
   } catch {
     // not JSON
   }
-  return text || `HTTP ${response.status}`;
+  return text || `HTTP ${status}`;
 }
 
 function getAudioFile(storyId: string): File {
@@ -178,7 +178,10 @@ export async function generateStoryAudio(
   const { fullText, ranges } = buildFullText(sentences);
 
   onProgress?.({ phase: 'request' });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   let response: Response;
+  let bodyText: string;
   try {
     response = await fetch(
       `${ELEVENLABS_BASE}/${encodeURIComponent(trimmedVoice)}/with-timestamps`,
@@ -193,21 +196,34 @@ export async function generateStoryAudio(
           text: fullText,
           model_id: MODEL_ID,
         }),
+        signal: controller.signal,
       },
     );
+    // Read the body inside the guarded window — the response resolves as soon
+    // as the headers land, so a stall while streaming the (large) mp3 payload
+    // would otherwise escape the timeout entirely.
+    bodyText = await response.text();
   } catch (e: any) {
+    if (e?.name === 'AbortError') {
+      throw new Error(
+        `ElevenLabs call timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s — check your network, or generate audio for a shorter story.`,
+      );
+    }
     throw new Error(`Network error calling ElevenLabs: ${e?.message ?? e}`);
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   if (!response.ok) {
-    const message = await readErrorBody(response);
-    throw new Error(`ElevenLabs API error (${response.status}): ${message}`);
+    throw new Error(
+      `ElevenLabs API error (${response.status}): ${readErrorBody(bodyText, response.status)}`,
+    );
   }
 
   onProgress?.({ phase: 'parse' });
   let payload: ElevenLabsResponse;
   try {
-    payload = (await response.json()) as ElevenLabsResponse;
+    payload = JSON.parse(bodyText) as ElevenLabsResponse;
   } catch (e: any) {
     throw new Error(`ElevenLabs returned non-JSON: ${e?.message ?? e}`);
   }

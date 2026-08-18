@@ -1,8 +1,8 @@
 import CharacterWritingModal from '@/components/CharacterWritingModal';
 import ConfirmAudioModal from '@/components/ConfirmAudioModal';
+import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
-import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import WordModal from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
@@ -127,7 +127,10 @@ export default function StoryScreen() {
   // Scroll to saved progress once loaded
   useEffect(() => {
     if (isLoaded && storyId && story && !hasScrolledToSaved.current) {
-      const saved = getProgress(storyId);
+      const saved = Math.max(
+        0,
+        Math.min(getProgress(storyId), story.sentences.length - 1),
+      );
       hasScrolledToSaved.current = true;
       if (saved > 0) {
         setCurrentPage(saved);
@@ -153,13 +156,21 @@ export default function StoryScreen() {
     [storyId, setProgress, story, playback, indexSentence, settings.autoPlayOnPage],
   );
 
-  const handleSliderChange = useCallback(
+  const handleSliderPreview = useCallback(
     (index: number) => {
       if (index === currentPage) return;
+      setCurrentPage(index);
+      flatListRef.current?.scrollToIndex({ index, animated: false });
+    },
+    [currentPage],
+  );
+
+  const handleSliderCommit = useCallback(
+    (index: number) => {
       flatListRef.current?.scrollToIndex({ index, animated: false });
       handlePageChange(index);
     },
-    [currentPage, handlePageChange],
+    [handlePageChange],
   );
 
   const handleWordPress = useCallback((word: Word) => {
@@ -207,7 +218,8 @@ export default function StoryScreen() {
       <SentenceSlider
         currentIndex={currentPage}
         totalCount={totalPages}
-        onIndexChange={handleSliderChange}
+        onIndexChange={handleSliderPreview}
+        onIndexCommit={handleSliderCommit}
       />
 
       {audioState.kind === 'generating' && (

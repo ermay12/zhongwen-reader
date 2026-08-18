@@ -24,6 +24,23 @@ export function emptySrsState(): SrsState {
     meta: {},
     counter: 0,
     lastPicked: null,
+    suppressed: {},
+  };
+}
+
+/**
+ * Drop a character from the practice pool and remember that the user doesn't
+ * want it back ("Don't study"). Picking a level for it later un-suppresses it.
+ */
+export function removeCharacter(state: SrsState, character: string): SrsState {
+  const { [character]: _droppedChar, ...characters } = state.characters;
+  const { [character]: _droppedMeta, ...meta } = state.meta;
+  return {
+    ...state,
+    characters,
+    meta,
+    suppressed: { ...(state.suppressed ?? {}), [character]: true },
+    lastPicked: state.lastPicked === character ? null : state.lastPicked,
   };
 }
 
@@ -82,7 +99,10 @@ export function pickNext(
 ): PickResult | null {
   const known = state.characters;
   const knownKeys = Object.keys(known);
-  const fresh = candidates.filter((c) => !(c.character in known));
+  const suppressed = state.suppressed ?? {};
+  const fresh = candidates.filter(
+    (c) => !(c.character in known) && !(c.character in suppressed),
+  );
 
   const { l1, l2 } = levelCounts(state);
   const shouldIntroduce =
@@ -93,6 +113,9 @@ export function pickNext(
   if (shouldIntroduce) {
     const next = fresh[0];
     const newState: SrsState = {
+      // Spread first: this branch used to rebuild the state field-by-field,
+      // which silently dropped anything not listed here (e.g. `suppressed`).
+      ...state,
       characters: { ...state.characters, [next.character]: { level: 1 } },
       meta: {
         ...state.meta,
@@ -149,12 +172,16 @@ export function recordReview(
   character: string,
   level: SrsLevel,
 ): SrsState {
+  // Choosing a level is an explicit "study this", so it also lifts a previous
+  // "Don't study".
+  const { [character]: _unsuppressed, ...suppressed } = state.suppressed ?? {};
   return {
     ...state,
     characters: {
       ...state.characters,
       [character]: { level },
     },
+    suppressed,
   };
 }
 

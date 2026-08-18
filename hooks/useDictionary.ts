@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useCallback, useEffect, useRef } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Word } from '@/types/story';
 
@@ -26,6 +26,17 @@ interface DictionaryContextValue {
 const DictionaryContext = createContext<DictionaryContextValue | null>(null);
 
 export function DictionaryProvider({ children }: { children: React.ReactNode }) {
+  // Every mutation is a read-modify-write over the same keys, so they have to
+  // run one at a time — two sentences indexed concurrently (fast swiping, or a
+  // delete racing an index) would otherwise read the same "before" value and
+  // the second write would drop the first one's update.
+  const writeQueue = useRef<Promise<void>>(Promise.resolve());
+  const enqueue = useCallback((task: () => Promise<void>): Promise<void> => {
+    const next = writeQueue.current.then(task, task);
+    writeQueue.current = next.catch(() => {});
+    return next;
+  }, []);
+
   useEffect(() => {
     AsyncStorage.multiRemove(LEGACY_MIGRATION_KEYS).catch((e) =>
       console.error('Failed to clear legacy migration flags', e),
@@ -34,8 +45,8 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
 
   const indexSentence = useCallback(
     (storyId: string, sentenceIndex: number, words: Word[]) => {
-      // Fire-and-forget async update
-      (async () => {
+      // Fire-and-forget, but serialized behind any in-flight dictionary write.
+      enqueue(async () => {
         try {
           const uniqueChinese = [
             ...new Set(
@@ -71,9 +82,9 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
         } catch (e) {
           console.error('Failed to index sentence', e);
         }
-      })();
+      });
     },
-    [],
+    [enqueue],
   );
 
   const lookupWords = useCallback(
@@ -96,39 +107,44 @@ export function DictionaryProvider({ children }: { children: React.ReactNode }) 
     [],
   );
 
-  const purgeStory = useCallback(async (storyId: string) => {
-    try {
-      const allKeys = await AsyncStorage.getAllKeys();
-      const dictKeys = allKeys.filter((k) => k.startsWith(DICT_PREFIX));
-      if (dictKeys.length === 0) return;
-
-      const pairs = await AsyncStorage.multiGet(dictKeys);
-      const updates: [string, string][] = [];
-      const removals: string[] = [];
-
-      for (const [key, value] of pairs) {
-        if (!value) continue;
-        let entry: DictionaryEntry;
+  const purgeStory = useCallback(
+    async (storyId: string) => {
+      await enqueue(async () => {
         try {
-          entry = JSON.parse(value);
-        } catch {
-          continue;
-        }
-        if (!(storyId in entry)) continue;
-        delete entry[storyId];
-        if (Object.keys(entry).length === 0) {
-          removals.push(key);
-        } else {
-          updates.push([key, JSON.stringify(entry)]);
-        }
-      }
+          const allKeys = await AsyncStorage.getAllKeys();
+          const dictKeys = allKeys.filter((k) => k.startsWith(DICT_PREFIX));
+          if (dictKeys.length === 0) return;
 
-      if (updates.length > 0) await AsyncStorage.multiSet(updates);
-      if (removals.length > 0) await AsyncStorage.multiRemove(removals);
-    } catch (e) {
-      console.error('Failed to purge story from dictionary', e);
-    }
-  }, []);
+          const pairs = await AsyncStorage.multiGet(dictKeys);
+          const updates: [string, string][] = [];
+          const removals: string[] = [];
+
+          for (const [key, value] of pairs) {
+            if (!value) continue;
+            let entry: DictionaryEntry;
+            try {
+              entry = JSON.parse(value);
+            } catch {
+              continue;
+            }
+            if (!(storyId in entry)) continue;
+            delete entry[storyId];
+            if (Object.keys(entry).length === 0) {
+              removals.push(key);
+            } else {
+              updates.push([key, JSON.stringify(entry)]);
+            }
+          }
+
+          if (updates.length > 0) await AsyncStorage.multiSet(updates);
+          if (removals.length > 0) await AsyncStorage.multiRemove(removals);
+        } catch (e) {
+          console.error('Failed to purge story from dictionary', e);
+        }
+      });
+    },
+    [enqueue],
+  );
 
   const value: DictionaryContextValue = {
     indexSentence,

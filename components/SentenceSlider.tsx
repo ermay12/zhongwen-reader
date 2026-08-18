@@ -6,12 +6,18 @@ interface SentenceSliderProps {
   currentIndex: number;
   totalCount: number;
   onIndexChange: (index: number) => void;
+  onIndexCommit?: (index: number) => void;
 }
 
 const THUMB_SIZE = 20;
 const TRACK_HEIGHT = 4;
 
-export default function SentenceSlider({ currentIndex, totalCount, onIndexChange }: SentenceSliderProps) {
+export default function SentenceSlider({
+  currentIndex,
+  totalCount,
+  onIndexChange,
+  onIndexCommit,
+}: SentenceSliderProps) {
   const trackPageX = useRef(0);
   const trackWidthRef = useRef(0);
   const [trackWidth, setTrackWidth] = useState(0);
@@ -20,6 +26,8 @@ export default function SentenceSlider({ currentIndex, totalCount, onIndexChange
 
   const onIndexChangeRef = useRef(onIndexChange);
   onIndexChangeRef.current = onIndexChange;
+  const onIndexCommitRef = useRef(onIndexCommit);
+  onIndexCommitRef.current = onIndexCommit;
   const totalCountRef = useRef(totalCount);
   totalCountRef.current = totalCount;
 
@@ -41,6 +49,13 @@ export default function SentenceSlider({ currentIndex, totalCount, onIndexChange
       onPanResponderMove: (evt) => {
         const idx = indexFromPageX(evt.nativeEvent.pageX);
         if (idx !== lastIndex.current) onIndexChangeRef.current(idx);
+      },
+      onPanResponderRelease: (evt) => {
+        const idx = indexFromPageX(evt.nativeEvent.pageX);
+        onIndexCommitRef.current?.(idx);
+      },
+      onPanResponderTerminate: () => {
+        onIndexCommitRef.current?.(lastIndex.current);
       },
     }),
   ).current;

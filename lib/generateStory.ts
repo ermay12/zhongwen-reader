@@ -2,15 +2,17 @@ import { Sentence, Story, Word } from "@/types/story";
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const ANTHROPIC_VERSION = "2023-06-01";
-export const STORY_MODEL = "claude-opus-4-7";
-export const TOKENIZE_MODEL = "claude-sonnet-4-6";
+export const STORY_MODEL = "claude-opus-5";
+export const TOKENIZE_MODEL = "claude-sonnet-5";
+export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
+export const WRITING_EFFORT: Effort = "medium";
+const TOKENIZE_EFFORT: Effort = "medium";
 const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
 const TOKENIZE_MAX_ATTEMPTS = 4;
-// Hard ceiling per Claude API call. Without this, a dropped TCP connection on
-// mobile leaves a tokenizer worker stuck in `await fetch(...)` forever, which
-// hangs Promise.all in tokenizeSkeleton with no UI signal.
 const REQUEST_TIMEOUT_MS = 120_000;
+export const STORY_TIMEOUT_MS = 300_000;
+export const CHAPTER_TIMEOUT_MS = 600_000;
 
 const CJK_REGEX = /[㐀-鿿]/;
 
@@ -59,9 +61,11 @@ export async function callAnthropic(
   system: AnthropicRequestSystemBlock[],
   messages: AnthropicRequestMessage[],
   maxTokens: number,
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
+  effort?: Effort,
 ): Promise<string> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
   let bodyText: string;
   try {
@@ -78,6 +82,7 @@ export async function callAnthropic(
         max_tokens: maxTokens,
         system,
         messages,
+        ...(effort ? { output_config: { effort } } : {}),
       }),
       signal: controller.signal,
     });
@@ -85,7 +90,7 @@ export async function callAnthropic(
   } catch (e: any) {
     if (e?.name === "AbortError") {
       throw new Error(
-        `Claude API call timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s — check your network`,
+        `Claude API call timed out after ${Math.round(timeoutMs / 1000)}s — check your network`,
       );
     }
     throw new Error(`Network error calling Claude: ${e?.message ?? e}`);
@@ -112,6 +117,11 @@ export async function callAnthropic(
     .map((b) => b.text as string)
     .join("");
   if (!text) throw new Error("Claude returned an empty response");
+  if (parsed.stop_reason === "max_tokens") {
+    throw new Error(
+      `Claude ran out of output room (hit the ${maxTokens}-token cap) and the response was cut off. Try generating fewer sentences.`,
+    );
+  }
   return text;
 }
 
@@ -129,6 +139,10 @@ export async function callWithParseRetry<T>(params: {
   parse: (raw: string) => T;
   /** Extra instruction appended to the retry prompt. */
   retryHint?: string;
+  /** Per-call abort budget; defaults to the short REQUEST_TIMEOUT_MS. */
+  timeoutMs?: number;
+  /** Thinking/spend level; defaults to the API's own default when omitted. */
+  effort?: Effort;
 }): Promise<T> {
   const {
     apiKey,
@@ -139,11 +153,21 @@ export async function callWithParseRetry<T>(params: {
     maxAttempts,
     parse,
     retryHint,
+    timeoutMs,
+    effort,
   } = params;
   const messages: AnthropicRequestMessage[] = [...initialMessages];
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const raw = await callAnthropic(apiKey, model, system, messages, maxTokens);
+    const raw = await callAnthropic(
+      apiKey,
+      model,
+      system,
+      messages,
+      maxTokens,
+      timeoutMs,
+      effort,
+    );
     try {
       return parse(raw);
     } catch (e: any) {
@@ -270,7 +294,8 @@ export async function runSkeletonRequest(
   systemText: string,
   userPrompt: string,
   maxAttempts: number = SKELETON_MAX_ATTEMPTS,
-  maxTokens: number = 8192,
+  maxTokens: number = 16000,
+  timeoutMs: number = STORY_TIMEOUT_MS,
 ): Promise<Skeleton> {
   return callWithParseRetry({
     apiKey,
@@ -279,6 +304,8 @@ export async function runSkeletonRequest(
     initialMessages: [{ role: "user", content: userPrompt }],
     maxTokens,
     maxAttempts,
+    timeoutMs,
+    effort: WRITING_EFFORT,
     parse: parseSkeleton,
     retryHint:
       'No JSON, no markdown fences, no commentary. Start with "Title:" on line 1 and "Translation:" on line 2.',
@@ -376,6 +403,7 @@ async function tokenizeSentence(
     ],
     maxTokens: 2048,
     maxAttempts: TOKENIZE_MAX_ATTEMPTS,
+    effort: TOKENIZE_EFFORT,
     parse: parseTokenizeResponse,
     retryHint:
       "Return ONLY the JSON object, no markdown fences, no commentary.",

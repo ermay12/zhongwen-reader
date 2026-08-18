@@ -1,16 +1,14 @@
-import { strokeOrderSvgs } from '@/assets/svgs-still';
+import StrokeOrderSvg from '@/components/StrokeOrderSvg';
 import TtsButton from '@/components/TtsButton';
 import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { pinyinMatches } from '@/lib/spacedRepetition';
-import { SrsLevel, SrsMode, SRS_LEVEL_LABEL } from '@/types/spacedRepetition';
+import { SRS_LEVEL_LABEL, SrsLevel, SrsMode } from '@/types/spacedRepetition';
 import { Ionicons } from '@expo/vector-icons';
-import { Asset } from 'expo-asset';
-import * as FileSystem from 'expo-file-system/legacy';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import * as Speech from 'expo-speech';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -23,7 +21,6 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SvgXml } from 'react-native-svg';
 
 interface CurrentPrompt {
   character: string;
@@ -43,131 +40,12 @@ function getCodepoints(s: string): number[] {
   return out;
 }
 
-const svgCache = new Map<number, string>();
-
-// Mirrors the CharacterWritingModal's CSS-inlining transform so react-native-svg
-// can render the makemeahanzi files (which use <style> blocks it doesn't support).
-function inlineSvgStyles(xml: string): string {
-  const classFill: Record<string, string> = {};
-  const textProps: Record<string, string> = {};
-  const styleBlock = xml.match(/<style[^>]*>([\s\S]*?)<\/style>/);
-  if (styleBlock) {
-    const css = styleBlock[1];
-    const classRe = /\.([\w-]+)\s*{\s*fill:\s*([^;}]+)\s*;?\s*}/g;
-    let m: RegExpExecArray | null;
-    while ((m = classRe.exec(css)) !== null) {
-      classFill[m[1]] = m[2].trim();
-    }
-    const textBlock = css.match(/text\s*{([^}]*)}/);
-    if (textBlock) {
-      for (const decl of textBlock[1].split(';')) {
-        const [k, v] = decl.split(':').map((s) => s?.trim());
-        if (k && v) textProps[k] = v;
-      }
-    }
-  }
-  xml = xml.replace(/<style[^>]*>[\s\S]*?<\/style>/g, '');
-  xml = xml.replace(/class="([^"]+)"/g, (_full, cls: string) => {
-    const fill = classFill[cls];
-    return fill ? `fill="${fill}"` : '';
-  });
-  xml = xml.replace(/<text([^>]*)>/g, (_full, attrs: string) => {
-    const styleMatch = attrs.match(/style="([^"]*)"/);
-    let newAttrs = attrs.replace(/style="[^"]*"/, '');
-    if (styleMatch) {
-      const style = styleMatch[1];
-      const originMatch = style.match(/transform-origin:\s*([\d.]+)px\s+([\d.]+)px/);
-      const transformMatch = style.match(/transform:\s*([^;]+)/);
-      if (transformMatch) {
-        const t = transformMatch[1].trim();
-        if (originMatch) {
-          const [, ox, oy] = originMatch;
-          newAttrs += ` transform="translate(${ox} ${oy}) ${t} translate(-${ox} -${oy})"`;
-        } else {
-          newAttrs += ` transform="${t}"`;
-        }
-      }
-    }
-    const attrMap: Record<string, string> = {
-      'font-family': 'font-family', 'font-size': 'font-size', 'font-weight': 'font-weight',
-      fill: 'fill', stroke: 'stroke',
-      'stroke-width': 'stroke-width', 'stroke-linecap': 'stroke-linecap',
-      'stroke-linejoin': 'stroke-linejoin', 'paint-order': 'paint-order',
-    };
-    const numericAttrs = new Set(['font-size', 'stroke-width']);
-    for (const [k, v] of Object.entries(textProps)) {
-      const svgAttr = attrMap[k];
-      if (!svgAttr) continue;
-      const re = new RegExp(`\\b${svgAttr}="`);
-      if (re.test(newAttrs)) continue;
-      const cleaned = numericAttrs.has(svgAttr) ? v.replace(/px$/, '') : v;
-      newAttrs += ` ${svgAttr}="${cleaned}"`;
-    }
-    return `<text${newAttrs}>`;
-  });
-  return xml;
-}
-
-function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }) {
-  const [xml, setXml] = useState<string | null>(() => svgCache.get(codepoint) ?? null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const cached = svgCache.get(codepoint);
-    if (cached) {
-      setXml(cached);
-      return;
-    }
-    const source = strokeOrderSvgs[codepoint];
-    if (!source) {
-      setXml(null);
-      return;
-    }
-    (async () => {
-      try {
-        const asset = Asset.fromModule(source);
-        await asset.downloadAsync().catch(() => {});
-        const uri = asset.localUri ?? asset.uri;
-        if (!uri) return;
-        let raw: string | null = null;
-        if (uri.startsWith('http://') || uri.startsWith('https://')) {
-          raw = await (await fetch(uri)).text();
-        } else if (uri.startsWith('file://')) {
-          raw = await FileSystem.readAsStringAsync(uri);
-        } else {
-          const dest = `${FileSystem.cacheDirectory}stroke-${codepoint}.svg`;
-          const res = await FileSystem.downloadAsync(uri, dest);
-          raw = await FileSystem.readAsStringAsync(res.uri);
-        }
-        if (!raw) return;
-        const text = inlineSvgStyles(raw);
-        if (cancelled) return;
-        svgCache.set(codepoint, text);
-        setXml(text);
-      } catch {
-        // Fallback handled in render.
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [codepoint]);
-
-  if (!xml) {
-    return (
-      <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: size * 0.5, color: Colors.text }}>
-          {String.fromCodePoint(codepoint)}
-        </Text>
-      </View>
-    );
-  }
-  return <SvgXml xml={xml} width={size} height={size} />;
-}
-
 interface LevelPickerProps {
   onPick: (level: SrsLevel) => void;
+  onStopStudying: () => void;
 }
 
-function LevelPicker({ onPick }: LevelPickerProps) {
+function LevelPicker({ onPick, onStopStudying }: LevelPickerProps) {
   return (
     <View style={styles.levelPicker}>
       <Text style={styles.levelPickerHeader}>How well do you know it?</Text>
@@ -191,6 +69,13 @@ function LevelPicker({ onPick }: LevelPickerProps) {
           );
         })}
       </View>
+      <Pressable
+        onPress={onStopStudying}
+        style={({ pressed }) => [styles.stopStudyingButton, pressed && styles.pressed]}
+      >
+        <Ionicons name="close-circle-outline" size={16} color={Colors.textSecondary} />
+        <Text style={styles.stopStudyingText}>Stop studying this character</Text>
+      </Pressable>
     </View>
   );
 }
@@ -205,6 +90,7 @@ export default function PracticeScreen() {
     isLoaded,
     pickNextFor,
     recordReviewFor,
+    removeCharacterFor,
     refreshCandidates,
   } = useSpacedRepetition();
 
@@ -217,6 +103,7 @@ export default function PracticeScreen() {
 
   const inputRef = useRef<TextInput>(null);
   const flatListRef = useRef<FlatList<number>>(null);
+  const sessionStarted = useRef(false);
 
   useEffect(() => {
     navigation.setOptions({ title: mode === 'reading' ? 'Read Practice' : 'Write Practice' });
@@ -248,7 +135,8 @@ export default function PracticeScreen() {
 
   // Refresh candidates then pick the first prompt once loaded.
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isLoaded || sessionStarted.current) return;
+    sessionStarted.current = true;
     let cancelled = false;
     (async () => {
       await refreshCandidates();
@@ -264,6 +152,12 @@ export default function PracticeScreen() {
     setReviewedCount((n) => n + 1);
     advance();
   }, [advance, current, mode, recordReviewFor]);
+
+  const handleStopStudying = useCallback(() => {
+    if (!current) return;
+    removeCharacterFor(mode, current.character);
+    advance();
+  }, [advance, current, mode, removeCharacterFor]);
 
   const handleReadingSubmit = useCallback(() => {
     if (!current) return;
@@ -402,7 +296,7 @@ export default function PracticeScreen() {
                 <Text style={styles.answerEnglish}>{current.english}</Text>
               ) : null}
               <TtsButton text={current.character} size={28} />
-              <LevelPicker onPick={handleLevelPick} />
+              <LevelPicker onPick={handleLevelPick} onStopStudying={handleStopStudying} />
             </View>
           )}
         </View>
@@ -490,7 +384,7 @@ export default function PracticeScreen() {
           ) : (
             <View style={styles.answerBlock}>
               <Text style={styles.bigChinese}>{current.character}</Text>
-              <LevelPicker onPick={handleLevelPick} />
+              <LevelPicker onPick={handleLevelPick} onStopStudying={handleStopStudying} />
             </View>
           )}
         </View>
@@ -600,5 +494,10 @@ const styles = StyleSheet.create({
   },
   levelButtonNumber: { fontSize: 14, fontWeight: '700' },
   levelButtonLabel: { fontSize: 11, color: Colors.textSecondary, textAlign: 'center' },
+  stopStudyingButton: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 6, paddingVertical: 10, marginTop: 2,
+  },
+  stopStudyingText: { fontSize: 13, color: Colors.textSecondary, fontWeight: '500' },
   pressed: { opacity: 0.6 },
 });

@@ -50,3 +50,5 @@ app-example
 
 # local module build artifacts
 modules/**/android/build/
+# Generated stroke-order SVG packs (npm run pack-svgs; ~52 MB)
+assets/svgs-still/packs/

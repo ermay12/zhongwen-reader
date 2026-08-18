@@ -2,7 +2,8 @@ import { Colors } from '@/constants/theme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { DailyProgress, useWordStore } from '@/hooks/useWordStore';
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 /** Returns the last `count` dates as YYYY-MM-DD strings, oldest first. */
 function getLastNDays(count: number): string[] {
@@ -28,6 +29,18 @@ function formatDateLabel(dateStr: string): string {
 const MIN_CHART_DAYS = 14;
 const X_LABEL_COUNT = 7;
 const BAR_MAX_HEIGHT = 160;
+// Past this many columns the bars are thinner than their minimum width, so the
+// row would overflow the card — switch to hairline bars with no gaps instead.
+const DENSE_CHART_THRESHOLD = 40;
+
+type ChartRange = 14 | 30 | 90 | 'all';
+
+const RANGE_OPTIONS: { value: ChartRange; label: string }[] = [
+  { value: 14, label: '14d' },
+  { value: 30, label: '30d' },
+  { value: 90, label: '90d' },
+  { value: 'all', label: 'All' },
+];
 
 /** Number of days between two YYYY-MM-DD strings (inclusive of both endpoints = diff + 1). */
 function daysBetween(a: string, b: string): number {
@@ -36,7 +49,8 @@ function daysBetween(a: string, b: string): number {
   return Math.round((db.getTime() - da.getTime()) / (86400 * 1000)) + 1;
 }
 
-function chartDayCount(progress: DailyProgress): number {
+function chartDayCount(progress: DailyProgress, range: ChartRange): number {
+  if (range !== 'all') return range;
   const allDates = Object.keys(progress).sort();
   const todayKey = getLastNDays(1)[0];
   if (allDates.length > 0 && allDates[0] < todayKey) {
@@ -45,15 +59,51 @@ function chartDayCount(progress: DailyProgress): number {
   return MIN_CHART_DAYS;
 }
 
+function rangeLabel(range: ChartRange, dayCount: number): string {
+  return range === 'all' ? 'All Time' : `Last ${dayCount} Days`;
+}
+
+interface RangePickerProps {
+  value: ChartRange;
+  onChange: (range: ChartRange) => void;
+}
+
+function RangePicker({ value, onChange }: RangePickerProps) {
+  return (
+    <View style={styles.rangeRow}>
+      {RANGE_OPTIONS.map((option) => {
+        const active = option.value === value;
+        return (
+          <Pressable
+            key={String(option.value)}
+            onPress={() => onChange(option.value)}
+            style={({ pressed }) => [
+              styles.rangeButton,
+              active && styles.rangeButtonActive,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={[styles.rangeButtonText, active && styles.rangeButtonTextActive]}>
+              {option.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 interface BarChartProps {
   progress: DailyProgress;
+  dayCount: number;
   emptyLabel: string;
   barColor: string;
   barColorActive: string;
 }
 
-function BarChart({ progress, emptyLabel, barColor, barColorActive }: BarChartProps) {
-  const days = getLastNDays(chartDayCount(progress));
+function BarChart({ progress, dayCount, emptyLabel, barColor, barColorActive }: BarChartProps) {
+  const days = getLastNDays(dayCount);
+  const dense = days.length > DENSE_CHART_THRESHOLD;
   const values = days.map((d) => progress[d] ?? 0);
 
   const filled: number[] = [];
@@ -88,7 +138,7 @@ function BarChart({ progress, emptyLabel, barColor, barColorActive }: BarChartPr
             <Text style={styles.yLabel}>0</Text>
           </View>
           <View style={styles.chartArea}>
-            <View style={styles.barsContainer}>
+            <View style={[styles.barsContainer, dense && styles.barsContainerDense]}>
               {filled.map((val, i) => {
                 const height = (val / maxValue) * BAR_MAX_HEIGHT;
                 return (
@@ -97,6 +147,7 @@ function BarChart({ progress, emptyLabel, barColor, barColorActive }: BarChartPr
                       <View
                         style={[
                           styles.bar,
+                          dense && styles.barDense,
                           {
                             height: Math.max(height, val > 0 ? 4 : 0),
                             backgroundColor: i === days.length - 1 ? barColorActive : barColor,
@@ -137,6 +188,8 @@ export default function ProgressScreen() {
     dailyWriting,
   } = useSpacedRepetition();
 
+  const [range, setRange] = useState<ChartRange>(30);
+
   if (!wordsLoaded || !srsLoaded) {
     return (
       <View style={styles.loading}>
@@ -145,9 +198,9 @@ export default function ProgressScreen() {
     );
   }
 
-  const wordsChartDays = chartDayCount(dailyProgress);
-  const readingChartDays = chartDayCount(dailyReading);
-  const writingChartDays = chartDayCount(dailyWriting);
+  const wordsChartDays = chartDayCount(dailyProgress, range);
+  const readingChartDays = chartDayCount(dailyReading, range);
+  const writingChartDays = chartDayCount(dailyWriting, range);
 
   return (
     <View style={styles.container}>
@@ -178,25 +231,39 @@ export default function ProgressScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionHeader}>Words Learned (Last {wordsChartDays} Days)</Text>
+        <View style={styles.rangeSection}>
+          <Text style={styles.rangeLabel}>Chart range</Text>
+          <RangePicker value={range} onChange={setRange} />
+        </View>
+
+        <Text style={styles.sectionHeader}>
+          Words Learned ({rangeLabel(range, wordsChartDays)})
+        </Text>
         <BarChart
           progress={dailyProgress}
+          dayCount={wordsChartDays}
           emptyLabel="Learn some words to see your progress!"
           barColor={Colors.primaryLight}
           barColorActive={Colors.primary}
         />
 
-        <Text style={styles.sectionHeader}>Reading Level 2+ (Last {readingChartDays} Days)</Text>
+        <Text style={styles.sectionHeader}>
+          Reading Level 2+ ({rangeLabel(range, readingChartDays)})
+        </Text>
         <BarChart
           progress={dailyReading}
+          dayCount={readingChartDays}
           emptyLabel="Practice reading hanzi to see your progress!"
           barColor={Colors.primaryLight}
           barColorActive={Colors.primary}
         />
 
-        <Text style={styles.sectionHeader}>Writing Level 2+ (Last {writingChartDays} Days)</Text>
+        <Text style={styles.sectionHeader}>
+          Writing Level 2+ ({rangeLabel(range, writingChartDays)})
+        </Text>
         <BarChart
           progress={dailyWriting}
+          dayCount={writingChartDays}
           emptyLabel="Practice writing hanzi to see your progress!"
           barColor={Colors.primaryLight}
           barColorActive={Colors.primary}
@@ -294,6 +361,46 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 4,
   },
+  barsContainerDense: {
+    gap: 1,
+  },
+  rangeSection: {
+    marginTop: 16,
+    gap: 6,
+  },
+  rangeLabel: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    fontWeight: '500',
+  },
+  rangeRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  rangeButton: {
+    flex: 1,
+    paddingVertical: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    alignItems: 'center',
+  },
+  rangeButtonActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  rangeButtonText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: Colors.textSecondary,
+  },
+  rangeButtonTextActive: {
+    color: Colors.textLight,
+  },
+  pressed: {
+    opacity: 0.6,
+  },
   barColumn: {
     flex: 1,
     alignItems: 'center',
@@ -307,6 +414,10 @@ const styles = StyleSheet.create({
     borderRadius: 3,
     width: '100%',
     minWidth: 6,
+  },
+  barDense: {
+    minWidth: 1,
+    borderRadius: 1,
   },
   xLabelArea: {
     width: '100%',

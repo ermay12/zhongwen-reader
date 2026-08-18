@@ -3,8 +3,8 @@ import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { characterCounts } from '@/lib/spacedRepetition';
 import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 function levelFraction(level: SrsLevel | undefined): number {
@@ -107,7 +107,17 @@ export default function HanziScreen() {
     readingState,
     writingState,
     candidates,
+    refreshCandidates,
   } = useSpacedRepetition();
+
+  // Words marked as learned elsewhere (the reader, the vocab tab) become
+  // practice candidates here, so pick them up on focus rather than recomputing
+  // the whole pool every time a word is tapped mid-story.
+  useFocusEffect(
+    useCallback(() => {
+      refreshCandidates();
+    }, [refreshCandidates]),
+  );
 
   const readingCounts = useMemo(() => characterCounts(readingState), [readingState]);
   const writingCounts = useMemo(() => characterCounts(writingState), [writingState]);

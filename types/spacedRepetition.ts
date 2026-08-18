@@ -15,6 +15,13 @@ export interface SrsState {
   meta: Record<string, SrsCharacterMeta>;
   counter: number;
   lastPicked: string | null;
+  /**
+   * Characters the user explicitly opted out of ("Don't study"). Without this,
+   * dropping a character from `characters` just makes it a fresh candidate
+   * again and the picker hands it straight back. Optional: states persisted
+   * before this field existed load without it.
+   */
+  suppressed?: Record<string, true>;
 }
 
 export interface SrsCandidate {

@@ -2,10 +2,13 @@ import { Book, BookCharacter, ChapterSummary } from "@/types/book";
 import { Story } from "@/types/story";
 import {
   callWithParseRetry,
+  CHAPTER_TIMEOUT_MS,
   GenerationProgress,
   makeStoryId,
   runSkeletonRequest,
   STORY_MODEL,
+  STORY_TIMEOUT_MS,
+  WRITING_EFFORT,
   tokenizeSkeleton,
 } from "./generateStory";
 
@@ -326,8 +329,10 @@ export async function generateStoryboard(
     initialMessages: [
       { role: "user", content: storyboardUserPrompt(trimmedDesc, rounded) },
     ],
-    maxTokens: 5120,
+    maxTokens: 8192,
     maxAttempts: STORYBOARD_MAX_ATTEMPTS,
+    timeoutMs: STORY_TIMEOUT_MS,
+    effort: WRITING_EFFORT,
     parse: (raw) => parseStoryboard(raw, rounded),
     retryHint: `Use the labeled plain-text format with all required sections: Title, Translation, Premise, Characters (2-5 entries as "- Name (role): arc" bullets), Themes, then exactly ${rounded} chapters numbered 1 through ${rounded}.`,
   });
@@ -482,7 +487,8 @@ export async function generateChapter(
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`,
     chapterUserPrompt(book, chapterIndex, prevChapterStory, sentenceCount),
     2,
-    16384,
+    32000,
+    CHAPTER_TIMEOUT_MS,
   );
 
   const sentences = await tokenizeSkeleton(

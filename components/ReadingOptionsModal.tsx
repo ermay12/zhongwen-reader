@@ -1,49 +1,25 @@
 import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
+import { useTtsVoices, VoiceOption } from '@/hooks/useTtsVoices';
+import {
+  FAMILIAR_MAX,
+  FAMILIAR_MIN,
+  FAMILIAR_STEP,
+  FONT_MAX,
+  FONT_MIN,
+  FONT_STEP,
+  RATE_MAX,
+  RATE_MIN,
+  RATE_STEP,
+  rateLabel,
+  roundRate,
+  step,
+} from '@/lib/readingSettings';
 import { Ionicons } from '@expo/vector-icons';
-import * as Speech from 'expo-speech';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import ModalCard from './ModalCard';
 import { sharedModalStyles as s } from './sharedModalStyles';
-
-interface VoiceOption {
-  identifier: string | null;
-  name: string;
-  language: string;
-  quality: string;
-}
-
-const SYSTEM_DEFAULT: VoiceOption = {
-  identifier: null,
-  name: 'System Default',
-  language: 'zh-CN',
-  quality: '',
-};
-
-const RATE_MIN = 0.1;
-const RATE_MAX = 1.0;
-const RATE_STEP = 0.05;
-
-const FONT_MIN = 12;
-const FONT_MAX = 32;
-const FONT_STEP = 2;
-
-const FAMILIAR_MIN = 0;
-const FAMILIAR_MAX = 20;
-const FAMILIAR_STEP = 1;
-
-function roundRate(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-function rateLabel(rate: number): string {
-  if (rate <= 0.15) return 'Very Slow';
-  if (rate <= 0.35) return 'Slow';
-  if (rate <= 0.55) return 'Normal';
-  if (rate <= 0.8) return 'Fast';
-  return 'Very Fast';
-}
 
 interface ReadingOptionsModalProps {
   visible: boolean;
@@ -73,77 +49,32 @@ export default function ReadingOptionsModal({
   onClearAudio,
 }: ReadingOptionsModalProps) {
   const { settings, setSetting } = useSettings();
-  const [voices, setVoices] = useState<VoiceOption[]>([SYSTEM_DEFAULT]);
+  const { voices, selectedVoiceName, selectVoice } = useTtsVoices();
   const [voicesExpanded, setVoicesExpanded] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    async function loadVoices(retries = 2) {
-      for (let i = 0; i < retries; i++) {
-        const available = await Speech.getAvailableVoicesAsync();
-        const chinese = available
-          .filter((v) => v.language.startsWith('zh'))
-          .sort((a, b) => {
-            if (a.quality !== b.quality) return a.quality === 'Enhanced' ? -1 : 1;
-            return a.name.localeCompare(b.name);
-          })
-          .map((v) => ({
-            identifier: v.identifier,
-            name: v.name,
-            language: v.language,
-            quality: v.quality === 'Enhanced' ? 'Enhanced' : '',
-          }));
-
-        if (chinese.length > 0 || i === retries - 1) {
-          if (!cancelled) setVoices([SYSTEM_DEFAULT, ...chinese]);
-          return;
-        }
-        await new Promise((r) => setTimeout(r, 500));
-      }
-    }
-    loadVoices();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const decrementRate = () => {
-    const next = roundRate(settings.sentencePlaybackRate - RATE_STEP);
-    if (next >= RATE_MIN) setSetting('sentencePlaybackRate', next);
-  };
-  const incrementRate = () => {
-    const next = roundRate(settings.sentencePlaybackRate + RATE_STEP);
-    if (next <= RATE_MAX) setSetting('sentencePlaybackRate', next);
-  };
-  const decrementFont = () => {
-    const next = settings.sentenceFontSize - FONT_STEP;
-    if (next >= FONT_MIN) setSetting('sentenceFontSize', next);
-  };
-  const incrementFont = () => {
-    const next = settings.sentenceFontSize + FONT_STEP;
-    if (next <= FONT_MAX) setSetting('sentenceFontSize', next);
-  };
-  const decrementFamiliar = () => {
-    const next = settings.familiarThreshold - FAMILIAR_STEP;
-    if (next >= FAMILIAR_MIN) setSetting('familiarThreshold', next);
-  };
-  const incrementFamiliar = () => {
-    const next = settings.familiarThreshold + FAMILIAR_STEP;
-    if (next <= FAMILIAR_MAX) setSetting('familiarThreshold', next);
+  const bump = <K extends 'sentencePlaybackRate' | 'sentenceFontSize' | 'familiarThreshold'>(
+    key: K,
+    delta: number,
+    min: number,
+    max: number,
+  ) => {
+    const next = step(settings[key], delta, min, max);
+    if (next !== null) setSetting(key, next);
   };
 
-  const handleSelectVoice = (voice: VoiceOption) => {
-    setSetting('ttsVoiceIdentifier', voice.identifier);
-    Speech.stop();
-    Speech.speak('你好', {
-      language: 'zh-CN',
-      rate: 0.8,
-      ...(voice.identifier ? { voice: voice.identifier } : {}),
-    });
-  };
+  const decrementRate = () =>
+    bump('sentencePlaybackRate', -RATE_STEP, RATE_MIN, RATE_MAX);
+  const incrementRate = () =>
+    bump('sentencePlaybackRate', RATE_STEP, RATE_MIN, RATE_MAX);
+  const decrementFont = () => bump('sentenceFontSize', -FONT_STEP, FONT_MIN, FONT_MAX);
+  const incrementFont = () => bump('sentenceFontSize', FONT_STEP, FONT_MIN, FONT_MAX);
+  const decrementFamiliar = () =>
+    bump('familiarThreshold', -FAMILIAR_STEP, FAMILIAR_MIN, FAMILIAR_MAX);
+  const incrementFamiliar = () =>
+    bump('familiarThreshold', FAMILIAR_STEP, FAMILIAR_MIN, FAMILIAR_MAX);
 
-  const selectedVoiceName =
-    voices.find((v) => v.identifier === settings.ttsVoiceIdentifier)?.name ?? 'System Default';
+  const handleSelectVoice = (voice: VoiceOption) => selectVoice(voice);
+
 
   const rateAtMin = roundRate(settings.sentencePlaybackRate) <= RATE_MIN;
   const rateAtMax = roundRate(settings.sentencePlaybackRate) >= RATE_MAX;
