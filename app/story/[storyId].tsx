@@ -1,4 +1,4 @@
-import CharacterWritingModal from '@/components/CharacterWritingModal';
+import CharacterLevelModal from '@/components/CharacterLevelModal';
 import ConfirmAudioModal from '@/components/ConfirmAudioModal';
 import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import SentencePage from '@/components/SentencePage';
@@ -41,7 +41,7 @@ export default function StoryScreen() {
 
   const flatListRef = useRef<FlatList<Sentence>>(null);
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
-  const [writingWord, setWritingWord] = useState<Word | null>(null);
+  const [levelWord, setLevelWord] = useState<Word | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [audioState, setAudioState] = useState<AudioState>({ kind: 'idle' });
   const [confirmVisible, setConfirmVisible] = useState(false);
@@ -181,18 +181,13 @@ export default function StoryScreen() {
     setSelectedWord(null);
   }, []);
 
-  const handleCloseWriting = useCallback(() => {
-    setWritingWord(null);
+  const handleCloseLevels = useCallback(() => {
+    setLevelWord(null);
   }, []);
 
-  const handleWritingSubmit = useCallback(() => {
-    // Writing practice from the reader is purely optional — no SRS recording.
-    setWritingWord(null);
-  }, []);
-
-  const handleStartWritingPractice = useCallback((w: Word) => {
+  const handleOpenCharacterLevels = useCallback((w: Word) => {
     setSelectedWord(null);
-    setWritingWord(w);
+    setLevelWord(w);
   }, []);
 
   if (!isLoaded || !userStoriesLoaded) {
@@ -271,12 +266,12 @@ export default function StoryScreen() {
       <WordModal
         word={selectedWord}
         onClose={handleCloseModal}
-        onStartWritingPractice={handleStartWritingPractice}
+        onOpenCharacterLevels={handleOpenCharacterLevels}
       />
-      <CharacterWritingModal
-        word={writingWord}
-        onClose={handleCloseWriting}
-        onSubmit={handleWritingSubmit}
+      <CharacterLevelModal
+        word={levelWord}
+        onClose={handleCloseLevels}
+        onDone={handleCloseLevels}
       />
       <ReadingOptionsModal
         visible={optionsVisible}

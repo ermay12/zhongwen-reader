@@ -8,22 +8,19 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
-  Keyboard,
   Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   useWindowDimensions,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-interface CharacterWritingModalProps {
+interface CharacterLevelModalProps {
   word: Word | null;
   onClose: () => void;
-  onSubmit: (word: Word) => void;
+  onDone: (word: Word) => void;
 }
 
 interface CharMeta {
@@ -31,8 +28,6 @@ interface CharMeta {
   pinyin: string;
   english: string;
 }
-
-type WritingPhase = 'prompt' | 'graded';
 
 /** "Don't study" sentinel — the picker treats null as "remove from SRS pool". */
 type LevelChoice = SrsLevel | null;
@@ -111,16 +106,11 @@ function LevelChoiceRow({ label, selected, onPick }: LevelChoiceRowProps) {
   );
 }
 
-export default function CharacterWritingModal({ word, onClose, onSubmit }: CharacterWritingModalProps) {
+export default function CharacterLevelModal({ word, onClose, onDone }: CharacterLevelModalProps) {
   const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const [input, setInput] = useState('');
   const [revealed, setRevealed] = useState(false);
-  const [gifIndex, setGifIndex] = useState(0);
-  const [keyboardVisible, setKeyboardVisible] = useState(false);
-  const [phase, setPhase] = useState<WritingPhase>('prompt');
+  const [svgIndex, setSvgIndex] = useState(0);
   const flatListRef = useRef<FlatList<number>>(null);
-  const inputRef = useRef<TextInput>(null);
 
   const {
     recordReviewFor,
@@ -135,46 +125,14 @@ export default function CharacterWritingModal({ word, onClose, onSubmit }: Chara
 
   useEffect(() => {
     if (visible) {
-      setInput('');
       setRevealed(false);
-      setGifIndex(0);
-      setPhase('prompt');
+      setSvgIndex(0);
     }
   }, [visible, word]);
 
-  useEffect(() => {
-    const showSub = Keyboard.addListener('keyboardDidShow', () => setKeyboardVisible(true));
-    const hideSub = Keyboard.addListener('keyboardDidHide', () => setKeyboardVisible(false));
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, []);
-
   if (!visible || !word) return null;
 
-  const isMatch = input.trim() === word.chinese;
-  // Shrink the gif while the keyboard is up so it plus the input fits above it.
-  //const gifSize = keyboardVisible
-  //  ? Math.min(width - 140, 140)
-  //  : Math.min(width - 96, 240);
-  const gifSize = Math.min(width - 96, 240);
-
-  const handleClose = () => {
-    Keyboard.dismiss();
-    onClose();
-  };
-
-  const handleSubmit = () => {
-    if (!isMatch) return;
-    Keyboard.dismiss();
-    setPhase('graded');
-  };
-
-  const handleDone = () => {
-    Keyboard.dismiss();
-    onSubmit(word);
-  };
+  const svgSize = Math.min(width - 96, 240);
 
   const handlePickLevel = (mode: SrsMode, meta: CharMeta, choice: LevelChoice) => {
     if (choice === null) {
@@ -188,165 +146,121 @@ export default function CharacterWritingModal({ word, onClose, onSubmit }: Chara
   };
 
   return (
-    <Modal
-      visible
-      transparent
-      animationType="fade"
-      onRequestClose={handleClose}
-    >
-      <View
-        style={[
-          styles.backdrop,
-          keyboardVisible && { justifyContent: 'flex-start', paddingTop: insets.top + 20 },
-        ]}
-      >
-        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <View style={[styles.card, keyboardVisible && styles.cardCompact]}>
-          <Pressable style={styles.closeButton} onPress={handleClose}>
+    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+      <View style={styles.backdrop}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        <View style={styles.card}>
+          <Pressable style={styles.closeButton} onPress={onClose}>
             <Ionicons name="close" size={24} color={Colors.textSecondary} />
           </Pressable>
 
-          {phase === 'prompt' ? (
-            <>
-              {!revealed && (
-                <>
-                  <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
-                  <Text style={styles.english}>{word.english}</Text>
-                  <TtsButton text={word.chinese} size={24} />
-                </>
-              )}
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+          >
+            <Text style={styles.chinese}>{word.chinese}</Text>
+            <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
+            <Text style={styles.english}>{word.english}</Text>
+            <TtsButton text={word.chinese} size={24} />
 
-              <View style={[styles.gifContainer, revealed ? { height: gifSize + (codepoints.length > 1 ? 20 : 0) } : styles.revealContainerCollapsed]}>
-                {revealed ? (
-                  <>
-                    <FlatList
-                      ref={flatListRef}
-                      data={codepoints}
-                      keyExtractor={(cp, i) => `${cp}-${i}`}
-                      horizontal
-                      pagingEnabled
-                      showsHorizontalScrollIndicator={false}
-                      getItemLayout={(_, index) => ({
-                        length: gifSize,
-                        offset: gifSize * index,
-                        index,
-                      })}
-                      onMomentumScrollEnd={(e) => {
-                        const i = Math.round(e.nativeEvent.contentOffset.x / gifSize);
-                        setGifIndex(i);
-                      }}
-                      style={{ width: gifSize, height: gifSize }}
-                      renderItem={({ item }) => (
-                        <View style={{ width: gifSize, height: gifSize, alignItems: 'center', justifyContent: 'center' }}>
-                          <StrokeOrderSvg codepoint={item} size={gifSize} />
-                        </View>
-                      )}
-                    />
-                    {codepoints.length > 1 && (
-                      <View style={styles.dots}>
-                        {codepoints.map((_, i) => (
-                          <View
-                            key={i}
-                            style={[styles.dot, i === gifIndex && styles.dotActive]}
-                          />
-                        ))}
-                      </View>
-                    )}
-                  </>
-                ) : (
-                  <Pressable
-                    onPress={() => {
-                      setRevealed(true);
-                      // Re-focus the input so the keyboard stays up, but after the layout shifts.
-                      setTimeout(() => inputRef.current?.focus(), 50);
-                    }}
-                    style={({ pressed }) => [styles.revealButton, pressed && styles.pressed]}
-                  >
-                    <Ionicons name="eye-outline" size={18} color={Colors.primary} />
-                    <Text style={styles.revealButtonText}>Reveal stroke order</Text>
-                  </Pressable>
-                )}
-              </View>
-
-              <TextInput
-                ref={inputRef}
-                value={input}
-                onChangeText={setInput}
-                placeholder="Write the character"
-                placeholderTextColor={Colors.textSecondary}
-                style={[styles.input, isMatch && styles.inputMatch]}
-                autoCorrect={false}
-                autoCapitalize="none"
-              />
-
-              <Pressable
-                onPress={handleSubmit}
-                disabled={!isMatch}
-                style={({ pressed }) => [
-                  styles.submitButton,
-                  !isMatch && styles.submitButtonDisabled,
-                  pressed && isMatch && styles.pressed,
-                ]}
-              >
-                <Text style={styles.submitButtonText}>
-                  {isMatch ? 'Submit ✓' : 'Submit'}
-                </Text>
-              </Pressable>
-            </>
-          ) : (
-            <ScrollView
-              style={styles.gradedScroll}
-              contentContainerStyle={styles.gradedContent}
-              showsVerticalScrollIndicator={false}
+            <View
+              style={[
+                styles.svgContainer,
+                revealed && { height: svgSize + (codepoints.length > 1 ? 20 : 0) },
+              ]}
             >
-              <Text style={styles.gradedHeading}>Nice — {word.chinese}</Text>
-              <Text style={styles.pinyin}>{word.displayPinyin.trim()}</Text>
-              <Text style={styles.english}>{word.english}</Text>
-              <TtsButton text={word.chinese} size={24} />
-
-              <Text style={styles.gradedSubheading}>
-                Add to your Hanzi practice set?
-              </Text>
-
-              {charMeta.map((meta, i) => {
-                const reading = readingLevelFor(meta.char) ?? null;
-                const writing = writingLevelFor(meta.char) ?? null;
-                return (
-                  <View
-                    key={`${meta.char}-${i}`}
-                    style={[
-                      styles.charBlock,
-                      i < charMeta.length - 1 && styles.charBlockDivider,
-                    ]}
-                  >
-                    {charMeta.length > 1 && (
-                      <View style={styles.charBlockHeader}>
-                        <Text style={styles.charBlockChar}>{meta.char}</Text>
-                        <Text style={styles.charBlockPinyin}>{meta.pinyin}</Text>
+              {revealed ? (
+                <>
+                  <FlatList
+                    ref={flatListRef}
+                    data={codepoints}
+                    keyExtractor={(cp, i) => `${cp}-${i}`}
+                    horizontal
+                    pagingEnabled
+                    showsHorizontalScrollIndicator={false}
+                    getItemLayout={(_, index) => ({
+                      length: svgSize,
+                      offset: svgSize * index,
+                      index,
+                    })}
+                    onMomentumScrollEnd={(e) => {
+                      const i = Math.round(e.nativeEvent.contentOffset.x / svgSize);
+                      setSvgIndex(i);
+                    }}
+                    style={{ width: svgSize, height: svgSize }}
+                    renderItem={({ item }) => (
+                      <View
+                        style={{
+                          width: svgSize,
+                          height: svgSize,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <StrokeOrderSvg codepoint={item} size={svgSize} />
                       </View>
                     )}
-                    <LevelChoiceRow
-                      label="Reading"
-                      selected={reading}
-                      onPick={(choice) => handlePickLevel('reading', meta, choice)}
-                    />
-                    <LevelChoiceRow
-                      label="Writing"
-                      selected={writing}
-                      onPick={(choice) => handlePickLevel('writing', meta, choice)}
-                    />
-                  </View>
-                );
-              })}
+                  />
+                  {codepoints.length > 1 && (
+                    <View style={styles.dots}>
+                      {codepoints.map((_, i) => (
+                        <View key={i} style={[styles.dot, i === svgIndex && styles.dotActive]} />
+                      ))}
+                    </View>
+                  )}
+                </>
+              ) : (
+                <Pressable
+                  onPress={() => setRevealed(true)}
+                  style={({ pressed }) => [styles.revealButton, pressed && styles.pressed]}
+                >
+                  <Ionicons name="eye-outline" size={18} color={Colors.primary} />
+                  <Text style={styles.revealButtonText}>Reveal stroke order</Text>
+                </Pressable>
+              )}
+            </View>
 
-              <Pressable
-                onPress={handleDone}
-                style={({ pressed }) => [styles.submitButton, pressed && styles.pressed]}
-              >
-                <Text style={styles.submitButtonText}>Done</Text>
-              </Pressable>
-            </ScrollView>
-          )}
+            <Text style={styles.subheading}>Add to your Hanzi practice set?</Text>
+
+            {charMeta.map((meta, i) => {
+              const reading = readingLevelFor(meta.char) ?? null;
+              const writing = writingLevelFor(meta.char) ?? null;
+              return (
+                <View
+                  key={`${meta.char}-${i}`}
+                  style={[
+                    styles.charBlock,
+                    i < charMeta.length - 1 && styles.charBlockDivider,
+                  ]}
+                >
+                  {charMeta.length > 1 && (
+                    <View style={styles.charBlockHeader}>
+                      <Text style={styles.charBlockChar}>{meta.char}</Text>
+                      <Text style={styles.charBlockPinyin}>{meta.pinyin}</Text>
+                    </View>
+                  )}
+                  <LevelChoiceRow
+                    label="Reading"
+                    selected={reading}
+                    onPick={(choice) => handlePickLevel('reading', meta, choice)}
+                  />
+                  <LevelChoiceRow
+                    label="Writing"
+                    selected={writing}
+                    onPick={(choice) => handlePickLevel('writing', meta, choice)}
+                  />
+                </View>
+              );
+            })}
+
+            <Pressable
+              onPress={() => onDone(word)}
+              style={({ pressed }) => [styles.doneButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.doneButtonText}>Done</Text>
+            </Pressable>
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -366,18 +280,13 @@ const styles = StyleSheet.create({
     padding: 24,
     width: '88%',
     maxWidth: 360,
+    maxHeight: '85%',
     alignItems: 'center',
-    gap: 10,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 8,
-  },
-  cardCompact: {
-    paddingVertical: 14,
-    paddingHorizontal: 18,
-    gap: 8,
   },
   closeButton: {
     position: 'absolute',
@@ -386,24 +295,36 @@ const styles = StyleSheet.create({
     zIndex: 1,
     padding: 4,
   },
-  pinyin: {
-    fontSize: 22,
-    fontWeight: '600',
+  scroll: {
+    width: '100%',
+    flexGrow: 0,
+  },
+  content: {
+    alignItems: 'center',
+    gap: 10,
+    paddingTop: 4,
+    paddingBottom: 4,
+  },
+  chinese: {
+    fontSize: 36,
+    fontWeight: '700',
     color: Colors.text,
     marginTop: 4,
+  },
+  pinyin: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: Colors.text,
   },
   english: {
     fontSize: 15,
     color: Colors.textSecondary,
     textAlign: 'center',
   },
-  gifContainer: {
+  svgContainer: {
     marginTop: 4,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  revealContainerCollapsed: {
-    marginTop: 4,
   },
   dots: {
     flexDirection: 'row',
@@ -435,58 +356,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  input: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 26,
-    color: Colors.text,
-    textAlign: 'center',
-    backgroundColor: Colors.background,
-  },
-  inputMatch: {
-    borderColor: Colors.wordFamiliarText,
-    backgroundColor: '#E8F5E9',
-  },
-  submitButton: {
-    backgroundColor: Colors.primary,
-    paddingVertical: 10,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-    marginTop: 2,
-    minWidth: 160,
-    alignItems: 'center',
-  },
-  submitButtonDisabled: {
-    opacity: 0.5,
-  },
-  submitButtonText: {
-    color: Colors.textLight,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  pressed: {
-    opacity: 0.6,
-  },
-  gradedScroll: {
-    width: '100%',
-    flexGrow: 0,
-  },
-  gradedContent: {
-    alignItems: 'center',
-    gap: 10,
-    paddingBottom: 4,
-  },
-  gradedHeading: {
-    fontSize: 30,
-    fontWeight: '700',
-    color: Colors.text,
-    marginTop: 4,
-  },
-  gradedSubheading: {
+  subheading: {
     fontSize: 14,
     fontWeight: '600',
     color: Colors.textSecondary,
@@ -546,5 +416,22 @@ const styles = StyleSheet.create({
   choiceButtonText: {
     fontSize: 11,
     fontWeight: '600',
+  },
+  doneButton: {
+    backgroundColor: Colors.primary,
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    marginTop: 6,
+    minWidth: 160,
+    alignItems: 'center',
+  },
+  doneButtonText: {
+    color: Colors.textLight,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  pressed: {
+    opacity: 0.6,
   },
 });

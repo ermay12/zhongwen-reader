@@ -1,10 +1,12 @@
+import CharacterLevelModal from '@/components/CharacterLevelModal';
 import { Colors } from '@/constants/theme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { characterCounts } from '@/lib/spacedRepetition';
 import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
+import { Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 function levelFraction(level: SrsLevel | undefined): number {
@@ -29,16 +31,27 @@ interface CharacterCardProps {
   pinyin: string;
   readingLevel: SrsLevel | undefined;
   writingLevel: SrsLevel | undefined;
+  onPress: () => void;
 }
 
-function CharacterCard({ character, pinyin, readingLevel, writingLevel }: CharacterCardProps) {
+function CharacterCard({
+  character,
+  pinyin,
+  readingLevel,
+  writingLevel,
+  onPress,
+}: CharacterCardProps) {
   return (
-    <View style={styles.charCard}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.charCard, pressed && styles.pressed]}
+      accessibilityLabel={`${character} — set practice levels`}
+    >
       <Text style={styles.charCardHanzi}>{character}</Text>
       <Text style={styles.charCardPinyin} numberOfLines={1}>{pinyin || ' '}</Text>
       <ProgressBar label="R" level={readingLevel} />
       <ProgressBar label="W" level={writingLevel} />
-    </View>
+    </Pressable>
   );
 }
 
@@ -119,6 +132,10 @@ export default function HanziScreen() {
     }, [refreshCandidates]),
   );
 
+  // Character the grid handed to the level modal. The modal takes a Word, so a
+  // single grid character is wrapped as a one-character word.
+  const [levelWord, setLevelWord] = useState<Word | null>(null);
+
   const readingCounts = useMemo(() => characterCounts(readingState), [readingState]);
   const writingCounts = useMemo(() => characterCounts(writingState), [writingState]);
 
@@ -129,9 +146,11 @@ export default function HanziScreen() {
 
     const freqMap = new Map<string, number>();
     const pinyinMap = new Map<string, string>();
+    const englishMap = new Map<string, string>();
     for (const c of candidates) {
       freqMap.set(c.character, c.frequency);
       pinyinMap.set(c.character, c.pinyin);
+      englishMap.set(c.character, c.english);
     }
 
     return [...set]
@@ -141,6 +160,11 @@ export default function HanziScreen() {
           pinyinMap.get(ch) ??
           readingState.meta[ch]?.pinyin ??
           writingState.meta[ch]?.pinyin ??
+          '',
+        english:
+          englishMap.get(ch) ??
+          readingState.meta[ch]?.english ??
+          writingState.meta[ch]?.english ??
           '',
         readingLevel: readingState.characters[ch]?.level,
         writingLevel: writingState.characters[ch]?.level,
@@ -216,6 +240,7 @@ export default function HanziScreen() {
         {practicedChars.length > 0 && (
           <View style={styles.charSection}>
             <Text style={styles.charSectionTitle}>Your characters</Text>
+            <Text style={styles.charSectionHint}>Tap a character to change its levels.</Text>
             <View style={styles.charGrid}>
               {practicedChars.map((c) => (
                 <CharacterCard
@@ -224,12 +249,25 @@ export default function HanziScreen() {
                   pinyin={c.pinyin}
                   readingLevel={c.readingLevel}
                   writingLevel={c.writingLevel}
+                  onPress={() =>
+                    setLevelWord({
+                      chinese: c.character,
+                      displayPinyin: c.pinyin,
+                      normalizedPinyin: c.pinyin.toLowerCase().replace(/\s+/g, ''),
+                      english: c.english,
+                    })
+                  }
                 />
               ))}
             </View>
           </View>
         )}
       </ScrollView>
+      <CharacterLevelModal
+        word={levelWord}
+        onClose={() => setLevelWord(null)}
+        onDone={() => setLevelWord(null)}
+      />
     </View>
   );
 }
@@ -302,6 +340,11 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
+  },
+  charSectionHint: {
+    fontSize: 12,
+    color: Colors.textSecondary,
+    marginTop: -4,
   },
   charGrid: {
     flexDirection: 'row',

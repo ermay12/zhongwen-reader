@@ -1,4 +1,4 @@
-import CharacterWritingModal from '@/components/CharacterWritingModal';
+import CharacterLevelModal from '@/components/CharacterLevelModal';
 import WordModal, { STATUS_LABEL } from '@/components/WordModal';
 import { Colors } from '@/constants/theme';
 import { useDictionary } from '@/hooks/useDictionary';
@@ -57,7 +57,7 @@ export default function VocabScreen() {
   const [initialLoadDone, setInitialLoadDone] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedWord, setSelectedWord] = useState<Word | null>(null);
-  const [writingWord, setWritingWord] = useState<Word | null>(null);
+  const [levelWord, setLevelWord] = useState<Word | null>(null);
 
   const counts = useMemo(() => {
     const c: Record<FilterMode, number> = { all: vocab.length, seen: 0, learned: 0 };
@@ -173,18 +173,20 @@ export default function VocabScreen() {
     setSelectedWord(null);
   }, []);
 
-  const handleCloseWriting = useCallback(() => {
-    setWritingWord(null);
+  const handleCloseLevels = useCallback(() => {
+    setLevelWord(null);
   }, []);
 
-  const handleWritingSubmit = useCallback((w: Word) => {
-    setWritingWord(null);
+  // Returning from the level picker reopens the word, so the vocab row the user
+  // tapped stays on screen instead of dropping them back to the bare list.
+  const handleLevelsDone = useCallback((w: Word) => {
+    setLevelWord(null);
     setSelectedWord(w);
   }, []);
 
-  const handleStartWritingPractice = useCallback((w: Word) => {
+  const handleOpenCharacterLevels = useCallback((w: Word) => {
     setSelectedWord(null);
-    setWritingWord(w);
+    setLevelWord(w);
   }, []);
 
   if (!wordsLoaded || !progressLoaded || !userStoriesLoaded || !initialLoadDone) {
@@ -290,12 +292,12 @@ export default function VocabScreen() {
       <WordModal
         word={selectedWord}
         onClose={handleCloseModal}
-        onStartWritingPractice={handleStartWritingPractice}
+        onOpenCharacterLevels={handleOpenCharacterLevels}
       />
-      <CharacterWritingModal
-        word={writingWord}
-        onClose={handleCloseWriting}
-        onSubmit={handleWritingSubmit}
+      <CharacterLevelModal
+        word={levelWord}
+        onClose={handleCloseLevels}
+        onDone={handleLevelsDone}
       />
     </View>
   );

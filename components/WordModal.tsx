@@ -19,8 +19,8 @@ interface SentenceRef {
 interface WordModalProps {
   word: Word | null;
   onClose: () => void;
-  /** Called when the user wants to open the writing practice modal for this word. */
-  onStartWritingPractice?: (word: Word) => void;
+  /** Called when the user taps the character to set its Hanzi practice levels. */
+  onOpenCharacterLevels?: (word: Word) => void;
 }
 
 export const STATUS_LABEL: Record<WordStatus, string> = {
@@ -29,7 +29,7 @@ export const STATUS_LABEL: Record<WordStatus, string> = {
   learned: 'Learned',
 };
 
-export default function WordModal({ word, onClose, onStartWritingPractice }: WordModalProps) {
+export default function WordModal({ word, onClose, onOpenCharacterLevels }: WordModalProps) {
   const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
@@ -92,9 +92,9 @@ export default function WordModal({ word, onClose, onStartWritingPractice }: Wor
   };
 
   const handleChinesePress = () => {
-    if (!word || !word.chinese || !onStartWritingPractice) return;
+    if (!word || !word.chinese || !onOpenCharacterLevels) return;
     onClose();
-    onStartWritingPractice(word);
+    onOpenCharacterLevels(word);
   };
 
   return (
@@ -304,17 +304,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
-  },
-  practiceLink: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingVertical: 6,
-  },
-  practiceLinkText: {
-    fontSize: 14,
-    color: Colors.primary,
-    fontWeight: '500',
   },
   pressed: {
     opacity: 0.6,
