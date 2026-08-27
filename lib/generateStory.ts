@@ -401,7 +401,7 @@ async function tokenizeSentence(
     initialMessages: [
       { role: "user", content: tokenizeUserPrompt(chinese, english) },
     ],
-    maxTokens: 2048,
+    maxTokens: 8000,
     maxAttempts: TOKENIZE_MAX_ATTEMPTS,
     effort: TOKENIZE_EFFORT,
     parse: parseTokenizeResponse,
