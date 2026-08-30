@@ -1,37 +1,48 @@
-import { Directory, File, Paths } from 'expo-file-system';
-import { Sentence } from '@/types/story';
-import { SentenceAudioRange, StoryAudio } from '@/types/audio';
+import { Directory, File, Paths } from "expo-file-system";
 
-const ELEVENLABS_BASE = 'https://api.elevenlabs.io/v1/text-to-speech';
-const MODEL_ID = 'eleven_multilingual_v2';
-const SENTENCE_SEPARATOR = '\n';
+import { SentenceAudioRange, StoryAudio } from "@/types/audio";
+import { Sentence } from "@/types/story";
+import type * as ElevenLabs from "@elevenlabs/elevenlabs-js/api";
+import { TextToSpeechClient } from "@elevenlabs/elevenlabs-js/api/resources/textToSpeech/client/Client";
+import {
+  ElevenLabsError,
+  ElevenLabsTimeoutError,
+} from "@elevenlabs/elevenlabs-js/errors";
+
+const MODEL_ID = "eleven_v3";
+const LANGUAGE_CODE = "zh";
+const SENTENCE_SEPARATOR = "\n";
 const REQUEST_TIMEOUT_MS = 300_000;
+/** eleven_v3 caps one request at 5,000 characters (multilingual_v2 allowed 10,000). */
+const MAX_REQUEST_CHARS = 5_000;
+/**
+ * Output defaults to `mp3_44100_128`, so seconds ~= bytes * 8 / 128000. Used only
+ * as a floor: if the returned audio is drastically shorter than the alignment
+ * claims, the model stopped speaking early while still reporting alignment for
+ * the whole text, and every sentence past the cut would seek past end-of-file
+ * and play nothing.
+ */
+const MP3_BITS_PER_SECOND = 128_000;
+const MIN_AUDIO_COVERAGE = 0.9;
 
 export interface AudioGenerationProgress {
-  phase: 'request' | 'parse' | 'write';
+  phase: "request" | "parse" | "write";
 }
 
-interface ElevenLabsAlignment {
-  characters: string[];
-  character_start_times_seconds: number[];
-  character_end_times_seconds: number[];
+type Alignment = ElevenLabs.CharacterAlignmentResponseModel;
+
+let cachedClient: { apiKey: string; client: TextToSpeechClient } | null = null;
+
+function getClient(apiKey: string): TextToSpeechClient {
+  if (cachedClient?.apiKey === apiKey) return cachedClient.client;
+  const client = new TextToSpeechClient({
+    apiKey,
+    maxRetries: 0,
+  });
+  cachedClient = { apiKey, client };
+  return client;
 }
 
-interface ElevenLabsResponse {
-  audio_base64: string;
-  alignment: ElevenLabsAlignment | null;
-  normalized_alignment?: ElevenLabsAlignment | null;
-}
-
-interface ElevenLabsErrorBody {
-  detail?: { status?: string; message?: string } | string;
-}
-
-/**
- * Estimate the ElevenLabs character credits a generation call will consume.
- * `eleven_multilingual_v2` charges 1 credit per character of the request text,
- * so this is just the length of the exact string we'll send.
- */
 export function estimateAudioCredits(sentences: Sentence[]): number {
   if (sentences.length === 0) return 0;
   let total = 0;
@@ -61,74 +72,105 @@ function buildFullText(sentences: Sentence[]): {
       cursor += SENTENCE_SEPARATOR.length;
     }
   }
-  return { fullText: parts.join(''), ranges };
+  return { fullText: parts.join(""), ranges };
 }
 
-function pickAlignment(payload: ElevenLabsResponse): ElevenLabsAlignment {
-  const a = payload.alignment ?? payload.normalized_alignment;
-  if (!a) throw new Error('ElevenLabs response missing alignment data.');
-  if (
-    !Array.isArray(a.characters) ||
-    !Array.isArray(a.character_start_times_seconds) ||
-    !Array.isArray(a.character_end_times_seconds)
-  ) {
-    throw new Error('ElevenLabs alignment payload is malformed.');
+function isUsableAlignment(
+  a: Alignment | undefined,
+  fullText: string,
+): a is Alignment {
+  return (
+    !!a &&
+    Array.isArray(a.characters) &&
+    Array.isArray(a.characterStartTimesSeconds) &&
+    Array.isArray(a.characterEndTimesSeconds) &&
+    a.characters.length === fullText.length &&
+    a.characterStartTimesSeconds.length === fullText.length &&
+    a.characterEndTimesSeconds.length === fullText.length
+  );
+}
+
+function pickAlignment(
+  payload: ElevenLabs.AudioWithTimestampsResponse,
+  fullText: string,
+): Alignment {
+  const got = payload.alignment?.characters?.length;
+  if (isUsableAlignment(payload.alignment, fullText)) return payload.alignment;
+  if (isUsableAlignment(payload.normalizedAlignment, fullText)) {
+    return payload.normalizedAlignment;
   }
-  if (
-    a.characters.length !== a.character_start_times_seconds.length ||
-    a.characters.length !== a.character_end_times_seconds.length
-  ) {
-    throw new Error('ElevenLabs alignment arrays have mismatched lengths.');
+  if (got == null) {
+    throw new Error("ElevenLabs response missing alignment data.");
   }
-  return a;
+  throw new Error(
+    `Alignment length (${got}) does not match input text length (${fullText.length}). Cannot map sentences.`,
+  );
 }
 
 function deriveTimestamps(
-  alignment: ElevenLabsAlignment,
-  fullText: string,
+  alignment: Alignment,
   ranges: { start: number; end: number }[],
 ): SentenceAudioRange[] {
-  if (alignment.characters.length !== fullText.length) {
-    throw new Error(
-      `Alignment length (${alignment.characters.length}) does not match input text length (${fullText.length}). Cannot map sentences.`,
-    );
-  }
   const result: SentenceAudioRange[] = [];
   for (const r of ranges) {
     if (r.start >= r.end) {
-      throw new Error('Empty sentence range while extracting timestamps.');
+      throw new Error("Empty sentence range while extracting timestamps.");
     }
-    const startSeconds = alignment.character_start_times_seconds[r.start];
-    const endSeconds = alignment.character_end_times_seconds[r.end - 1];
+    const startSeconds = alignment.characterStartTimesSeconds[r.start];
+    const endSeconds = alignment.characterEndTimesSeconds[r.end - 1];
     if (
-      typeof startSeconds !== 'number' ||
-      typeof endSeconds !== 'number' ||
+      typeof startSeconds !== "number" ||
+      typeof endSeconds !== "number" ||
       !Number.isFinite(startSeconds) ||
       !Number.isFinite(endSeconds)
     ) {
-      throw new Error('Alignment returned non-numeric timestamps.');
+      throw new Error("Alignment returned non-numeric timestamps.");
     }
     result.push({ startSeconds, endSeconds });
   }
   return result;
 }
 
-function readErrorBody(text: string, status: number): string {
-  try {
-    const parsed = JSON.parse(text) as ElevenLabsErrorBody;
-    if (parsed?.detail) {
-      if (typeof parsed.detail === 'string') return parsed.detail;
-      if (parsed.detail.message) return parsed.detail.message;
-      if (parsed.detail.status) return parsed.detail.status;
-    }
-  } catch {
-    // not JSON
+/**
+ * A StoryAudio whose segments are empty is worse than no StoryAudio at all: the
+ * reader stops falling back to device TTS and just plays silence, with nothing
+ * on screen to say why. Refuse to persist one — the caller surfaces the throw
+ * and the story keeps working on TTS.
+ */
+function assertUsableTimestamps(
+  timestamps: SentenceAudioRange[],
+  approxAudioSeconds: number,
+): void {
+  const empty = timestamps.filter((r) => !(r.endSeconds > r.startSeconds)).length;
+  if (empty > 0) {
+    throw new Error(
+      `ElevenLabs returned ${empty} of ${timestamps.length} sentences with zero-length timing, so playback would be silent. The model may not support character timestamps for this request.`,
+    );
   }
-  return text || `HTTP ${status}`;
+  const claimedEnd = timestamps[timestamps.length - 1].endSeconds;
+  if (claimedEnd > 0 && approxAudioSeconds < claimedEnd * MIN_AUDIO_COVERAGE) {
+    throw new Error(
+      `ElevenLabs returned timings running to ${claimedEnd.toFixed(1)}s but only ~${approxAudioSeconds.toFixed(1)}s of audio, so later sentences would play nothing. Try generating audio for a shorter story.`,
+    );
+  }
+}
+
+function readErrorBody(body: unknown): string | null {
+  if (typeof body === "string") return body || null;
+  if (body && typeof body === "object") {
+    const detail = (body as { detail?: unknown }).detail;
+    if (typeof detail === "string") return detail;
+    if (detail && typeof detail === "object") {
+      const d = detail as { message?: string; status?: string };
+      if (d.message) return d.message;
+      if (d.status) return d.status;
+    }
+  }
+  return null;
 }
 
 function getAudioFile(storyId: string): File {
-  const dir = new Directory(Paths.document, 'audio');
+  const dir = new Directory(Paths.document, "audio");
   if (!dir.exists) dir.create({ intermediates: true });
   return new File(dir, `${storyId}.mp3`);
 }
@@ -143,7 +185,7 @@ export function deleteAudioFile(storyId: string): void {
     try {
       file.delete();
     } catch (e) {
-      console.warn('Failed to delete audio file', storyId, e);
+      console.warn("Failed to delete audio file", storyId, e);
     }
   }
 }
@@ -165,48 +207,55 @@ export async function generateStoryAudio(
 ): Promise<StoryAudio> {
   const trimmedKey = apiKey.trim();
   if (!trimmedKey) {
-    throw new Error('Set your ElevenLabs API key in Settings to generate audio.');
+    throw new Error(
+      "Set your ElevenLabs API key in Settings to generate audio.",
+    );
   }
   const trimmedVoice = voiceId.trim();
   if (!trimmedVoice) {
-    throw new Error('Set an ElevenLabs voice ID in Settings.');
+    throw new Error("Set an ElevenLabs voice ID in Settings.");
   }
   if (sentences.length === 0) {
-    throw new Error('Cannot generate audio for an empty story.');
+    throw new Error("Cannot generate audio for an empty story.");
   }
 
   const { fullText, ranges } = buildFullText(sentences);
+  if (fullText.length > MAX_REQUEST_CHARS) {
+    throw new Error(
+      `This story is ${fullText.length} characters; ${MODEL_ID} accepts at most ${MAX_REQUEST_CHARS} per request. Generate audio for a shorter story or use fewer sentences per chapter.`,
+    );
+  }
 
-  onProgress?.({ phase: 'request' });
+  onProgress?.({ phase: "request" });
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  let response: Response;
-  let bodyText: string;
+  let payload: ElevenLabs.AudioWithTimestampsResponse;
   try {
-    response = await fetch(
-      `${ELEVENLABS_BASE}/${encodeURIComponent(trimmedVoice)}/with-timestamps`,
+    payload = await getClient(trimmedKey).convertWithTimestamps(
+      trimmedVoice,
       {
-        method: 'POST',
-        headers: {
-          'xi-api-key': trimmedKey,
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          text: fullText,
-          model_id: MODEL_ID,
-        }),
-        signal: controller.signal,
+        text: fullText,
+        modelId: MODEL_ID,
+        languageCode: LANGUAGE_CODE,
+      },
+      {
+        abortSignal: controller.signal,
+        timeoutInSeconds: Math.ceil(REQUEST_TIMEOUT_MS / 1000),
       },
     );
-    // Read the body inside the guarded window — the response resolves as soon
-    // as the headers land, so a stall while streaming the (large) mp3 payload
-    // would otherwise escape the timeout entirely.
-    bodyText = await response.text();
   } catch (e: any) {
-    if (e?.name === 'AbortError') {
+    if (
+      controller.signal.aborted ||
+      e?.name === "AbortError" ||
+      e instanceof ElevenLabsTimeoutError
+    ) {
       throw new Error(
         `ElevenLabs call timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s — check your network, or generate audio for a shorter story.`,
+      );
+    }
+    if (e instanceof ElevenLabsError && e.statusCode != null) {
+      throw new Error(
+        `ElevenLabs API error (${e.statusCode}): ${readErrorBody(e.body) ?? e.message}`,
       );
     }
     throw new Error(`Network error calling ElevenLabs: ${e?.message ?? e}`);
@@ -214,35 +263,25 @@ export async function generateStoryAudio(
     clearTimeout(timeoutId);
   }
 
-  if (!response.ok) {
-    throw new Error(
-      `ElevenLabs API error (${response.status}): ${readErrorBody(bodyText, response.status)}`,
-    );
+  onProgress?.({ phase: "parse" });
+  if (!payload.audioBase64 || typeof payload.audioBase64 !== "string") {
+    throw new Error("ElevenLabs response missing audio data.");
   }
-
-  onProgress?.({ phase: 'parse' });
-  let payload: ElevenLabsResponse;
-  try {
-    payload = JSON.parse(bodyText) as ElevenLabsResponse;
-  } catch (e: any) {
-    throw new Error(`ElevenLabs returned non-JSON: ${e?.message ?? e}`);
-  }
-
-  if (!payload.audio_base64 || typeof payload.audio_base64 !== 'string') {
-    throw new Error('ElevenLabs response missing audio data.');
-  }
-  const alignment = pickAlignment(payload);
-  const sentenceTimestamps = deriveTimestamps(alignment, fullText, ranges);
+  const alignment = pickAlignment(payload, fullText);
+  const sentenceTimestamps = deriveTimestamps(alignment, ranges);
+  const approxAudioSeconds =
+    ((payload.audioBase64.length * 3) / 4) * (8 / MP3_BITS_PER_SECOND);
+  assertUsableTimestamps(sentenceTimestamps, approxAudioSeconds);
   const durationSeconds =
-    alignment.character_end_times_seconds[
-      alignment.character_end_times_seconds.length - 1
+    alignment.characterEndTimesSeconds[
+      alignment.characterEndTimesSeconds.length - 1
     ] ?? sentenceTimestamps[sentenceTimestamps.length - 1].endSeconds;
 
-  onProgress?.({ phase: 'write' });
+  onProgress?.({ phase: "write" });
   const file = getAudioFile(storyId);
   if (file.exists) file.delete();
   file.create();
-  file.write(payload.audio_base64, { encoding: 'base64' });
+  file.write(payload.audioBase64, { encoding: "base64" });
 
   return {
     storyId,

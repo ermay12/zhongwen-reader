@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.ZhongguoReader"
+      "bundleIdentifier": "com.ermay.zhongguoreader",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
@@ -41,7 +42,10 @@
           }
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-asset",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
