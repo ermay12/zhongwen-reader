@@ -15,7 +15,7 @@ interface Settings {
 }
 
 // Siqi Liu — multilingual voice that handles Mandarin well.
-const DEFAULT_ELEVENLABS_VOICE_ID = 'W8lBaQb9YIoddhxfQNLP';
+const DEFAULT_ELEVENLABS_VOICE_ID = 'W8lBaQb9YIoddhxfQNLP'; // Siqi Liu
 
 const defaults: Settings = {
   ttsVoiceIdentifier: null,

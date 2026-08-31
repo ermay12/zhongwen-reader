@@ -1,5 +1,6 @@
 import { Colors } from '@/constants/theme';
 import { BookFlowState } from '@/hooks/useBookFlow';
+import { audioProgressLabel } from '@/lib/audioProgress';
 import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { sharedModalStyles } from './sharedModalStyles';
@@ -34,7 +35,7 @@ export default function BookFlowProgress({ flow }: { flow: BookFlowState }) {
       <View style={sharedModalStyles.centerBlock}>
         <ActivityIndicator size="large" color={Colors.primary} />
         <Text style={sharedModalStyles.statusText}>
-          {`Generating audio for chapter ${flow.chapterNumber}…`}
+          {`Chapter ${flow.chapterNumber}: ${audioProgressLabel(flow.audio).toLowerCase()}`}
         </Text>
       </View>
     );

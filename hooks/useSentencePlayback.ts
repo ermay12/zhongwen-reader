@@ -4,6 +4,7 @@ import * as Speech from 'expo-speech';
 import { Sentence } from '@/types/story';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
+import { getAudioFileUri } from '@/lib/generateAudio';
 
 export interface SentencePlayback {
   /** Plays sentence at `index` via ElevenLabs audio if available, else TTS. */
@@ -26,7 +27,11 @@ export function useSentencePlayback(
   const { settings } = useSettings();
   const { getAudio } = useStoryAudio();
   const audio = storyId ? getAudio(storyId) : undefined;
-  const player = useAudioPlayer(audio?.audioPath ?? null);
+  // From the id, not the persisted `audio.audioPath`: that absolute path can
+  // go stale if the document directory moves.
+  const player = useAudioPlayer(
+    audio && storyId ? getAudioFileUri(storyId) : null,
+  );
   const pauseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stop = useCallback(() => {

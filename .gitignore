@@ -52,3 +52,6 @@ app-example
 modules/**/android/build/
 # Generated stroke-order SVG packs (npm run pack-svgs; ~52 MB)
 assets/svgs-still/packs/
+
+# Local secrets (ElevenLabs / Claude API keys)
+.env

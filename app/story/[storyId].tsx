@@ -11,7 +11,8 @@ import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
-import { estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
+import { audioProgressLabel } from '@/lib/audioProgress';
+import { AudioGenerationProgress, estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
 import { Sentence, Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
@@ -21,7 +22,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 type AudioState =
   | { kind: 'idle' }
-  | { kind: 'generating' }
+  | { kind: 'generating'; progress?: AudioGenerationProgress }
   | { kind: 'error'; message: string };
 
 export default function StoryScreen() {
@@ -63,6 +64,7 @@ export default function StoryScreen() {
         story.sentences,
         settings.elevenLabsApiKey,
         settings.elevenLabsVoiceId,
+        (progress) => setAudioState({ kind: 'generating', progress }),
       );
       await setAudio(result);
       setAudioState({ kind: 'idle' });
@@ -220,7 +222,9 @@ export default function StoryScreen() {
       {audioState.kind === 'generating' && (
         <View style={styles.audioBanner}>
           <ActivityIndicator size="small" color={Colors.primary} />
-          <Text style={styles.audioBannerText}>Generating audio…</Text>
+          <Text style={styles.audioBannerText}>
+            {audioProgressLabel(audioState.progress)}
+          </Text>
         </View>
       )}
       {audioState.kind === 'error' && (

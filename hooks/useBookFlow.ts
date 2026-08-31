@@ -3,7 +3,7 @@ import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
-import { generateStoryAudio } from '@/lib/generateAudio';
+import { AudioGenerationProgress, generateStoryAudio } from '@/lib/generateAudio';
 import { generateChapter, generateStoryboard } from '@/lib/generateBook';
 import { Book } from '@/types/book';
 
@@ -16,7 +16,12 @@ export type BookFlowState =
       chapterNumber: number;
       tokenize?: { current: number; total: number };
     }
-  | { kind: 'audio'; bookTitle: string; chapterNumber: number }
+  | {
+      kind: 'audio';
+      bookTitle: string;
+      chapterNumber: number;
+      audio?: AudioGenerationProgress;
+    }
   | { kind: 'success'; title: string; bookId: string; storyId: string }
   | { kind: 'error'; message: string };
 
@@ -127,6 +132,13 @@ export function useBookFlow(): UseBookFlow {
               story.sentences,
               settings.elevenLabsApiKey,
               settings.elevenLabsVoiceId,
+              (progress) =>
+                setFlow({
+                  kind: 'audio',
+                  bookTitle: book.titleTranslation,
+                  chapterNumber: 1,
+                  audio: progress,
+                }),
             );
             await setAudio(audio);
           } catch (audioErr: any) {
@@ -208,6 +220,13 @@ export function useBookFlow(): UseBookFlow {
               story.sentences,
               settings.elevenLabsApiKey,
               settings.elevenLabsVoiceId,
+              (progress) =>
+                setFlow({
+                  kind: 'audio',
+                  bookTitle: book.titleTranslation,
+                  chapterNumber,
+                  audio: progress,
+                }),
             );
             await setAudio(audio);
           } catch (audioErr: any) {

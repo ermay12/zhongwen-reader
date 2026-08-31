@@ -2,7 +2,8 @@ import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useUserStories } from '@/hooks/useUserStories';
-import { generateStoryAudio } from '@/lib/generateAudio';
+import { audioProgressLabel } from '@/lib/audioProgress';
+import { AudioGenerationProgress, generateStoryAudio } from '@/lib/generateAudio';
 import { generateStory, GenerationProgress } from '@/lib/generateStory';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
@@ -10,7 +11,9 @@ import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-nativ
 import ModalCard from './ModalCard';
 import { sharedModalStyles as s } from './sharedModalStyles';
 
-type GenerationPhase = GenerationProgress | { phase: 'audio' };
+type GenerationPhase =
+  | GenerationProgress
+  | { phase: 'audio'; audio?: AudioGenerationProgress };
 
 type CreationState =
   | { kind: 'idle' }
@@ -83,6 +86,11 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
             story.sentences,
             settings.elevenLabsApiKey,
             settings.elevenLabsVoiceId,
+            (progress) =>
+              setCreation({
+                kind: 'generating',
+                progress: { phase: 'audio', audio: progress },
+              }),
           );
           await setAudio(audio);
         } catch (audioErr: any) {
@@ -116,7 +124,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
             {creation.progress.phase === 'story'
               ? 'Writing the story…'
               : creation.progress.phase === 'audio'
-                ? 'Generating audio…'
+                ? audioProgressLabel(creation.progress.audio)
                 : `Tokenizing sentences (${creation.progress.current ?? 0}/${creation.progress.total ?? 0})…`}
           </Text>
         </View>

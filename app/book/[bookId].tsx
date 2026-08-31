@@ -9,7 +9,8 @@ import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
-import { estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
+import { audioProgressLabel } from '@/lib/audioProgress';
+import { AudioGenerationProgress, estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
 import { ChapterSummary } from '@/types/book';
 import { Story } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -85,7 +86,9 @@ export default function BookDetailScreen() {
   const { hasAudio, setAudio } = useStoryAudio();
 
   // Per-chapter audio-only generation state, keyed by storyId.
-  const [audioGenIds, setAudioGenIds] = useState<Set<string>>(new Set());
+  const [audioGen, setAudioGen] = useState<Map<string, AudioGenerationProgress | null>>(
+    new Map(),
+  );
   const [audioError, setAudioError] = useState<string | null>(null);
   // Story currently pending confirmation for after-the-fact audio generation.
   const [confirmStory, setConfirmStory] = useState<Story | null>(null);
@@ -102,39 +105,38 @@ export default function BookDetailScreen() {
   const book = getBookById(bookId);
 
   const requestAudioGeneration = useCallback((story: Story) => {
-    if (audioGenIds.has(story.id)) return;
+    if (audioGen.has(story.id)) return;
     setAudioError(null);
     setConfirmStory(story);
-  }, [audioGenIds]);
+  }, [audioGen]);
 
   const runAudioGeneration = useCallback(
     async (story: Story) => {
-      if (audioGenIds.has(story.id)) return;
-      setAudioGenIds((prev) => {
-        const next = new Set(prev);
-        next.add(story.id);
-        return next;
-      });
+      if (audioGen.has(story.id)) return;
+      const track = (progress: AudioGenerationProgress | null) =>
+        setAudioGen((prev) => new Map(prev).set(story.id, progress));
+      track(null);
       try {
         const result = await generateStoryAudio(
           story.id,
           story.sentences,
           settings.elevenLabsApiKey,
           settings.elevenLabsVoiceId,
+          track,
         );
         await setAudio(result);
       } catch (e: any) {
         setAudioError(e?.message ?? 'Failed to generate audio.');
       } finally {
-        setAudioGenIds((prev) => {
+        setAudioGen((prev) => {
           if (!prev.has(story.id)) return prev;
-          const next = new Set(prev);
+          const next = new Map(prev);
           next.delete(story.id);
           return next;
         });
       }
     },
-    [audioGenIds, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId],
+    [audioGen, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId],
   );
 
   const handleConfirmAudio = useCallback(() => {
@@ -221,7 +223,10 @@ export default function BookDetailScreen() {
           const storyId = book.chapterStoryIds[idx];
           const story = storyId ? getStoryById(storyId) : undefined;
           const audioReady = storyId ? hasAudio(storyId) : false;
-          const audioBusy = storyId ? audioGenIds.has(storyId) : false;
+          const audioBusy = storyId ? audioGen.has(storyId) : false;
+          const audioStatus = audioBusy
+            ? audioProgressLabel((storyId && audioGen.get(storyId)) || undefined)
+            : undefined;
           const isWritingThis = idx === nextUnwrittenIdx && isProgress;
           return (
             <ChapterRow
@@ -237,6 +242,7 @@ export default function BookDetailScreen() {
               writeFlow={isWritingThis ? flow : undefined}
               audioReady={audioReady}
               audioBusy={audioBusy}
+              audioStatus={audioStatus}
               elevenLabsReady={elevenLabsReady}
               onRead={story ? () => router.push(`/story/${story.id}` as any) : undefined}
               onWrite={idx === nextUnwrittenIdx ? handleContinue : undefined}
@@ -290,6 +296,8 @@ interface ChapterRowProps {
   writeFlow?: import('@/hooks/useBookFlow').BookFlowState;
   audioReady: boolean;
   audioBusy: boolean;
+  /** Status line while this chapter's audio is generating. */
+  audioStatus?: string;
   elevenLabsReady: boolean;
   onRead?: () => void;
   onWrite?: () => Promise<void>;
@@ -308,6 +316,7 @@ function ChapterRow({
   writeFlow,
   audioReady,
   audioBusy,
+  audioStatus,
   elevenLabsReady,
   onRead,
   onWrite,
@@ -389,7 +398,7 @@ function ChapterRow({
             <Ionicons name="musical-notes-outline" size={14} color={Colors.primary} />
           )}
           <Text style={styles.audioGenButtonText}>
-            {audioBusy ? 'Generating audio…' : 'Generate audio'}
+            {audioBusy ? (audioStatus ?? 'Generating audio…') : 'Generate audio'}
           </Text>
         </Pressable>
       )}
