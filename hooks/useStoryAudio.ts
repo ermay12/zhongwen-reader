@@ -1,15 +1,19 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync } from 'expo-audio';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { StoryAudio } from '@/types/audio';
-import { deleteAudioFile } from '@/lib/generateAudio';
+import { bundledNarration } from '@/data/narration';
+import { PlayableAudio, StoryAudio } from '@/types/audio';
+import { deleteAudioFile, getAudioFileUri } from '@/lib/generateAudio';
 
 const AUDIO_IDS_KEY = '@zhongguo/storyAudioIds';
 const AUDIO_PREFIX = '@zhongguo/storyAudio/';
 
 interface StoryAudioContextValue {
   hasAudio: (storyId: string) => boolean;
-  getAudio: (storyId: string) => StoryAudio | undefined;
+  /** True only for audio generated on this device, which is what can be cleared. */
+  hasOwnAudio: (storyId: string) => boolean;
+  /** The user's own recording if there is one, else the one shipped with the app. */
+  getAudio: (storyId: string) => PlayableAudio | undefined;
   setAudio: (audio: StoryAudio) => Promise<void>;
   removeAudio: (storyId: string) => Promise<void>;
   isLoaded: boolean;
@@ -87,11 +91,22 @@ export function StoryAudioProvider({ children }: { children: React.ReactNode }) 
     [persistIds],
   );
 
-  const hasAudio = useCallback((id: string) => id in audioMap, [audioMap]);
-  const getAudio = useCallback((id: string) => audioMap[id], [audioMap]);
+  const hasOwnAudio = useCallback((id: string) => id in audioMap, [audioMap]);
+  const hasAudio = useCallback((id: string) => id in audioMap || id in bundledNarration, [audioMap]);
+  const getAudio = useCallback(
+    (id: string): PlayableAudio | undefined => {
+      const own = audioMap[id];
+      if (!own) return bundledNarration[id];
+      // From the id, not the persisted `audioPath`: that absolute path can go
+      // stale if the document directory moves.
+      return { source: getAudioFileUri(id), sentenceTimestamps: own.sentenceTimestamps };
+    },
+    [audioMap],
+  );
 
   const value: StoryAudioContextValue = {
     hasAudio,
+    hasOwnAudio,
     getAudio,
     setAudio,
     removeAudio,

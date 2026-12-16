@@ -9,6 +9,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "narrate": "node ./scripts/narrate-stories.mjs",
     "pack-svgs": "node ./scripts/pack-stroke-svgs.js",
     "prepare": "node ./scripts/pack-stroke-svgs.js"
   },
