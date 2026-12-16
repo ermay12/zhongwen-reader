@@ -19,12 +19,18 @@ import { registerHooks } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { snapToPauses } from './snap-to-pauses.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STORIES = path.join(ROOT, 'data/stories');
 const NARRATION = path.join(ROOT, 'data/narration');
 /** The app's default voice; see DEFAULT_ELEVENLABS_VOICE_ID in useSettings.ts. */
 const VOICE_ID = 'W8lBaQb9YIoddhxfQNLP';
+/**
+ * Rare characters the voice reads wrongly, and a common one with the same sound
+ * and tone to send instead. One for one, so the timings still line up.
+ */
+const SAY_AS = { 竽: '鱼', 湣: '敏' };
 
 // Let Node load the app's TypeScript: `@/` paths, no extensions, no Expo.
 registerHooks({
@@ -50,6 +56,13 @@ registerHooks({
     return { format: 'module', source: outputText, shortCircuit: true };
   },
 });
+
+function spokenSentences(story) {
+  return story.sentences.map((s) => ({
+    ...s,
+    chineseText: [...s.chineseText].map((ch) => SAY_AS[ch] ?? ch).join(''),
+  }));
+}
 
 /** Changes whenever the sentences do, which is what makes narration stale. */
 function textHash(story) {
@@ -114,18 +127,20 @@ if (!apiKey) {
 let failed = 0;
 for (const story of todo) {
   try {
-    const audio = await generateStoryAudio(story.id, story.sentences, apiKey, VOICE_ID);
+    const audio = await generateStoryAudio(story.id, spokenSentences(story), apiKey, VOICE_ID);
     const mp3 = fileURLToPath(audio.audioPath);
+    const recording = path.join(NARRATION, `${story.id}.m4a`);
     execFileSync('ffmpeg', [
       '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-c:a', 'aac', '-b:a', '64k',
-      '-movflags', '+faststart', path.join(NARRATION, `${story.id}.m4a`),
+      '-movflags', '+faststart', recording,
     ]);
     fs.rmSync(mp3);
+    const { timestamps } = snapToPauses(recording, audio.sentenceTimestamps);
     const round = (seconds) => Math.round(seconds * 1000) / 1000;
     const record = {
       textHash: textHash(story),
       voiceId: VOICE_ID,
-      sentenceTimestamps: audio.sentenceTimestamps.map((t) => ({
+      sentenceTimestamps: timestamps.map((t) => ({
         startSeconds: round(t.startSeconds),
         endSeconds: round(t.endSeconds),
       })),
