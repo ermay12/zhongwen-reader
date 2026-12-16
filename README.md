@@ -1,4 +1,4 @@
-# 中国 Reader 📖
+# Zhongwen reader 📖
 
 **Read your way into Chinese.** A mobile app that turns AI-generated stories into a tap-to-learn reading experience — with pinyin training wheels that come off as you go, stroke-order writing practice, and a spaced-repetition system that quietly tracks every character you've ever met.
 
@@ -96,7 +96,7 @@ The dev commands above all expect a Metro bundler running on your laptop. To run
 npx expo run:ios --configuration Release
 
 # Or open Xcode and Archive
-open ios/ZhongguoReader.xcworkspace
+open ios/*.xcworkspace
 # Product → Scheme → Edit Scheme → Run → Build Configuration: Release
 # Product → Archive  (for an .ipa)
 ```

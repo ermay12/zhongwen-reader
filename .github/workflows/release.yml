@@ -83,7 +83,7 @@ jobs:
             echo "::error::The APK is signed with a different key, so it cannot update installed copies without erasing their data."
             exit 1
           fi
-          mv "$apk" "ZhongguoReader-$VERSION.apk"
+          mv "$apk" "ZhongwenReader-$VERSION.apk"
 
       - name: Publish the release
         if: github.ref == 'refs/heads/main'
@@ -97,5 +97,5 @@ jobs:
             echo "### Changes"
             git log --no-merges --format='- %s' ${previous:+"$previous"..}HEAD | head -20
           } > notes.md
-          gh release create "v$VERSION" "ZhongguoReader-$VERSION.apk" \
-            --target "$GITHUB_SHA" --title "ZhongguoReader $VERSION" --notes-file notes.md
+          gh release create "v$VERSION" "ZhongwenReader-$VERSION.apk" \
+            --target "$GITHUB_SHA" --title "Zhongwen reader $VERSION" --notes-file notes.md

@@ -1,6 +1,6 @@
 # Story Generation Guide
 
-This directory contains story JSON files for the ZhongguoReader app — a Chinese language learning app where users read stories sentence-by-sentence in pinyin.
+This directory contains story JSON files for the Zhongwen reader app — a Chinese language learning app where users read stories sentence-by-sentence in pinyin.
 
 ## Adding a New Story
 

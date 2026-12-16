@@ -1,6 +1,12 @@
-# ZhongguoReader
+# Zhongwen reader
 
 A Chinese language learning app built with Expo/React Native. Users learn by reading short stories sentence-by-sentence in pinyin, tapping words to learn them, and using text-to-speech for pronunciation.
+
+The app was called ZhongguoReader before, and its identifiers still are: the
+Android package `com.anonymous.ZhongguoReader`, the iOS bundle id, the URL
+scheme, the Expo slug and the `@zhongguo/…` storage keys. **Never rename the
+package or the storage keys**: the update would install as a separate, empty app
+or stop finding the user's saved stories and progress.
 
 ## Architecture
 

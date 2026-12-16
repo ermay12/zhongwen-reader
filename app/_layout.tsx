@@ -31,7 +31,7 @@ export default function RootLayout() {
             <Stack.Screen
               name="(tabs)"
               options={{
-                title: "ZhongguoReader",
+                title: "Zhongwen reader",
                 headerRight: () => (
                   <Pressable onPress={() => router.push('/settings' as any)}>
                     <Ionicons name="settings-outline" size={22} color={Colors.textLight} />
