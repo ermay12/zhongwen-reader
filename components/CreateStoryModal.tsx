@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useUserStories } from '@/hooks/useUserStories';
@@ -9,7 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 import ModalCard from './ModalCard';
-import { sharedModalStyles as s } from './sharedModalStyles';
+import { useSharedModalStyles } from './sharedModalStyles';
 
 type GenerationPhase =
   | GenerationProgress
@@ -31,6 +31,8 @@ interface CreateStoryModalProps {
  * the two-phase generation in lib/generateStory and persists via useUserStories.
  */
 export default function CreateStoryModal({ visible, onClose }: CreateStoryModalProps) {
+  const colors = useColors();
+  const s = useSharedModalStyles();
   const { settings, llm } = useSettings();
   const { addUserStory } = useUserStories();
   const { setAudio } = useStoryAudio();
@@ -119,7 +121,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
     >
       {creation.kind === 'generating' ? (
         <View style={s.centerBlock}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={colors.tint} />
           <Text style={s.statusText}>
             {creation.progress.phase === 'story'
               ? 'Writing the story…'
@@ -130,7 +132,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
         </View>
       ) : creation.kind === 'success' ? (
         <View style={s.centerBlock}>
-          <Ionicons name="checkmark-circle" size={48} color={Colors.primary} />
+          <Ionicons name="checkmark-circle" size={48} color={colors.tint} />
           <Text style={s.statusText}>{`Created "${creation.title}".`}</Text>
           <Pressable
             onPress={handleClose}
@@ -146,7 +148,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
             value={description}
             onChangeText={setDescription}
             placeholder="Describe the story you want. E.g. A short fable about a rabbit and a turtle racing."
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             multiline
             editable={!isBusy}
             textAlignVertical="top"

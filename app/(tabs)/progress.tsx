@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { DailyProgress, useWordStore } from '@/hooks/useWordStore';
 import { Ionicons } from '@expo/vector-icons';
@@ -69,6 +69,7 @@ interface RangePickerProps {
 }
 
 function RangePicker({ value, onChange }: RangePickerProps) {
+  const styles = useStyles();
   return (
     <View style={styles.rangeRow}>
       {RANGE_OPTIONS.map((option) => {
@@ -102,6 +103,8 @@ interface BarChartProps {
 }
 
 function BarChart({ progress, dayCount, emptyLabel, barColor, barColorActive }: BarChartProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const days = getLastNDays(dayCount);
   const dense = days.length > DENSE_CHART_THRESHOLD;
   const values = days.map((d) => progress[d] ?? 0);
@@ -127,7 +130,7 @@ function BarChart({ progress, dayCount, emptyLabel, barColor, barColorActive }: 
     <View style={styles.chartCard}>
       {isEmpty ? (
         <View style={styles.emptyChart}>
-          <Ionicons name="bar-chart-outline" size={48} color={Colors.border} />
+          <Ionicons name="bar-chart-outline" size={48} color={colors.border} />
           <Text style={styles.emptyText}>{emptyLabel}</Text>
         </View>
       ) : (
@@ -174,6 +177,8 @@ function BarChart({ progress, dayCount, emptyLabel, barColor, barColorActive }: 
 }
 
 export default function ProgressScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const {
     learnedCount,
     seenCount,
@@ -193,7 +198,7 @@ export default function ProgressScreen() {
   if (!wordsLoaded || !srsLoaded) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -207,12 +212,12 @@ export default function ProgressScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Ionicons name="library" size={24} color={Colors.primary} />
+            <Ionicons name="library" size={24} color={colors.tint} />
             <Text style={styles.statNumber}>{seenCount}</Text>
             <Text style={styles.statLabel}>Words seen</Text>
           </View>
           <View style={styles.statCard}>
-            <Ionicons name="checkmark-circle" size={24} color="#F5C842" />
+            <Ionicons name="checkmark-circle" size={24} color={colors.wordSeen} />
             <Text style={styles.statNumber}>{learnedCount}</Text>
             <Text style={styles.statLabel}>Words learned</Text>
           </View>
@@ -220,12 +225,12 @@ export default function ProgressScreen() {
 
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
-            <Ionicons name="eye" size={24} color={Colors.primary} />
+            <Ionicons name="eye" size={24} color={colors.tint} />
             <Text style={styles.statNumber}>{readingLevel2PlusCount}</Text>
             <Text style={styles.statLabel}>Reading L2+</Text>
           </View>
           <View style={styles.statCard}>
-            <Ionicons name="brush" size={24} color={Colors.primary} />
+            <Ionicons name="brush" size={24} color={colors.tint} />
             <Text style={styles.statNumber}>{writingLevel2PlusCount}</Text>
             <Text style={styles.statLabel}>Writing L2+</Text>
           </View>
@@ -243,8 +248,8 @@ export default function ProgressScreen() {
           progress={dailyProgress}
           dayCount={wordsChartDays}
           emptyLabel="Learn some words to see your progress!"
-          barColor={Colors.primaryLight}
-          barColorActive={Colors.primary}
+          barColor={colors.primaryLight}
+          barColorActive={colors.tint}
         />
 
         <Text style={styles.sectionHeader}>
@@ -254,8 +259,8 @@ export default function ProgressScreen() {
           progress={dailyReading}
           dayCount={readingChartDays}
           emptyLabel="Practice reading hanzi to see your progress!"
-          barColor={Colors.primaryLight}
-          barColorActive={Colors.primary}
+          barColor={colors.primaryLight}
+          barColorActive={colors.tint}
         />
 
         <Text style={styles.sectionHeader}>
@@ -265,22 +270,22 @@ export default function ProgressScreen() {
           progress={dailyWriting}
           dayCount={writingChartDays}
           emptyLabel="Practice writing hanzi to see your progress!"
-          barColor={Colors.primaryLight}
-          barColorActive={Colors.primary}
+          barColor={colors.primaryLight}
+          barColorActive={colors.tint}
         />
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   loading: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -295,10 +300,10 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     padding: 14,
     alignItems: 'center',
     gap: 4,
@@ -306,27 +311,27 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 24,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   statLabel: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   sectionHeader: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     paddingTop: 24,
     paddingBottom: 8,
   },
   chartCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     padding: 16,
     flexDirection: 'row',
   },
@@ -339,7 +344,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   yAxis: {
@@ -351,7 +356,7 @@ const styles = StyleSheet.create({
   },
   yLabel: {
     fontSize: 11,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   chartArea: {
     flex: 1,
@@ -370,7 +375,7 @@ const styles = StyleSheet.create({
   },
   rangeLabel: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   rangeRow: {
@@ -382,21 +387,21 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.surface,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: 'center',
   },
   rangeButtonActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   rangeButtonText: {
     fontSize: 13,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   rangeButtonTextActive: {
-    color: Colors.textLight,
+    color: colors.textLight,
   },
   pressed: {
     opacity: 0.6,
@@ -433,6 +438,6 @@ const styles = StyleSheet.create({
     marginLeft: -25,
     textAlign: 'center',
     fontSize: 10,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

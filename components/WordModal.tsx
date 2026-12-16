@@ -1,5 +1,5 @@
 import TtsButton from '@/components/TtsButton';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { DictionaryEntry, useDictionary } from '@/hooks/useDictionary';
 import { useSettings } from '@/hooks/useSettings';
 import { useUserStories } from '@/hooks/useUserStories';
@@ -30,6 +30,8 @@ export const STATUS_LABEL: Record<WordStatus, string> = {
 };
 
 export default function WordModal({ word, onClose, onOpenCharacterLevels }: WordModalProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { markSeen, markLearned, unmarkLearned, getWordStatus } = useWordStore();
   const { lookupWords } = useDictionary();
   const { settings } = useSettings();
@@ -108,7 +110,7 @@ export default function WordModal({ word, onClose, onOpenCharacterLevels }: Word
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <View style={styles.card}>
           <Pressable style={styles.closeButton} onPress={onClose}>
-            <Ionicons name="close" size={24} color={Colors.textSecondary} />
+            <Ionicons name="close" size={24} color={colors.textSecondary} />
           </Pressable>
 
           {word && (
@@ -157,7 +159,7 @@ export default function WordModal({ word, onClose, onOpenCharacterLevels }: Word
                 <Ionicons
                   name={showSentences ? 'chevron-up' : 'chevron-down'}
                   size={16}
-                  color={Colors.primary}
+                  color={colors.tint}
                 />
                 <Text style={styles.sentencesToggleText}>
                   {showSentences
@@ -222,7 +224,7 @@ export default function WordModal({ word, onClose, onOpenCharacterLevels }: Word
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -230,7 +232,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     width: '85%',
@@ -260,15 +262,15 @@ const styles = StyleSheet.create({
   chinese: {
     fontSize: 36,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   pinyin: {
     fontSize: 20,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   english: {
     fontSize: 18,
-    color: Colors.text,
+    color: colors.text,
     textAlign: 'center',
   },
   actionRow: {
@@ -286,21 +288,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   actionButtonPrimary: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
   },
   actionButtonSecondary: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   actionButtonPrimaryText: {
-    color: Colors.textLight,
+    color: colors.textLight,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
   },
   actionButtonSecondaryText: {
-    color: Colors.text,
+    color: colors.text,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
@@ -317,7 +319,7 @@ const styles = StyleSheet.create({
   },
   sentencesToggleText: {
     fontSize: 14,
-    color: Colors.primary,
+    color: colors.tint,
     fontWeight: '500',
   },
   sentencesList: {
@@ -326,7 +328,7 @@ const styles = StyleSheet.create({
   },
   noSentences: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingVertical: 8,
   },
@@ -336,7 +338,7 @@ const styles = StyleSheet.create({
   },
   sentenceDivider: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: Colors.border,
+    borderBottomColor: colors.border,
   },
   sentencePinyinRow: {
     flexDirection: 'row',
@@ -347,32 +349,33 @@ const styles = StyleSheet.create({
   sentencePinyin: {
     flex: 1,
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
     lineHeight: 20,
   },
   highlightedPinyin: {
     fontWeight: '700',
-    backgroundColor: Colors.wordSeen,
+    color: colors.wordSeenText,
+    backgroundColor: colors.wordSeen,
     borderRadius: 3,
   },
   wordInSentenceEnglish: {
     fontSize: 13,
-    color: Colors.text,
+    color: colors.text,
     marginBottom: 2,
   },
   wordInSentenceLabel: {
     fontWeight: '700',
-    color: Colors.primary,
+    color: colors.tint,
   },
   sentenceTranslation: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
     marginBottom: 2,
   },
   storyTitleLabel: {
     fontSize: 11,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     opacity: 0.7,
   },
-});
+}));

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, StyleSheet } from 'react-native';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { useWordStore } from '@/hooks/useWordStore';
@@ -14,6 +14,8 @@ interface WordTokenProps {
 }
 
 export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { settings } = useSettings();
   const { getWordStatus } = useWordStore();
   const { readingLevelFor } = useSpacedRepetition();
@@ -34,24 +36,24 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
     : showHanziOnly
       ? allCharsMastered
         ? {}
-        : { backgroundColor: Colors.wordSeen, borderRadius: 6 }
+        : { backgroundColor: colors.wordSeen, borderRadius: 6 }
       : status === 'new'
-        ? { backgroundColor: Colors.wordNew, borderRadius: 6 }
+        ? { backgroundColor: colors.wordNew, borderRadius: 6 }
         : status === 'seen'
-          ? { backgroundColor: Colors.wordSeen, borderRadius: 6 }
+          ? { backgroundColor: colors.wordSeen, borderRadius: 6 }
           : {};
 
   const textColor = isPunctuation
-    ? Colors.text
+    ? colors.text
     : showHanziOnly
       ? allCharsMastered
-        ? Colors.text
-        : Colors.wordSeenText
+        ? colors.text
+        : colors.wordSeenText
       : status === 'new'
-        ? Colors.wordNewText
+        ? colors.wordNewText
         : status === 'seen'
-          ? (isFamiliar ? Colors.wordFamiliarText : Colors.wordSeenText)
-          : Colors.text;
+          ? (isFamiliar ? colors.wordFamiliarText : colors.wordSeenText)
+          : colors.text;
 
   const handlePress = () => {
     if (!isPunctuation) {
@@ -73,7 +75,7 @@ export default function WordToken({ word, onPress, isFamiliar }: WordTokenProps)
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   token: {
     paddingVertical: 2,
     paddingHorizontal: 1,
@@ -82,4 +84,4 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 18,
   },
-});
+}));

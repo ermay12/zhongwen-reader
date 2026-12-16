@@ -1,6 +1,6 @@
 import StrokeOrderSvg from '@/components/StrokeOrderSvg';
 import TtsButton from '@/components/TtsButton';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { pinyinMatches } from '@/lib/spacedRepetition';
@@ -46,13 +46,15 @@ interface LevelPickerProps {
 }
 
 function LevelPicker({ onPick, onStopStudying }: LevelPickerProps) {
+  const colors = useColors();
+  const styles = useStyles();
   return (
     <View style={styles.levelPicker}>
       <Text style={styles.levelPickerHeader}>How well do you know it?</Text>
       <View style={styles.levelButtonsRow}>
         {([1, 2, 3] as SrsLevel[]).map((level) => {
           const color =
-            level === 1 ? Colors.wordWritingText : level === 2 ? '#F5C842' : Colors.primary;
+            level === 1 ? colors.wordWritingText : level === 2 ? colors.wordSeen : colors.tint;
           return (
             <Pressable
               key={level}
@@ -73,7 +75,7 @@ function LevelPicker({ onPick, onStopStudying }: LevelPickerProps) {
         onPress={onStopStudying}
         style={({ pressed }) => [styles.stopStudyingButton, pressed && styles.pressed]}
       >
-        <Ionicons name="close-circle-outline" size={16} color={Colors.textSecondary} />
+        <Ionicons name="close-circle-outline" size={16} color={colors.textSecondary} />
         <Text style={styles.stopStudyingText}>Stop studying this character</Text>
       </Pressable>
     </View>
@@ -81,6 +83,8 @@ function LevelPicker({ onPick, onStopStudying }: LevelPickerProps) {
 }
 
 export default function PracticeScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const params = useLocalSearchParams<{ mode?: string }>();
   const mode: SrsMode = params.mode === 'writing' ? 'writing' : 'reading';
   const navigation = useNavigation();
@@ -188,7 +192,7 @@ export default function PracticeScreen() {
   if (!isLoaded) {
     return (
       <SafeAreaView style={styles.loading} edges={['bottom']}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </SafeAreaView>
     );
   }
@@ -197,7 +201,7 @@ export default function PracticeScreen() {
     return (
       <SafeAreaView style={styles.container} edges={['bottom']}>
         <View style={styles.emptyState}>
-          <Ionicons name="checkmark-done-outline" size={48} color={Colors.border} />
+          <Ionicons name="checkmark-done-outline" size={48} color={colors.border} />
           <Text style={styles.emptyTitle}>Nothing to practice yet</Text>
           <Text style={styles.emptyBody}>
             Mark some words as “learned” in stories first — characters from those words become available here.
@@ -216,7 +220,7 @@ export default function PracticeScreen() {
   if (!current) {
     return (
       <SafeAreaView style={styles.loading} edges={['bottom']}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </SafeAreaView>
     );
   }
@@ -246,7 +250,7 @@ export default function PracticeScreen() {
                 value={input}
                 onChangeText={setInput}
                 placeholder="Type the pinyin (e.g. ni3 or nǐ)"
-                placeholderTextColor={Colors.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 style={styles.pinyinInput}
                 autoCorrect={false}
                 autoCapitalize="none"
@@ -282,7 +286,7 @@ export default function PracticeScreen() {
               <Text
                 style={[
                   styles.answerVerdict,
-                  { color: readingCorrect ? Colors.wordFamiliarText : Colors.wordWritingText },
+                  { color: readingCorrect ? colors.success : colors.wordWritingText },
                 ]}
               >
                 {input.trim()
@@ -340,7 +344,7 @@ export default function PracticeScreen() {
                     onPress={handleWritingReveal}
                     style={({ pressed }) => [styles.revealButton, pressed && styles.pressed]}
                   >
-                    <Ionicons name="eye-outline" size={18} color={Colors.primary} />
+                    <Ionicons name="eye-outline" size={18} color={colors.tint} />
                     <Text style={styles.revealButtonText}>Reveal stroke order</Text>
                   </Pressable>
                 )}
@@ -351,7 +355,7 @@ export default function PracticeScreen() {
                 value={input}
                 onChangeText={setInput}
                 placeholder="Write the character"
-                placeholderTextColor={Colors.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 style={[styles.charInput, writingMatch && styles.charInputMatch]}
                 autoCorrect={false}
                 autoCapitalize="none"
@@ -393,19 +397,19 @@ export default function PracticeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const useStyles = makeStyles((colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   loading: {
-    flex: 1, backgroundColor: Colors.background,
+    flex: 1, backgroundColor: colors.background,
     justifyContent: 'center', alignItems: 'center',
   },
   emptyState: {
     flex: 1, alignItems: 'center', justifyContent: 'center',
     padding: 32, gap: 12,
   },
-  emptyTitle: { fontSize: 20, fontWeight: '600', color: Colors.text, textAlign: 'center' },
+  emptyTitle: { fontSize: 20, fontWeight: '600', color: colors.text, textAlign: 'center' },
   emptyBody: {
-    fontSize: 14, color: Colors.textSecondary, textAlign: 'center', lineHeight: 20,
+    fontSize: 14, color: colors.textSecondary, textAlign: 'center', lineHeight: 20,
     marginBottom: 12,
   },
   headerBar: {
@@ -415,89 +419,89 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     gap: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: Colors.border,
+    borderBottomColor: colors.border,
   },
-  headerCount: { flex: 1, fontSize: 13, color: Colors.textSecondary, fontWeight: '500' },
+  headerCount: { flex: 1, fontSize: 13, color: colors.textSecondary, fontWeight: '500' },
   newBadge: {
-    backgroundColor: Colors.primary, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10,
+    backgroundColor: colors.primary, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10,
   },
-  newBadgeText: { color: Colors.textLight, fontSize: 11, fontWeight: '700' },
+  newBadgeText: { color: colors.textLight, fontSize: 11, fontWeight: '700' },
   body: {
     flex: 1, padding: 24,
     alignItems: 'center', gap: 14,
   },
   bigChinese: {
-    fontSize: 96, fontWeight: '700', color: Colors.text, lineHeight: 110,
+    fontSize: 96, fontWeight: '700', color: colors.text, lineHeight: 110,
   },
   bigPinyin: {
-    fontSize: 36, fontWeight: '700', color: Colors.text,
+    fontSize: 36, fontWeight: '700', color: colors.text,
   },
   englishCue: {
-    fontSize: 17, color: Colors.textSecondary, textAlign: 'center',
+    fontSize: 17, color: colors.textSecondary, textAlign: 'center',
   },
   pinyinInput: {
     width: '100%',
-    borderWidth: 1, borderColor: Colors.border, borderRadius: 8,
+    borderWidth: 1, borderColor: colors.border, borderRadius: 8,
     paddingHorizontal: 14, paddingVertical: 12,
-    fontSize: 20, color: Colors.text, textAlign: 'center',
-    backgroundColor: Colors.surface,
+    fontSize: 20, color: colors.text, textAlign: 'center',
+    backgroundColor: colors.surface,
     marginTop: 8,
   },
   charInput: {
     width: '100%',
-    borderWidth: 1, borderColor: Colors.border, borderRadius: 8,
+    borderWidth: 1, borderColor: colors.border, borderRadius: 8,
     paddingHorizontal: 12, paddingVertical: 10,
-    fontSize: 26, color: Colors.text, textAlign: 'center',
-    backgroundColor: Colors.surface,
+    fontSize: 26, color: colors.text, textAlign: 'center',
+    backgroundColor: colors.surface,
   },
   charInputMatch: {
-    borderColor: Colors.wordFamiliarText,
-    backgroundColor: '#E8F5E9',
+    borderColor: colors.success,
+    backgroundColor: colors.successBg,
   },
   row: { flexDirection: 'row', gap: 10 },
   primaryButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8,
     minWidth: 140, alignItems: 'center',
   },
   primaryButtonDisabled: { opacity: 0.5 },
-  primaryButtonText: { color: Colors.textLight, fontSize: 15, fontWeight: '600' },
+  primaryButtonText: { color: colors.textLight, fontSize: 15, fontWeight: '600' },
   secondaryButton: {
-    backgroundColor: Colors.translationBg,
-    borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: colors.translationBg,
+    borderWidth: 1, borderColor: colors.border,
     paddingVertical: 12, paddingHorizontal: 18, borderRadius: 8,
     alignItems: 'center',
   },
-  secondaryButtonText: { color: Colors.text, fontSize: 15, fontWeight: '600' },
+  secondaryButtonText: { color: colors.text, fontSize: 15, fontWeight: '600' },
   answerBlock: { width: '100%', alignItems: 'center', gap: 10 },
   answerVerdict: { fontSize: 18, fontWeight: '700' },
-  answerPinyin: { fontSize: 30, fontWeight: '600', color: Colors.text },
-  answerEnglish: { fontSize: 16, color: Colors.textSecondary, textAlign: 'center' },
+  answerPinyin: { fontSize: 30, fontWeight: '600', color: colors.text },
+  answerEnglish: { fontSize: 16, color: colors.textSecondary, textAlign: 'center' },
   gifContainer: { alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   revealButton: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8,
-    borderWidth: 1, borderColor: Colors.border,
-    backgroundColor: Colors.translationBg,
+    borderWidth: 1, borderColor: colors.border,
+    backgroundColor: colors.translationBg,
   },
-  revealButtonText: { color: Colors.primary, fontSize: 14, fontWeight: '600' },
+  revealButtonText: { color: colors.tint, fontSize: 14, fontWeight: '600' },
   levelPicker: { width: '100%', gap: 8, marginTop: 12 },
   levelPickerHeader: {
-    fontSize: 14, fontWeight: '600', color: Colors.textSecondary, textAlign: 'center',
+    fontSize: 14, fontWeight: '600', color: colors.textSecondary, textAlign: 'center',
   },
   levelButtonsRow: { flexDirection: 'row', gap: 8 },
   levelButton: {
     flex: 1, alignItems: 'center', gap: 4,
     paddingVertical: 12, paddingHorizontal: 6,
     borderRadius: 8, borderWidth: 2,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
   },
   levelButtonNumber: { fontSize: 14, fontWeight: '700' },
-  levelButtonLabel: { fontSize: 11, color: Colors.textSecondary, textAlign: 'center' },
+  levelButtonLabel: { fontSize: 11, color: colors.textSecondary, textAlign: 'center' },
   stopStudyingButton: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 6, paddingVertical: 10, marginTop: 2,
   },
-  stopStudyingText: { fontSize: 13, color: Colors.textSecondary, fontWeight: '500' },
+  stopStudyingText: { fontSize: 13, color: colors.textSecondary, fontWeight: '500' },
   pressed: { opacity: 0.6 },
-});
+}));

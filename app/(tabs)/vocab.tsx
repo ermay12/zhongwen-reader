@@ -1,6 +1,6 @@
 import CharacterLevelModal from '@/components/CharacterLevelModal';
 import WordModal, { STATUS_LABEL } from '@/components/WordModal';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
@@ -47,6 +47,8 @@ function stripAccents(str: string): string {
 }
 
 export default function VocabScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const { seenWordsSet, learnedWordsSet, getWordStatus, isLoaded: wordsLoaded } = useWordStore();
   const { isLoaded: progressLoaded } = useStoryProgress();
   const { lookupWords } = useDictionary();
@@ -192,7 +194,7 @@ export default function VocabScreen() {
   if (!wordsLoaded || !progressLoaded || !userStoriesLoaded || !initialLoadDone) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -260,11 +262,11 @@ export default function VocabScreen() {
             </ScrollView>
             {vocab.length > 0 && (
               <View style={styles.searchContainer}>
-                <Ionicons name="search" size={18} color={Colors.textSecondary} style={styles.searchIcon} />
+                <Ionicons name="search" size={18} color={colors.textSecondary} style={styles.searchIcon} />
                 <TextInput
                   style={styles.searchInput}
                   placeholder="Search pinyin, english, or chinese..."
-                  placeholderTextColor={Colors.textSecondary}
+                  placeholderTextColor={colors.textSecondary}
                   value={searchQuery}
                   onChangeText={setSearchQuery}
                   autoCorrect={false}
@@ -281,7 +283,7 @@ export default function VocabScreen() {
             <Ionicons
               name="school-outline"
               size={48}
-              color={Colors.border}
+              color={colors.border}
             />
             <Text style={styles.emptyText}>{EMPTY_TEXT[filterMode]}</Text>
           </View>
@@ -303,14 +305,14 @@ export default function VocabScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   loading: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -321,7 +323,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 22,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
     marginBottom: 12,
   },
   filterRow: {
@@ -333,30 +335,30 @@ const styles = StyleSheet.create({
   filterTab: {
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   filterTabActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   filterTabText: {
     fontSize: 13,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   filterTabTextActive: {
-    color: Colors.textLight,
+    color: colors.textLight,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     paddingHorizontal: 10,
     marginBottom: 14,
   },
@@ -366,7 +368,7 @@ const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     fontSize: 15,
-    color: Colors.text,
+    color: colors.text,
     paddingVertical: 10,
   },
   emptyContainer: {
@@ -377,7 +379,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
@@ -385,20 +387,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     marginBottom: 10,
     padding: 14,
   },
   cardPressed: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   chinese: {
     fontSize: 28,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
   },
   pinyinEnglishColumn: {
     flex: 1,
@@ -407,23 +409,23 @@ const styles = StyleSheet.create({
   pinyin: {
     fontSize: 16,
     fontWeight: '500',
-    color: Colors.text,
+    color: colors.text,
   },
   english: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   frequencyText: {
     fontSize: 14,
     fontWeight: '500',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   trailingColumn: {
     alignItems: 'flex-end',
     gap: 4,
   },
   statusBadge: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -431,9 +433,9 @@ const styles = StyleSheet.create({
   statusBadgeText: {
     fontSize: 11,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   pressed: {
     opacity: 0.6,
   },
-});
+}));

@@ -4,10 +4,11 @@ import ReadingOptionsModal from '@/components/ReadingOptionsModal';
 import SentencePage from '@/components/SentencePage';
 import SentenceSlider from '@/components/SentenceSlider';
 import WordModal from '@/components/WordModal';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useSentencePlayback } from '@/hooks/useSentencePlayback';
 import { useSettings } from '@/hooks/useSettings';
+import { bundledNarration } from '@/data/narration';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
@@ -26,6 +27,8 @@ type AudioState =
   | { kind: 'error'; message: string };
 
 export default function StoryScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const { storyId } = useLocalSearchParams<{ storyId: string }>();
   const { getStoryById, isLoaded: userStoriesLoaded } = useUserStories();
   const story = getStoryById(storyId);
@@ -34,7 +37,7 @@ export default function StoryScreen() {
   const { indexSentence } = useDictionary();
   const { width } = useWindowDimensions();
   const { settings, llm } = useSettings();
-  const { hasAudio, setAudio, removeAudio } = useStoryAudio();
+  const { hasAudio, hasOwnAudio, setAudio, removeAudio } = useStoryAudio();
 
   const sentences = useMemo(() => story?.sentences ?? [], [story]);
   const playback = useSentencePlayback(storyId, sentences);
@@ -117,14 +120,14 @@ export default function StoryScreen() {
           accessibilityLabel="Reading options"
         >
           {audioState.kind === 'generating' ? (
-            <ActivityIndicator size="small" color={Colors.textLight} />
+            <ActivityIndicator size="small" color={colors.textLight} />
           ) : (
-            <Ionicons name="options-outline" size={22} color={Colors.textLight} />
+            <Ionicons name="options-outline" size={22} color={colors.textLight} />
           )}
         </Pressable>
       ),
     });
-  }, [story, navigation, audioState.kind, handleOpenOptions]);
+  }, [story, navigation, audioState.kind, handleOpenOptions, colors, styles]);
 
   // Scroll to saved progress once loaded
   useEffect(() => {
@@ -195,7 +198,7 @@ export default function StoryScreen() {
   if (!isLoaded || !userStoriesLoaded) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -221,7 +224,7 @@ export default function StoryScreen() {
 
       {audioState.kind === 'generating' && (
         <View style={styles.audioBanner}>
-          <ActivityIndicator size="small" color={Colors.primary} />
+          <ActivityIndicator size="small" color={colors.tint} />
           <Text style={styles.audioBannerText}>
             {audioProgressLabel(audioState.progress)}
           </Text>
@@ -232,9 +235,9 @@ export default function StoryScreen() {
           onPress={() => setAudioState({ kind: 'idle' })}
           style={styles.audioErrorBanner}
         >
-          <Ionicons name="warning-outline" size={16} color={Colors.wordWritingText} />
+          <Ionicons name="warning-outline" size={16} color={colors.wordWritingText} />
           <Text style={styles.audioErrorText}>{audioState.message}</Text>
-          <Ionicons name="close" size={16} color={Colors.wordWritingText} />
+          <Ionicons name="close" size={16} color={colors.wordWritingText} />
         </Pressable>
       )}
 
@@ -282,7 +285,12 @@ export default function StoryScreen() {
         onClose={() => setOptionsVisible(false)}
         onGenerateAudio={handleGenerateAudioFromOptions}
         audioPresent={audioPresent}
-        onClearAudio={handleClearAudio}
+        onClearAudio={storyId && hasOwnAudio(storyId) ? handleClearAudio : undefined}
+        clearAudioLabel={
+          storyId && storyId in bundledNarration
+            ? 'Clear my audio (use the built-in one)'
+            : undefined
+        }
       />
       <ConfirmAudioModal
         visible={confirmVisible}
@@ -300,20 +308,20 @@ export default function StoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   centered: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
   errorText: {
     fontSize: 18,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   headerButton: {
     width: 40,
@@ -332,10 +340,10 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   audioBannerText: {
-    color: Colors.text,
+    color: colors.text,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -345,14 +353,14 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: '#FDECEA',
+    backgroundColor: colors.errorBg,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.wordWritingText,
+    borderBottomColor: colors.wordWritingText,
   },
   audioErrorText: {
     flex: 1,
-    color: Colors.wordWritingText,
+    color: colors.wordWritingText,
     fontSize: 13,
     fontWeight: '600',
   },
-});
+}));

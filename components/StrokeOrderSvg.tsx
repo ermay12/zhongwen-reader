@@ -1,5 +1,5 @@
 import { PACK_STARTS, strokeOrderPacks } from '@/assets/svgs-still';
-import { Colors } from '@/constants/theme';
+import { useColors } from '@/hooks/useTheme';
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useEffect, useState } from 'react';
@@ -179,6 +179,7 @@ function inlineSvgStyles(xml: string): string {
 }
 
 export default function StrokeOrderSvg({ codepoint, size }: { codepoint: number; size: number }) {
+  const colors = useColors();
   const [xml, setXml] = useState<string | null>(() => svgCache.get(codepoint) ?? null);
 
   useEffect(() => {
@@ -201,11 +202,15 @@ export default function StrokeOrderSvg({ codepoint, size }: { codepoint: number;
   if (!xml) {
     return (
       <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: size * 0.5, color: Colors.text }}>
+        <Text style={{ fontSize: size * 0.5, color: colors.text }}>
           {String.fromCodePoint(codepoint)}
         </Text>
       </View>
     );
   }
-  return <SvgXml xml={xml} width={size} height={size} />;
+  return (
+    <View style={{ backgroundColor: colors.strokePanel, borderRadius: 12 }}>
+      <SvgXml xml={xml} width={size} height={size} />
+    </View>
+  );
 }

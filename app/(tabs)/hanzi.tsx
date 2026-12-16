@@ -1,5 +1,5 @@
 import CharacterLevelModal from '@/components/CharacterLevelModal';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { characterCounts } from '@/lib/spacedRepetition';
 import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
@@ -16,6 +16,7 @@ function levelFraction(level: SrsLevel | undefined): number {
 }
 
 function ProgressBar({ label, level }: { label: string; level: SrsLevel | undefined }) {
+  const styles = useStyles();
   return (
     <View style={styles.charBarRow}>
       <Text style={styles.charBarLabel}>{label}</Text>
@@ -41,6 +42,7 @@ function CharacterCard({
   writingLevel,
   onPress,
 }: CharacterCardProps) {
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -67,26 +69,28 @@ interface ModeCardProps {
 }
 
 function ModeCard({ mode, title, description, icon, l1, l2, l3, canPractice }: ModeCardProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const total = l1 + l2 + l3;
   return (
     <View style={styles.modeCard}>
       <View style={styles.modeHeader}>
-        <Ionicons name={icon} size={24} color={Colors.primary} />
+        <Ionicons name={icon} size={24} color={colors.tint} />
         <Text style={styles.modeTitle}>{title}</Text>
       </View>
       <Text style={styles.modeDescription}>{description}</Text>
 
       <View style={styles.levelRow}>
         <View style={styles.levelCell}>
-          <Text style={[styles.levelNumber, { color: Colors.wordWritingText }]}>{l1}</Text>
+          <Text style={[styles.levelNumber, { color: colors.wordWritingText }]}>{l1}</Text>
           <Text style={styles.levelCellLabel}>Level 1</Text>
         </View>
         <View style={styles.levelCell}>
-          <Text style={[styles.levelNumber, { color: '#F5C842' }]}>{l2}</Text>
+          <Text style={[styles.levelNumber, { color: colors.wordSeen }]}>{l2}</Text>
           <Text style={styles.levelCellLabel}>Level 2</Text>
         </View>
         <View style={styles.levelCell}>
-          <Text style={[styles.levelNumber, { color: Colors.primary }]}>{l3}</Text>
+          <Text style={[styles.levelNumber, { color: colors.tint }]}>{l3}</Text>
           <Text style={styles.levelCellLabel}>Level 3</Text>
         </View>
       </View>
@@ -115,6 +119,8 @@ function ModeCard({ mode, title, description, icon, l1, l2, l3, canPractice }: M
 }
 
 export default function HanziScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const {
     isLoaded,
     readingState,
@@ -176,7 +182,7 @@ export default function HanziScreen() {
   if (!isLoaded) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -196,19 +202,19 @@ export default function HanziScreen() {
         <View style={styles.legend}>
           <Text style={styles.legendTitle}>The three levels</Text>
           <View style={styles.legendRow}>
-            <View style={[styles.legendDot, { backgroundColor: Colors.wordWritingText }]} />
+            <View style={[styles.legendDot, { backgroundColor: colors.wordWritingText }]} />
             <Text style={styles.legendText}>
               <Text style={styles.legendStrong}>Level 1</Text> — don’t know it well yet (shown often)
             </Text>
           </View>
           <View style={styles.legendRow}>
-            <View style={[styles.legendDot, { backgroundColor: '#F5C842' }]} />
+            <View style={[styles.legendDot, { backgroundColor: colors.wordSeen }]} />
             <Text style={styles.legendText}>
               <Text style={styles.legendStrong}>Level 2</Text> — know it OK (shown less)
             </Text>
           </View>
           <View style={styles.legendRow}>
-            <View style={[styles.legendDot, { backgroundColor: Colors.primary }]} />
+            <View style={[styles.legendDot, { backgroundColor: colors.tint }]} />
             <Text style={styles.legendText}>
               <Text style={styles.legendStrong}>Level 3</Text> — mastered (shown rarely)
             </Text>
@@ -272,63 +278,63 @@ export default function HanziScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
+const useStyles = makeStyles((colors) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   loading: {
-    flex: 1, backgroundColor: Colors.background,
+    flex: 1, backgroundColor: colors.background,
     justifyContent: 'center', alignItems: 'center',
   },
   content: { padding: 16, paddingBottom: 32, gap: 16 },
-  header: { fontSize: 22, fontWeight: '600', color: Colors.text },
-  subheader: { fontSize: 14, color: Colors.textSecondary, lineHeight: 20 },
+  header: { fontSize: 22, fontWeight: '600', color: colors.text },
+  subheader: { fontSize: 14, color: colors.textSecondary, lineHeight: 20 },
   legend: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     padding: 14,
     gap: 8,
   },
   legendTitle: {
-    fontSize: 13, fontWeight: '600', color: Colors.textSecondary,
+    fontSize: 13, fontWeight: '600', color: colors.textSecondary,
     textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 2,
   },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
-  legendText: { flex: 1, fontSize: 13, color: Colors.text },
+  legendText: { flex: 1, fontSize: 13, color: colors.text },
   legendStrong: { fontWeight: '700' },
   modeCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     padding: 16,
     gap: 12,
   },
   modeHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  modeTitle: { fontSize: 18, fontWeight: '600', color: Colors.text },
-  modeDescription: { fontSize: 14, color: Colors.textSecondary },
+  modeTitle: { fontSize: 18, fontWeight: '600', color: colors.text },
+  modeDescription: { fontSize: 14, color: colors.textSecondary },
   levelRow: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 4 },
   levelCell: { alignItems: 'center', gap: 2 },
   levelNumber: { fontSize: 26, fontWeight: '700' },
-  levelCellLabel: { fontSize: 12, color: Colors.textSecondary, fontWeight: '500' },
+  levelCellLabel: { fontSize: 12, color: colors.textSecondary, fontWeight: '500' },
   practiceButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     borderRadius: 8,
     alignItems: 'center',
   },
   practiceButtonDisabled: {
-    backgroundColor: Colors.border,
+    backgroundColor: colors.border,
   },
   practiceButtonText: {
-    color: Colors.textLight,
+    color: colors.textLight,
     fontSize: 15,
     fontWeight: '600',
   },
   lockedText: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     fontStyle: 'italic',
   },
@@ -337,13 +343,13 @@ const styles = StyleSheet.create({
   charSectionTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   charSectionHint: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: -4,
   },
   charGrid: {
@@ -353,17 +359,17 @@ const styles = StyleSheet.create({
   },
   charCard: {
     width: '31.5%',
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     paddingVertical: 10,
     paddingHorizontal: 8,
     gap: 4,
     alignItems: 'center',
   },
-  charCardHanzi: { fontSize: 28, fontWeight: '600', color: Colors.text },
-  charCardPinyin: { fontSize: 12, color: Colors.textSecondary, marginBottom: 4 },
+  charCardHanzi: { fontSize: 28, fontWeight: '600', color: colors.text },
+  charCardPinyin: { fontSize: 12, color: colors.textSecondary, marginBottom: 4 },
   charBarRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -373,19 +379,19 @@ const styles = StyleSheet.create({
   charBarLabel: {
     fontSize: 10,
     fontWeight: '700',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     width: 10,
   },
   charBarTrack: {
     flex: 1,
     height: 6,
-    backgroundColor: Colors.border,
+    backgroundColor: colors.border,
     borderRadius: 3,
     overflow: 'hidden',
   },
   charBarFill: {
     height: '100%',
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.tint,
     borderRadius: 3,
   },
-});
+}));

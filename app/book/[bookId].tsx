@@ -1,8 +1,8 @@
 import BookFlowProgress from '@/components/BookFlowProgress';
 import ConfirmAudioModal from '@/components/ConfirmAudioModal';
 import ReadingOptionsModal from '@/components/ReadingOptionsModal';
-import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
-import { Colors } from '@/constants/theme';
+import { useSharedModalStyles } from '@/components/sharedModalStyles';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useBookFlow } from '@/hooks/useBookFlow';
 import { useSettings } from '@/hooks/useSettings';
 import { useStoryAudio } from '@/hooks/useStoryAudio';
@@ -77,6 +77,9 @@ function pickResumeChapter(
 }
 
 export default function BookDetailScreen() {
+  const colors = useColors();
+  const styles = useStyles();
+  const ms = useSharedModalStyles();
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
   const { getBookById } = useUserBooks();
   const { getStoryById } = useUserStories();
@@ -192,7 +195,7 @@ export default function BookDetailScreen() {
               ]}
               accessibilityLabel="Reading options"
             >
-              <Ionicons name="options-outline" size={22} color={Colors.textLight} />
+              <Ionicons name="options-outline" size={22} color={colors.textLight} />
             </Pressable>
           ),
         }}
@@ -213,7 +216,7 @@ export default function BookDetailScreen() {
             <Ionicons
               name={resume.state === 'in-progress' ? 'play' : 'book-outline'}
               size={16}
-              color={Colors.textLight}
+              color={colors.textLight}
             />
             <Text style={styles.resumeButtonText}>{resumeLabel}</Text>
           </Pressable>
@@ -322,6 +325,9 @@ function ChapterRow({
   onWrite,
   onGenerateAudio,
 }: ChapterRowProps) {
+  const colors = useColors();
+  const styles = useStyles();
+  const ms = useSharedModalStyles();
   const isWritten = !!story;
   const sentenceCount = story?.sentences.length ?? 0;
   const completed = isWritten && hasProgress && progress >= sentenceCount - 1;
@@ -332,10 +338,10 @@ function ChapterRow({
       <View style={styles.chapterHeader}>
         <Text style={styles.chapterNumber}>{chapterLabel(chapterNumber)}</Text>
         {audioReady && (
-          <Ionicons name="musical-notes" size={16} color={Colors.primary} />
+          <Ionicons name="musical-notes" size={16} color={colors.tint} />
         )}
         {completed && (
-          <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
+          <Ionicons name="checkmark-circle" size={18} color={colors.tint} />
         )}
         {inProgress && <View style={styles.inProgressDot} />}
       </View>
@@ -373,7 +379,7 @@ function ChapterRow({
               (pressed || writeBusy) && ms.pressed,
             ]}
           >
-            <Ionicons name="create-outline" size={16} color={Colors.primary} />
+            <Ionicons name="create-outline" size={16} color={colors.tint} />
             <Text style={styles.writeButtonText}>Write this chapter</Text>
           </Pressable>
         )
@@ -393,9 +399,9 @@ function ChapterRow({
           ]}
         >
           {audioBusy ? (
-            <ActivityIndicator size="small" color={Colors.primary} />
+            <ActivityIndicator size="small" color={colors.tint} />
           ) : (
-            <Ionicons name="musical-notes-outline" size={14} color={Colors.primary} />
+            <Ionicons name="musical-notes-outline" size={14} color={colors.tint} />
           )}
           <Text style={styles.audioGenButtonText}>
             {audioBusy ? (audioStatus ?? 'Generating audio…') : 'Generate audio'}
@@ -406,10 +412,10 @@ function ChapterRow({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   content: {
     padding: 16,
@@ -419,50 +425,50 @@ const styles = StyleSheet.create({
   titleEn: {
     fontSize: 24,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   titlePinyin: {
     fontSize: 18,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   meta: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   resumeButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     borderRadius: 10,
     marginTop: 4,
     marginBottom: 4,
   },
   resumeButtonText: {
-    color: Colors.textLight,
+    color: colors.textLight,
     fontSize: 15,
     fontWeight: '700',
   },
   descriptionCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     padding: 12,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     marginVertical: 4,
   },
   descriptionLabel: {
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.5,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   descriptionText: {
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
     lineHeight: 20,
   },
   headerButton: {
@@ -477,12 +483,12 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   chapterCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     padding: 14,
     borderRadius: 12,
     gap: 6,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   chapterHeader: {
     flexDirection: 'row',
@@ -492,45 +498,45 @@ const styles = StyleSheet.create({
   chapterNumber: {
     flex: 1,
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   inProgressDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: Colors.accent,
+    backgroundColor: colors.accent,
   },
   chapterTitleEn: {
     fontSize: 16,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
   },
   chapterTitlePinyin: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   readButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     borderWidth: 1,
-    borderColor: Colors.primary,
+    borderColor: colors.primary,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 6,
   },
   readButtonText: {
-    color: Colors.textLight,
+    color: colors.textLight,
     fontSize: 14,
     fontWeight: '600',
   },
   readButtonSecondary: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   readButtonTextSecondary: {
-    color: Colors.primary,
+    color: colors.tint,
     fontWeight: '500',
   },
   writeButton: {
@@ -538,25 +544,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
     paddingVertical: 10,
     borderRadius: 8,
     marginTop: 6,
   },
   writeButtonText: {
-    color: Colors.primary,
+    color: colors.tint,
     fontSize: 14,
     fontWeight: '600',
   },
   writeProgress: {
     marginTop: 6,
     paddingVertical: 12,
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
     borderRadius: 8,
   },
   lockedText: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 6,
   },
@@ -569,10 +575,10 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginTop: 6,
     borderWidth: 1,
-    borderColor: Colors.primary,
+    borderColor: colors.tint,
   },
   audioGenButtonText: {
-    color: Colors.primary,
+    color: colors.tint,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -581,15 +587,15 @@ const styles = StyleSheet.create({
   },
   flowSuccess: {
     fontSize: 14,
-    color: Colors.primary,
+    color: colors.tint,
     fontWeight: '600',
     textAlign: 'center',
     marginTop: 8,
   },
   emptyText: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     padding: 24,
   },
-});
+}));

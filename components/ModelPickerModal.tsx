@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import {
   loadCatalog,
   MODEL_ROLES,
@@ -67,6 +67,8 @@ function Picker({
   onSelect,
   onClose,
 }: Omit<ModelPickerModalProps, 'role'> & { role: ModelRole }) {
+  const colors = useColors();
+  const styles = useStyles();
   const { title, description, defaultModel, recommended } = MODEL_ROLES[role];
   const [query, setQuery] = useState('');
   const [models, setModels] = useState<ModelInfo[] | null>(null);
@@ -115,25 +117,25 @@ function Picker({
           <Text style={styles.subtitle}>{description}</Text>
         </View>
         <Pressable onPress={onClose} hitSlop={8} accessibilityLabel="Close">
-          <Ionicons name="close" size={24} color={Colors.textSecondary} />
+          <Ionicons name="close" size={24} color={colors.textSecondary} />
         </Pressable>
       </View>
 
       <View style={styles.searchBox}>
-        <Ionicons name="search" size={18} color={Colors.textSecondary} />
+        <Ionicons name="search" size={18} color={colors.textSecondary} />
         <TextInput
           style={styles.searchInput}
           value={query}
           onChangeText={setQuery}
           placeholder="Search by name or company"
-          placeholderTextColor={Colors.textSecondary}
+          placeholderTextColor={colors.textSecondary}
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
         />
         {query !== '' && (
           <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
-            <Ionicons name="close-circle" size={18} color={Colors.textSecondary} />
+            <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
           </Pressable>
         )}
       </View>
@@ -169,7 +171,7 @@ function Picker({
                   <Text style={styles.detail}>{item.detail}</Text>
                   {item.price && <Text style={styles.price}>{item.price}</Text>}
                 </View>
-                {selected && <Ionicons name="checkmark" size={20} color={Colors.primary} />}
+                {selected && <Ionicons name="checkmark" size={20} color={colors.tint} />}
               </Pressable>
             );
           }}
@@ -184,7 +186,7 @@ function Picker({
                 </Pressable>
               </View>
             ) : !models ? (
-              <ActivityIndicator style={styles.footer} color={Colors.primary} />
+              <ActivityIndicator style={styles.footer} color={colors.tint} />
             ) : null
           }
         />
@@ -193,10 +195,10 @@ function Picker({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -212,11 +214,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   searchBox: {
@@ -226,14 +228,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     borderRadius: 10,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
   },
   searchInput: {
     flex: 1,
     fontSize: 16,
-    color: Colors.text,
+    color: colors.text,
     paddingVertical: 12,
   },
   listArea: {
@@ -245,7 +247,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: 13,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     paddingHorizontal: 16,
     paddingTop: 20,
     paddingBottom: 8,
@@ -256,32 +258,32 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: colors.border,
   },
   rowSelected: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   rowText: {
     flex: 1,
   },
   name: {
     fontSize: 16,
-    color: Colors.text,
+    color: colors.text,
   },
   nameSelected: {
     fontWeight: '600',
-    color: Colors.primary,
+    color: colors.tint,
   },
   detail: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   price: {
     fontSize: 13,
-    color: Colors.text,
+    color: colors.text,
     marginTop: 2,
   },
   pressed: {
@@ -294,12 +296,12 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   retry: {
     fontSize: 15,
     fontWeight: '600',
-    color: Colors.primary,
+    color: colors.tint,
   },
-});
+}));

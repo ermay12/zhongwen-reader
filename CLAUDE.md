@@ -18,14 +18,14 @@ or stop finding the user's saved stories and progress.
 
 ```
 app/
-  _layout.tsx              Root layout: wraps Stack in providers (Settings, WordStore, StoryProgress, Dictionary, StoryAudio, UserStories, UserBooks, SpacedRepetition)
+  _layout.tsx              Root layout: wraps AppStack (header, status bar, native background) in providers (Settings, Theme, WordStore, StoryProgress, Dictionary, StoryAudio, UserStories, UserBooks, SpacedRepetition)
   (tabs)/
     _layout.tsx            Tab navigator: Stories, Hanzi, Vocab, Progress
     index.tsx              Home screen: SectionList (sections built by `lib/homeSections.ts`) + visibility state for the FAB and four modals. Business logic lives in the per-feature components below.
     hanzi.tsx              Hanzi tab overview: Reading + Writing mode cards with per-level counts (Level 1/2/3) and a "Start practicing" button that pushes /hanzi/practice?mode=…; brief legend explaining the three levels; a "Your characters" grid of every character in either SRS pool (hanzi, pinyin, R/W level bars) sorted by frequency — tapping a card opens CharacterLevelModal for that one character.
     vocab.tsx              Vocab review: All / Learning / Learned filter + search; tapping a row opens the shared WordModal
     progress.tsx           Progress stats and daily charts (words learned + reading-L2+ + writing-L2+), with a 14/30/90/All chart-range selector
-  settings.tsx             Settings screen: playback rate, font size, familiar-word threshold, OpenRouter API key (masked), complex/basic task models (each opens ModelPickerModal), narration toggle + ElevenLabs voice ID, TTS voice picker. Shares `useTtsVoices` + `lib/readingSettings` with ReadingOptionsModal.
+  settings.tsx             Settings screen: appearance (same as phone / light / dark), playback rate, font size, familiar-word threshold, OpenRouter API key (masked), complex/basic task models (each opens ModelPickerModal), narration toggle + ElevenLabs voice ID, TTS voice picker. Shares `useTtsVoices` + `lib/readingSettings` with ReadingOptionsModal.
   story/[storyId].tsx      Story reader: horizontal FlatList pager + SentenceSlider, sentence playback via useSentencePlayback (ElevenLabs audio when present, else TTS), word modal, header button opening ReadingOptionsModal (reading prefs + generate/clear ElevenLabs audio, confirmed through ConfirmAudioModal)
   book/[bookId].tsx        Book detail screen: title, premise, per-chapter cards (read / continue reading / write next / locked) + inline chapter generation via useBookFlow + per-chapter "Generate audio" button
   hanzi/practice.tsx       Hanzi practice loop screen: receives mode=reading|writing query param. Reading prompts with the character and accepts pinyin (with or without tones); Writing prompts with pinyin/english + reveal-stroke-order and accepts the character. Each prompt ends with a Level 1/2/3 picker (plus "Stop studying this character", which suppresses it for that mode only) that records the SRS review and calls `pickNextFor(mode)` to advance. Endless loop with a "Reviewed: N" header counter. The session is started once behind a ref guard — `refreshCandidates` changes identity whenever learned words do, and re-running the starter effect would yank the prompt out from under the user.
@@ -58,9 +58,10 @@ hooks/
   useUserStories.ts        Context for user-created stories (AsyncStorage-backed); merges user + static into allStories. Cascades audio cleanup on delete via useStoryAudio.removeAudio.
   useUserBooks.ts          Context for user-created books (AsyncStorage-backed); each book has chapters[] (storyboard) and chapterStoryIds[] (pointers to chapter stories). Mutations read from and write to `userBooksRef` (updated synchronously) rather than a setState updater, so `removeBook` can return the deleted chapter IDs the caller needs to cascade.
   useBookFlow.ts           Local hook (not a context) that owns the BookFlowState machine and exposes startBook / continueBook actions. Both generate ElevenLabs audio for the new chapter as a final phase when `narrateNewStories` is on. Used independently by CreateBookModal (which calls startBook) and the book detail screen (which calls continueBook for inline chapter generation).
-  useSettings.ts           Context for user settings (TTS voice, sentence playback rate, sentence font size, familiar-word threshold, auto-play-on-swipe, OpenRouter API key, complex/basic task models, narrate-new-stories, ElevenLabs voice ID). Also exposes `llm` — the trimmed key plus both resolved model ids — which is what gets passed to lib/generate*.
+  useSettings.ts           Context for user settings (appearance, TTS voice, sentence playback rate, sentence font size, familiar-word threshold, auto-play-on-swipe, OpenRouter API key, complex/basic task models, narrate-new-stories, ElevenLabs voice ID). Also exposes `llm` — the trimmed key plus both resolved model ids — which is what gets passed to lib/generate*.
+  useTheme.ts              `ThemeProvider`, `useColors`, `useTheme` and `makeStyles`: the active palette, from the `appearance` setting and the phone's light/dark mode.
   useTtsVoices.ts          Shared Chinese-voice enumeration (with the Android not-ready retry) + selection/preview. Used by both the Settings screen and ReadingOptionsModal so they can't drift apart.
-  useStoryAudio.ts         Context mapping storyId → StoryAudio, backed by AsyncStorage and the on-disk mp3.
+  useStoryAudio.ts         Context for story audio: recordings made on this device (AsyncStorage + on-disk mp3) first, then the narration bundled in data/narration. `hasOwnAudio` is only the former, which is all that can be cleared.
   useSentencePlayback.ts   Sentence-level play/stop: the ElevenLabs range via expo-audio when there is audio, else TTS.
 
 lib/
@@ -78,24 +79,28 @@ types/
   story.ts                 Word, Sentence, Story interfaces
   book.ts                  Book + ChapterSummary interfaces (storyboard + chapterStoryIds)
   words.ts                 WordStatus type ('new' | 'seen' | 'learned')
-  audio.ts                 StoryAudio + SentenceAudioRange interfaces
+  audio.ts                 StoryAudio, BundledNarration, PlayableAudio + SentenceAudioRange interfaces
   spacedRepetition.ts      SrsLevel (1|2|3), SrsMode ('reading'|'writing'), SrsState ({characters, meta, counter, lastPicked}), SrsCandidate, SRS_LEVEL_LABEL ({1: "Don't know well", 2: "Know it OK", 3: "Mastered"})
 
 constants/
-  theme.ts                 Color palette (Colors object)
+  theme.ts                 `lightColors` and `darkColors`. Never imported by components; see hooks/useTheme.ts
 
 data/
   storyIndex.ts            Imports all story JSONs, exports stories[] and getStoryById()
   stories/                 Story JSON files + CLAUDE.md generation guide
+  narration/               Recorded voice for the bundled stories: {id}.m4a + {id}.json (sentence timings) and a generated index.ts (`npm run narrate`)
 
 assets/
   images/                  App icons, splash, etc.
   svgs-still/              Source stroke-order SVGs (vendored from skishore/makemeahanzi), one per codepoint
+  svgs-still/ARPHICPL.TXT  Licence of the stroke-order drawings. Must stay with them, and is attached to every release
   svgs-still/packs/        Generated `.svgpack` bundles actually shipped in the app (gitignored; `npm run pack-svgs`)
 ```
 
 ## Key Patterns
 
+- **Colors**: every color comes from the active palette. Components call `const colors = useColors()`, and stylesheets are `const useStyles = makeStyles((colors) => StyleSheet.create({…}))` with `const styles = useStyles()` in the component; don't import `constants/theme` or hard-code a hex value. `primary` is a fill that goes behind `textLight`; the same blue as text, an icon, an outline or a bar is `tint`, because a dark blue is unreadable on a dark background. They look identical in light mode, so check dark mode when choosing.
+- **Bundled narration** (`data/narration`, `scripts/narrate-stories.mjs`): the static stories ship with ElevenLabs audio in the default voice. `npm run narrate` records whatever is missing or no longer matches its story text, using the app's own `lib/generateAudio.ts` under Node with a small stand-in for expo-file-system. Audio a user generated for the same story always wins over the bundled one.
 - **Word identity**: `word.chinese` (the Chinese character(s)) is the key for tracking words across all stories — this disambiguates homonyms that share pinyin (e.g. 书 vs 输, both `shu`). `normalizedPinyin` is retained on `Word` for search/display and for distinguishing punctuation tokens (punctuation has an empty `normalizedPinyin`).
 - **Word lifecycle**: new (blue) → seen (yellow, on first tap) → learned (no highlight). The story reader only exposes a single "I know this word" / "Mark as still learning" toggle in `WordModal`; there are no character-level stages and no writing gate in the reader. Character display in the reader can still drop pinyin and show just the hanzi, but that's now driven by the **reading** SRS level (not by word state): when every char in a word is at reading level ≥ 2, the token renders as the chinese character — yellow highlight at L2, plain text at L3 ("mastered"). Tapping a word always opens `WordModal`; tapping the chinese character at the top of `WordModal` opens `CharacterLevelModal`, which goes **straight** to the level pickers — there is no write-it-first gate anywhere outside the Hanzi tab. It asks the user to set both reading- and writing-SRS levels for each character (Level 1/2/3 to add it to the active practice pool, "Don't study" to remove it — which also suppresses it, so the picker doesn't reintroduce it from the candidate pool; choosing a level later lifts the suppression). Pinyin/english meta is filled in from the tapped word if the character isn't already in the pool. Stroke order is still viewable there behind the "Reveal stroke order" button, as reference rather than a quiz. The dedicated Hanzi tab is still the place for repeated review sessions.
 - **Hanzi practice (SRS)**: A dedicated tab with two independent modes — Reading (prompt: char → answer: pinyin) and Writing (prompt: pinyin → answer: char, reusing the shared stroke-order SVG renderer). Both modes track each character at one of three levels — labeled `Level 1` / `Level 2` / `Level 3` in the UI with the verbose subtitles "Don't know well" / "Know it OK" / "Mastered" surfacing on the level-picker buttons. The candidate pool is "characters drawn from words you've marked as learned, ordered by total dictionary frequency". Single-character learned words trivially seed `char→pinyin`; multi-character words are split on whitespace in `displayPinyin` and aligned to chars (chars without recoverable pinyin are excluded from the pool). The picker is parametric and lives in `lib/spacedRepetition.ts`: weighted random by level (defaults `{1:10, 2:4, 3:1}` so L1 dominates and L3 still surfaces for retention), with new-character introductions controlled by `LEVEL_1_TARGET` (default 2) and `ACTIVE_POOL_CAP` (default 19). The picker keeps level 1 topped up to LEVEL*1_TARGET — backfilling with a new char as soon as a level-1 graduates — but stops introducing once (level 1 + level 2) exceeds ACTIVE_POOL_CAP, so the working set stays bounded. Daily L2+ counters per mode (`@zhongguo/dailySrsReading`, `@zhongguo/dailySrsWriting`) feed the Progress charts. **Reading-pinyin matching** is tone-strict but accepts both accented and numbered forms via `pinyinMatches`: `nǐ` ≡ `ni3`, `nǐ hǎo` ≡ `ni3hao3` ≡ `ni3 hao3`; `v` is treated as `ü` (so `lv3` ≡ `lǚ`); a missing tone digit is \_not* accepted in place of an accented mark (so `ni` does not match `nǐ`). **Synchronous ref commits**: `useSpacedRepetition` mirrors the latest reading/writing state into a ref synchronously on every commit so back-to-back `recordReviewFor` → `pickNextFor` calls within a single event handler see fresh state — without this, the `pickNextFor` after a level-3 mark would read stale data and silently overwrite the level update.
@@ -121,7 +126,7 @@ assets/
 
 Three options:
 
-- **Static stories** (shipped with the app): see `data/stories/CLAUDE.md` for the full JSON schema and formatting guide. After creating a new JSON file, register it in `data/storyIndex.ts`.
+- **Static stories** (shipped with the app): see `data/stories/CLAUDE.md` for the full JSON schema and formatting guide. After creating a new JSON file, register it in `data/storyIndex.ts`, then run `OPENROUTER_API_KEY=… npm run narrate` to record its voice.
 - **User-generated stories** (at runtime): tap the `+` FAB → "Create a story", enter a description, and let `lib/generateStory.ts` produce the JSON. Requires an OpenRouter API key in Settings.
 - **User-generated books** (at runtime): tap the `+` FAB → "Create a book" to outline a storyboard and write chapter 1. Each chapter persists as a normal user story; the book's `chapterStoryIds` keeps them ordered. Books appear as a single `BookCard` entry on the home list — tap to open the book detail screen, where you can read any written chapter or write the next one inline.
 
@@ -133,6 +138,7 @@ npx expo run:android    # Native Android build
 npx expo run:ios        # Native iOS build
 eas build               # Cloud build (requires eas-cli)
 npm run pack-svgs       # Regenerate the stroke-order .svgpack bundles
+npm run narrate         # Record missing narration for bundled stories (needs OPENROUTER_API_KEY, ffmpeg)
 ```
 
 ### Releases

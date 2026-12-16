@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { useColors } from '@/hooks/useTheme';
 import { useBookFlow } from '@/hooks/useBookFlow';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import BookFlowProgress from './BookFlowProgress';
 import ModalCard from './ModalCard';
-import { sharedModalStyles as s } from './sharedModalStyles';
+import { useSharedModalStyles } from './sharedModalStyles';
 
 interface CreateBookModalProps {
   visible: boolean;
@@ -19,6 +19,8 @@ interface CreateBookModalProps {
  * the Book, and writes chapter 1).
  */
 export default function CreateBookModal({ visible, onClose }: CreateBookModalProps) {
+  const colors = useColors();
+  const s = useSharedModalStyles();
   const { flow, isBusy, reset, startBook } = useBookFlow();
 
   const [description, setDescription] = useState('');
@@ -55,7 +57,7 @@ export default function CreateBookModal({ visible, onClose }: CreateBookModalPro
         <BookFlowProgress flow={flow} />
       ) : flow.kind === 'success' ? (
         <View style={s.centerBlock}>
-          <Ionicons name="checkmark-circle" size={48} color={Colors.primary} />
+          <Ionicons name="checkmark-circle" size={48} color={colors.tint} />
           <Text style={s.statusText}>
             {`Created "${flow.title}". Chapter 1 is ready to read.`}
           </Text>
@@ -88,7 +90,7 @@ export default function CreateBookModal({ visible, onClose }: CreateBookModalPro
             value={description}
             onChangeText={setDescription}
             placeholder="Describe the book you want. E.g. A young dragon who must save her village from a long winter."
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             multiline
             editable={!isBusy}
             textAlignVertical="top"

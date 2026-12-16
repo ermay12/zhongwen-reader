@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -17,6 +17,8 @@ export default function CreateMenuFab({
   onCreateStory,
   onCreateBook,
 }: CreateMenuFabProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const wrap = (handler: () => void) => () => {
@@ -42,7 +44,7 @@ export default function CreateMenuFab({
         style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
         accessibilityLabel={open ? 'Close create menu' : 'Open create menu'}
       >
-        <Ionicons name={open ? 'close' : 'add'} size={30} color={Colors.textLight} />
+        <Ionicons name={open ? 'close' : 'add'} size={30} color={colors.textLight} />
       </Pressable>
     </>
   );
@@ -57,19 +59,21 @@ function FabAction({
   icon: React.ComponentProps<typeof Ionicons>['name'];
   onPress: () => void;
 }) {
+  const colors = useColors();
+  const styles = useStyles();
   return (
     <Pressable onPress={onPress} style={styles.actionRow}>
       <View style={styles.actionLabel}>
         <Text style={styles.actionLabelText}>{label}</Text>
       </View>
       <View style={styles.actionButton}>
-        <Ionicons name={icon} size={22} color={Colors.textLight} />
+        <Ionicons name={icon} size={22} color={colors.textLight} />
       </View>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   fab: {
     position: 'absolute',
     right: 20,
@@ -77,7 +81,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
@@ -102,7 +106,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   actionLabel: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 6,
@@ -115,13 +121,13 @@ const styles = StyleSheet.create({
   actionLabelText: {
     fontSize: 14,
     fontWeight: '500',
-    color: Colors.text,
+    color: colors.text,
   },
   actionButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#000',
@@ -130,4 +136,4 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 4,
   },
-});
+}));

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { useDictionary } from '@/hooks/useDictionary';
 import { useWordStore } from '@/hooks/useWordStore';
@@ -23,6 +23,8 @@ export default function SentencePage({
   onWordPress,
   onPlaySentence,
 }: SentencePageProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { settings } = useSettings();
   const [showTranslation, setShowTranslation] = useState(false);
   const { lookupWords } = useDictionary();
@@ -125,7 +127,7 @@ export default function SentencePage({
             <Ionicons
               name={justCopied ? 'checkmark' : 'copy-outline'}
               size={22}
-              color={Colors.textLight}
+              color={colors.textLight}
             />
           </Pressable>
         </View>
@@ -136,7 +138,7 @@ export default function SentencePage({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
@@ -154,7 +156,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   translationButton: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 8,
@@ -163,12 +165,12 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   translationButtonText: {
-    color: Colors.text,
+    color: colors.text,
     fontSize: 16,
     fontWeight: '500',
   },
   translationText: {
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontSize: 16,
     textAlign: 'center',
     lineHeight: 22,
@@ -179,11 +181,11 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   copyButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     width: 40,
     height: 40,
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

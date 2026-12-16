@@ -1,6 +1,6 @@
 import ModelPickerModal from '@/components/ModelPickerModal';
-import { Colors } from '@/constants/theme';
-import { useSettings } from '@/hooks/useSettings';
+import { makeStyles, useColors } from '@/hooks/useTheme';
+import { AppearanceSetting, useSettings } from '@/hooks/useSettings';
 import { useTtsVoices, VoiceOption } from '@/hooks/useTtsVoices';
 import { MODEL_ROLES, ModelRole } from '@/lib/models';
 import {
@@ -24,6 +24,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
 const MODEL_ROLE_ORDER: ModelRole[] = ['complex', 'basic'];
+const APPEARANCE_OPTIONS: { value: AppearanceSetting; label: string }[] = [
+  { value: 'system', label: 'Same as phone' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
 
 /** A recommended model's friendly name; any other model shows its id. */
 function modelName(role: ModelRole, id: string): string {
@@ -33,6 +38,8 @@ function modelName(role: ModelRole, id: string): string {
 }
 
 export default function SettingsScreen() {
+  const colors = useColors();
+  const styles = useStyles();
   const { settings, setSetting, llm } = useSettings();
   const { voices, isLoading: loading, selectedVoiceName, selectVoice } = useTtsVoices();
   const [voicesExpanded, setVoicesExpanded] = useState(false);
@@ -72,7 +79,7 @@ export default function SettingsScreen() {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -80,6 +87,31 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
     <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
+      {/* Appearance */}
+      <Text style={styles.sectionHeader}>Appearance</Text>
+      <View style={styles.appearanceRow}>
+        {APPEARANCE_OPTIONS.map(({ value, label }) => {
+          const active = settings.appearance === value;
+          return (
+            <Pressable
+              key={value}
+              onPress={() => setSetting('appearance', value)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: active }}
+              style={({ pressed }) => [
+                styles.appearanceButton,
+                active && styles.appearanceButtonActive,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Text style={[styles.appearanceText, active && styles.appearanceTextActive]}>
+                {label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       {/* Sentence Playback Speed */}
       <Text style={styles.sectionHeader}>Sentence Playback Speed</Text>
       <View style={styles.card}>
@@ -96,7 +128,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="remove"
               size={20}
-              color={roundRate(settings.sentencePlaybackRate) <= RATE_MIN ? Colors.border : Colors.primary}
+              color={roundRate(settings.sentencePlaybackRate) <= RATE_MIN ? colors.border : colors.tint}
             />
           </Pressable>
 
@@ -117,7 +149,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="add"
               size={20}
-              color={roundRate(settings.sentencePlaybackRate) >= RATE_MAX ? Colors.border : Colors.primary}
+              color={roundRate(settings.sentencePlaybackRate) >= RATE_MAX ? colors.border : colors.tint}
             />
           </Pressable>
         </View>
@@ -139,7 +171,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="remove"
               size={20}
-              color={settings.sentenceFontSize <= FONT_MIN ? Colors.border : Colors.primary}
+              color={settings.sentenceFontSize <= FONT_MIN ? colors.border : colors.tint}
             />
           </Pressable>
 
@@ -160,7 +192,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="add"
               size={20}
-              color={settings.sentenceFontSize >= FONT_MAX ? Colors.border : Colors.primary}
+              color={settings.sentenceFontSize >= FONT_MAX ? colors.border : colors.tint}
             />
           </Pressable>
         </View>
@@ -182,7 +214,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="remove"
               size={20}
-              color={settings.familiarThreshold <= FAMILIAR_MIN ? Colors.border : Colors.primary}
+              color={settings.familiarThreshold <= FAMILIAR_MIN ? colors.border : colors.tint}
             />
           </Pressable>
 
@@ -209,7 +241,7 @@ export default function SettingsScreen() {
             <Ionicons
               name="add"
               size={20}
-              color={settings.familiarThreshold >= FAMILIAR_MAX ? Colors.border : Colors.primary}
+              color={settings.familiarThreshold >= FAMILIAR_MAX ? colors.border : colors.tint}
             />
           </Pressable>
         </View>
@@ -227,7 +259,7 @@ export default function SettingsScreen() {
             value={settings.openRouterApiKey}
             onChangeText={(v) => setSetting('openRouterApiKey', v.trim())}
             placeholder="sk-or-..."
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             autoCapitalize="none"
             autoCorrect={false}
             secureTextEntry={!apiKeyVisible}
@@ -240,7 +272,7 @@ export default function SettingsScreen() {
             <Ionicons
               name={apiKeyVisible ? 'eye-off-outline' : 'eye-outline'}
               size={20}
-              color={Colors.textSecondary}
+              color={colors.textSecondary}
             />
           </Pressable>
         </View>
@@ -274,7 +306,7 @@ export default function SettingsScreen() {
               <Text style={styles.rowHint}>{MODEL_ROLES[role].description}</Text>
               <Text style={styles.modelName}>{modelName(role, modelIds[role])}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={Colors.textSecondary} />
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
           </Pressable>
         ))}
       </View>
@@ -301,7 +333,7 @@ export default function SettingsScreen() {
             value={settings.elevenLabsVoiceId}
             onChangeText={(v) => setSetting('elevenLabsVoiceId', v.trim())}
             placeholder="W8lBaQb9YIoddhxfQNLP"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -324,7 +356,7 @@ export default function SettingsScreen() {
           <Ionicons
             name={voicesExpanded ? 'chevron-up' : 'chevron-down'}
             size={20}
-            color={Colors.textSecondary}
+            color={colors.textSecondary}
           />
         </Pressable>
 
@@ -352,7 +384,7 @@ export default function SettingsScreen() {
                     </View>
                   </View>
                   {isSelected && (
-                    <Ionicons name="checkmark" size={20} color={Colors.primary} />
+                    <Ionicons name="checkmark" size={20} color={colors.tint} />
                   )}
                 </Pressable>
               );
@@ -371,10 +403,10 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   scrollView: {
     flex: 1,
@@ -384,14 +416,14 @@ const styles = StyleSheet.create({
   },
   centered: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
   sectionHeader: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     paddingHorizontal: 16,
@@ -399,11 +431,11 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   pressed: {
@@ -419,20 +451,47 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: 20,
   },
+  appearanceRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginHorizontal: 16,
+  },
+  appearanceButton: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 6,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  appearanceButtonActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  appearanceText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.text,
+  },
+  appearanceTextActive: {
+    color: colors.textLight,
+  },
   stepperButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: Colors.primary,
+    borderColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepperPressed: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   stepperDisabled: {
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   stepperDisplay: {
     alignItems: 'center',
@@ -441,20 +500,20 @@ const styles = StyleSheet.create({
   stepperValue: {
     fontSize: 24,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   stepperLabel: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   stepperPreview: {
-    color: Colors.text,
+    color: colors.text,
     marginTop: 4,
   },
   familiarHint: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 16,
     paddingBottom: 12,
@@ -473,7 +532,7 @@ const styles = StyleSheet.create({
   selectedVoiceLabel: {
     fontSize: 16,
     fontWeight: '500',
-    color: Colors.text,
+    color: colors.text,
   },
 
   // Voice list
@@ -483,18 +542,18 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
+    borderTopColor: colors.border,
   },
   voiceInfo: {
     flex: 1,
   },
   voiceName: {
     fontSize: 15,
-    color: Colors.text,
+    color: colors.text,
   },
   voiceNameSelected: {
     fontWeight: '600',
-    color: Colors.primary,
+    color: colors.tint,
   },
   voiceMeta: {
     flexDirection: 'row',
@@ -503,11 +562,11 @@ const styles = StyleSheet.create({
   },
   voiceLanguage: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   voiceQuality: {
     fontSize: 13,
-    color: Colors.primary,
+    color: colors.tint,
     fontWeight: '500',
   },
 
@@ -520,7 +579,7 @@ const styles = StyleSheet.create({
   },
   rowDivider: {
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
+    borderTopColor: colors.border,
   },
   rowText: {
     flex: 1,
@@ -528,22 +587,22 @@ const styles = StyleSheet.create({
   rowTitle: {
     fontSize: 16,
     fontWeight: '500',
-    color: Colors.text,
+    color: colors.text,
   },
   rowHint: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   modelName: {
     fontSize: 15,
-    color: Colors.primary,
+    color: colors.tint,
     marginTop: 6,
   },
   link: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.primary,
+    color: colors.tint,
     textAlign: 'center',
     paddingBottom: 14,
   },
@@ -558,15 +617,15 @@ const styles = StyleSheet.create({
   apiKeyInput: {
     flex: 1,
     fontSize: 15,
-    color: Colors.text,
+    color: colors.text,
     paddingVertical: 10,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     borderRadius: 8,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   apiKeyEye: {
     padding: 8,
   },
-});
+}));

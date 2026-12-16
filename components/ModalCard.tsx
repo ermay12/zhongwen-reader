@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
@@ -35,6 +35,8 @@ export default function ModalCard({
   keyboardAvoiding = true,
   children,
 }: ModalCardProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const handleBackdropPress = busy ? undefined : onRequestClose;
 
   const body = (
@@ -47,7 +49,7 @@ export default function ModalCard({
             <Ionicons
               name="close"
               size={22}
-              color={busy ? Colors.border : Colors.textSecondary}
+              color={busy ? colors.border : colors.textSecondary}
             />
           </Pressable>
         </View>
@@ -77,7 +79,7 @@ export default function ModalCard({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -86,7 +88,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
     width: '100%',
@@ -106,6 +108,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
-});
+}));

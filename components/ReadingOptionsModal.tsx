@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { useTtsVoices, VoiceOption } from '@/hooks/useTtsVoices';
 import {
@@ -19,7 +19,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import ModalCard from './ModalCard';
-import { sharedModalStyles as s } from './sharedModalStyles';
+import { useSharedModalStyles } from './sharedModalStyles';
 
 interface ReadingOptionsModalProps {
   visible: boolean;
@@ -30,6 +30,7 @@ interface ReadingOptionsModalProps {
   audioPresent?: boolean;
   /** When provided and audio is present, a "clear audio" action is rendered. */
   onClearAudio?: () => void;
+  clearAudioLabel?: string;
 }
 
 /**
@@ -39,7 +40,7 @@ interface ReadingOptionsModalProps {
  * without leaving the page. Optionally exposes a narration "generate audio"
  * action — only rendered when a handler is passed and an API key is set —
  * and a "clear audio" action when audio is present, which reverts playback
- * to device TTS.
+ * to the story's built-in narration if it has one, else to device TTS.
  */
 export default function ReadingOptionsModal({
   visible,
@@ -47,7 +48,11 @@ export default function ReadingOptionsModal({
   onGenerateAudio,
   audioPresent,
   onClearAudio,
+  clearAudioLabel = 'Clear audio (use device voice)',
 }: ReadingOptionsModalProps) {
+  const colors = useColors();
+  const styles = useStyles();
+  const s = useSharedModalStyles();
   const { settings, llm, setSetting } = useSettings();
   const { voices, selectedVoiceName, selectVoice } = useTtsVoices();
   const [voicesExpanded, setVoicesExpanded] = useState(false);
@@ -163,7 +168,7 @@ export default function ReadingOptionsModal({
             <Ionicons
               name={voicesExpanded ? 'chevron-up' : 'chevron-down'}
               size={18}
-              color={Colors.textSecondary}
+              color={colors.textSecondary}
             />
           </Pressable>
           {voicesExpanded && (
@@ -193,7 +198,7 @@ export default function ReadingOptionsModal({
                       </View>
                     </View>
                     {isSelected && (
-                      <Ionicons name="checkmark" size={18} color={Colors.primary} />
+                      <Ionicons name="checkmark" size={18} color={colors.tint} />
                     )}
                   </Pressable>
                 );
@@ -214,12 +219,12 @@ export default function ReadingOptionsModal({
                 <Ionicons
                   name={audioPresent ? 'musical-notes' : 'musical-notes-outline'}
                   size={20}
-                  color={Colors.primary}
+                  color={colors.tint}
                 />
                 <Text style={styles.audioActionText}>
                   {audioPresent ? 'Regenerate audio' : 'Generate audio'}
                 </Text>
-                <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
+                <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
               </Pressable>
             )}
             {audioPresent && onClearAudio && (
@@ -231,11 +236,11 @@ export default function ReadingOptionsModal({
                   pressed && s.pressed,
                 ]}
               >
-                <Ionicons name="trash-outline" size={20} color={Colors.wordWritingText} />
+                <Ionicons name="trash-outline" size={20} color={colors.wordWritingText} />
                 <Text style={[styles.audioActionText, styles.audioActionTextDanger]}>
-                  Clear audio (use device voice)
+                  {clearAudioLabel}
                 </Text>
-                <Ionicons name="chevron-forward" size={18} color={Colors.textSecondary} />
+                <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
               </Pressable>
             )}
           </>
@@ -252,6 +257,8 @@ interface StepperButtonProps {
 }
 
 function StepperButton({ icon, disabled, onPress }: StepperButtonProps) {
+  const colors = useColors();
+  const styles = useStyles();
   return (
     <Pressable
       onPress={onPress}
@@ -262,12 +269,12 @@ function StepperButton({ icon, disabled, onPress }: StepperButtonProps) {
         disabled && styles.stepperDisabled,
       ]}
     >
-      <Ionicons name={icon} size={18} color={disabled ? Colors.border : Colors.primary} />
+      <Ionicons name={icon} size={18} color={disabled ? colors.border : colors.tint} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   scroll: {
     maxHeight: 520,
   },
@@ -285,23 +292,23 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
     fontWeight: '500',
   },
   rowHint: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.border,
+    backgroundColor: colors.border,
     marginVertical: 12,
   },
   sectionLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginTop: 4,
@@ -322,15 +329,15 @@ const styles = StyleSheet.create({
     height: 34,
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: Colors.primary,
+    borderColor: colors.tint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepperPressed: {
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   stepperDisabled: {
-    borderColor: Colors.border,
+    borderColor: colors.border,
   },
   stepperDisplay: {
     alignItems: 'center',
@@ -339,22 +346,22 @@ const styles = StyleSheet.create({
   stepperValue: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   stepperSubLabel: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 1,
   },
   stepperPreview: {
-    color: Colors.text,
+    color: colors.text,
     marginTop: 2,
   },
 
   // Voice picker
   voiceCard: {
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     borderRadius: 10,
     overflow: 'hidden',
     marginBottom: 4,
@@ -369,7 +376,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '500',
-    color: Colors.text,
+    color: colors.text,
   },
   voiceRow: {
     flexDirection: 'row',
@@ -377,18 +384,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 12,
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
+    borderTopColor: colors.border,
   },
   voiceInfo: {
     flex: 1,
   },
   voiceName: {
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
   },
   voiceNameSelected: {
     fontWeight: '600',
-    color: Colors.primary,
+    color: colors.tint,
   },
   voiceMeta: {
     flexDirection: 'row',
@@ -397,11 +404,11 @@ const styles = StyleSheet.create({
   },
   voiceLanguage: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   voiceQuality: {
     fontSize: 12,
-    color: Colors.primary,
+    color: colors.tint,
     fontWeight: '500',
   },
 
@@ -413,7 +420,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 10,
-    backgroundColor: Colors.translationBg,
+    backgroundColor: colors.translationBg,
   },
   audioActionSecondary: {
     backgroundColor: 'transparent',
@@ -423,9 +430,9 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
   },
   audioActionTextDanger: {
-    color: Colors.wordWritingText,
+    color: colors.wordWritingText,
   },
-});
+}));

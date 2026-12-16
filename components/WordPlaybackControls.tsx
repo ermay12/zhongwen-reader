@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,8 @@ interface WordPlaybackControlsProps {
 }
 
 export default function WordPlaybackControls({ words }: WordPlaybackControlsProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { settings } = useSettings();
   const speakableWords = words.filter(w => w.normalizedPinyin !== '');
   const wordIndexRef = useRef(-1);
@@ -44,26 +46,26 @@ export default function WordPlaybackControls({ words }: WordPlaybackControlsProp
         onPress={handleBack}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
-        <Ionicons name="caret-back" size={30} color={Colors.textLight} />
+        <Ionicons name="caret-back" size={30} color={colors.textLight} />
       </Pressable>
       <Pressable
         onPress={handleNext}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
-        <Ionicons name="caret-forward" size={30} color={Colors.textLight} />
+        <Ionicons name="caret-forward" size={30} color={colors.textLight} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: 16,
     marginTop: 4,
   },
   button: {
-    backgroundColor: Colors.primaryLight,
+    backgroundColor: colors.primaryLight,
     width: 60,
     height: 60,
     borderRadius: 20,
@@ -73,4 +75,4 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.6,
   },
-});
+}));

@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles } from '@/hooks/useTheme';
 import React, { useRef, useState } from 'react';
 import { PanResponder, StyleSheet, Text, View } from 'react-native';
 
@@ -18,6 +18,7 @@ export default function SentenceSlider({
   onIndexChange,
   onIndexCommit,
 }: SentenceSliderProps) {
+  const styles = useStyles();
   const trackPageX = useRef(0);
   const trackWidthRef = useRef(0);
   const [trackWidth, setTrackWidth] = useState(0);
@@ -92,7 +93,7 @@ export default function SentenceSlider({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -110,14 +111,14 @@ const styles = StyleSheet.create({
     left: THUMB_SIZE / 2,
     right: THUMB_SIZE / 2,
     height: TRACK_HEIGHT,
-    backgroundColor: Colors.border,
+    backgroundColor: colors.border,
     borderRadius: TRACK_HEIGHT / 2,
   },
   trackFill: {
     position: 'absolute',
     left: THUMB_SIZE / 2,
     height: TRACK_HEIGHT,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.tint,
     borderRadius: TRACK_HEIGHT / 2,
   },
   thumb: {
@@ -125,13 +126,13 @@ const styles = StyleSheet.create({
     width: THUMB_SIZE,
     height: THUMB_SIZE,
     borderRadius: THUMB_SIZE / 2,
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.tint,
   },
   label: {
     fontSize: 14,
     fontWeight: '500',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     minWidth: 48,
     textAlign: 'right',
   },
-});
+}));

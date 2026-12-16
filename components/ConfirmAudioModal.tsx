@@ -1,9 +1,9 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import ModalCard from './ModalCard';
-import { sharedModalStyles as s } from './sharedModalStyles';
+import { useSharedModalStyles } from './sharedModalStyles';
 
 interface ConfirmAudioModalProps {
   visible: boolean;
@@ -42,6 +42,9 @@ export default function ConfirmAudioModal({
   onCancel,
   onOpenSettings,
 }: ConfirmAudioModalProps) {
+  const colors = useColors();
+  const styles = useStyles();
+  const s = useSharedModalStyles();
   const title = !apiKeyReady
     ? 'OpenRouter API key required'
     : alreadyHasAudio
@@ -100,7 +103,7 @@ export default function ConfirmAudioModal({
           </View>
           {alreadyHasAudio && (
             <View style={styles.warningBlock}>
-              <Ionicons name="warning-outline" size={16} color={Colors.wordWritingText} />
+              <Ionicons name="warning-outline" size={16} color={colors.wordWritingText} />
               <Text style={styles.warningText}>
                 The existing audio will be replaced.
               </Text>
@@ -131,10 +134,10 @@ export default function ConfirmAudioModal({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   body: {
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
     lineHeight: 20,
     marginBottom: 4,
   },
@@ -145,14 +148,14 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '600',
     width: 84,
   },
   value: {
     flex: 1,
     fontSize: 14,
-    color: Colors.text,
+    color: colors.text,
   },
   warningBlock: {
     flexDirection: 'row',
@@ -162,18 +165,18 @@ const styles = StyleSheet.create({
     marginBottom: 4,
     padding: 10,
     borderRadius: 8,
-    backgroundColor: '#FDECEA',
+    backgroundColor: colors.errorBg,
   },
   warningText: {
     flex: 1,
-    color: Colors.wordWritingText,
+    color: colors.wordWritingText,
     fontSize: 13,
     fontWeight: '500',
   },
   cost: {
     fontSize: 12,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
     marginBottom: 4,
   },
-});
+}));

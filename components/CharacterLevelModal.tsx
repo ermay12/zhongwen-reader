@@ -1,6 +1,6 @@
 import StrokeOrderSvg from '@/components/StrokeOrderSvg';
 import TtsButton from '@/components/TtsButton';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSpacedRepetition } from '@/hooks/useSpacedRepetition';
 import { Word } from '@/types/story';
 import { SrsLevel, SrsMode } from '@/types/spacedRepetition';
@@ -66,11 +66,13 @@ interface LevelChoiceRowProps {
 }
 
 function LevelChoiceRow({ label, selected, onPick }: LevelChoiceRowProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const options: { value: LevelChoice; label: string; color: string }[] = [
-    { value: 1, label: 'Level 1', color: Colors.wordWritingText },
-    { value: 2, label: 'Level 2', color: '#F5C842' },
-    { value: 3, label: 'Level 3', color: Colors.primary },
-    { value: null, label: "Don't study", color: Colors.textSecondary },
+    { value: 1, label: 'Level 1', color: colors.wordWritingText },
+    { value: 2, label: 'Level 2', color: colors.wordSeen },
+    { value: 3, label: 'Level 3', color: colors.tint },
+    { value: null, label: "Don't study", color: colors.textSecondary },
   ];
   return (
     <View style={styles.choiceRow}>
@@ -92,7 +94,7 @@ function LevelChoiceRow({ label, selected, onPick }: LevelChoiceRowProps) {
               <Text
                 style={[
                   styles.choiceButtonText,
-                  { color: isSelected ? Colors.textLight : opt.color },
+                  { color: isSelected ? colors.textOnTint : opt.color },
                 ]}
                 numberOfLines={1}
               >
@@ -107,6 +109,8 @@ function LevelChoiceRow({ label, selected, onPick }: LevelChoiceRowProps) {
 }
 
 export default function CharacterLevelModal({ word, onClose, onDone }: CharacterLevelModalProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { width } = useWindowDimensions();
   const [revealed, setRevealed] = useState(false);
   const [svgIndex, setSvgIndex] = useState(0);
@@ -151,7 +155,7 @@ export default function CharacterLevelModal({ word, onClose, onDone }: Character
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <View style={styles.card}>
           <Pressable style={styles.closeButton} onPress={onClose}>
-            <Ionicons name="close" size={24} color={Colors.textSecondary} />
+            <Ionicons name="close" size={24} color={colors.textSecondary} />
           </Pressable>
 
           <ScrollView
@@ -215,7 +219,7 @@ export default function CharacterLevelModal({ word, onClose, onDone }: Character
                   onPress={() => setRevealed(true)}
                   style={({ pressed }) => [styles.revealButton, pressed && styles.pressed]}
                 >
-                  <Ionicons name="eye-outline" size={18} color={Colors.primary} />
+                  <Ionicons name="eye-outline" size={18} color={colors.tint} />
                   <Text style={styles.revealButtonText}>Reveal stroke order</Text>
                 </Pressable>
               )}
@@ -267,7 +271,7 @@ export default function CharacterLevelModal({ word, onClose, onDone }: Character
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -275,7 +279,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     width: '88%',
@@ -308,17 +312,17 @@ const styles = StyleSheet.create({
   chinese: {
     fontSize: 36,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
     marginTop: 4,
   },
   pinyin: {
     fontSize: 20,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
   },
   english: {
     fontSize: 15,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   svgContainer: {
@@ -335,10 +339,10 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: Colors.border,
+    backgroundColor: colors.border,
   },
   dotActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.tint,
   },
   revealButton: {
     flexDirection: 'row',
@@ -348,18 +352,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: Colors.border,
-    backgroundColor: Colors.translationBg,
+    borderColor: colors.border,
+    backgroundColor: colors.translationBg,
   },
   revealButtonText: {
-    color: Colors.primary,
+    color: colors.tint,
     fontSize: 14,
     fontWeight: '600',
   },
   subheading: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 8,
   },
@@ -370,7 +374,7 @@ const styles = StyleSheet.create({
   },
   charBlockDivider: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: Colors.border,
+    borderBottomColor: colors.border,
   },
   charBlockHeader: {
     flexDirection: 'row',
@@ -381,11 +385,11 @@ const styles = StyleSheet.create({
   charBlockChar: {
     fontSize: 26,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   charBlockPinyin: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   choiceRow: {
     width: '100%',
@@ -394,7 +398,7 @@ const styles = StyleSheet.create({
   choiceLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -408,7 +412,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     borderRadius: 8,
     borderWidth: 1.5,
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 36,
@@ -418,7 +422,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   doneButton: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 10,
     paddingHorizontal: 24,
     borderRadius: 8,
@@ -427,11 +431,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   doneButtonText: {
-    color: Colors.textLight,
+    color: colors.textLight,
     fontSize: 16,
     fontWeight: '600',
   },
   pressed: {
     opacity: 0.6,
   },
-});
+}));

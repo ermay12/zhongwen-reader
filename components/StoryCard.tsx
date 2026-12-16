@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { Story } from '@/types/story';
 
 interface StoryCardProps {
@@ -13,6 +13,8 @@ interface StoryCardProps {
 }
 
 export default function StoryCard({ story, progress, started, onPress, onDelete }: StoryCardProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const totalSentences = story.sentences.length;
 
   const progressLabel = !started
@@ -44,22 +46,22 @@ export default function StoryCard({ story, progress, started, onPress, onDelete 
           style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed]}
           accessibilityLabel="Delete story"
         >
-          <Ionicons name="trash-outline" size={20} color={Colors.textSecondary} />
+          <Ionicons name="trash-outline" size={20} color={colors.textSecondary} />
         </Pressable>
       )}
-      <Ionicons name="chevron-forward" size={22} color={Colors.textSecondary} />
+      <Ionicons name="chevron-forward" size={22} color={colors.textSecondary} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
@@ -77,20 +79,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 6,
   },
   progress: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   deleteButton: {
     padding: 6,
     marginRight: 4,
   },
-});
+}));

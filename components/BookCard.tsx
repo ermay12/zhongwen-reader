@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { Book } from '@/types/book';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
@@ -24,6 +24,8 @@ export default function BookCard({
   onPress,
   onDelete,
 }: BookCardProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const written = book.chapterStoryIds.length;
   const total = book.chapters.length;
 
@@ -55,22 +57,22 @@ export default function BookCard({
           style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed]}
           accessibilityLabel="Delete book"
         >
-          <Ionicons name="trash-outline" size={20} color={Colors.textSecondary} />
+          <Ionicons name="trash-outline" size={20} color={colors.textSecondary} />
         </Pressable>
       )}
-      <Ionicons name="chevron-forward" size={22} color={Colors.textSecondary} />
+      <Ionicons name="chevron-forward" size={22} color={colors.textSecondary} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   card: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: colors.border,
     flexDirection: 'row',
     alignItems: 'center',
     shadowColor: '#000',
@@ -88,20 +90,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 6,
   },
   progress: {
     fontSize: 13,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
   },
   deleteButton: {
     padding: 6,
     marginRight: 4,
   },
-});
+}));

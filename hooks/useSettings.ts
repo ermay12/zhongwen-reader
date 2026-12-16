@@ -5,7 +5,11 @@ import { LlmConfig } from '@/lib/openRouter';
 
 const SETTINGS_KEY = '@zhongguo/settings';
 
+/** 'system' follows the phone's own light/dark mode. */
+export type AppearanceSetting = 'system' | 'light' | 'dark';
+
 interface Settings {
+  appearance: AppearanceSetting;
   ttsVoiceIdentifier: string | null;
   sentencePlaybackRate: number;
   sentenceFontSize: number;
@@ -39,6 +43,7 @@ type StoredSettings = Partial<Settings> & {
 const DEFAULT_ELEVENLABS_VOICE_ID = 'W8lBaQb9YIoddhxfQNLP'; // Siqi Liu
 
 const defaults: Settings = {
+  appearance: 'system',
   ttsVoiceIdentifier: null,
   sentencePlaybackRate: 0.3,
   sentenceFontSize: 18,

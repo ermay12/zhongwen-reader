@@ -2,9 +2,9 @@ import BookCard from '@/components/BookCard';
 import CreateBookModal from '@/components/CreateBookModal';
 import CreateMenuFab from '@/components/CreateMenuFab';
 import CreateStoryModal from '@/components/CreateStoryModal';
-import { sharedModalStyles as ms } from '@/components/sharedModalStyles';
+import { useSharedModalStyles } from '@/components/sharedModalStyles';
 import StoryCard from '@/components/StoryCard';
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { stories as staticStories } from '@/data/storyIndex';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserBooks } from '@/hooks/useUserBooks';
@@ -33,6 +33,9 @@ type PendingDelete =
   | { kind: 'book'; book: Book };
 
 export default function HomeScreen() {
+  const colors = useColors();
+  const styles = useStyles();
+  const ms = useSharedModalStyles();
   const { getProgress, hasProgress, isLoaded: progressLoaded } = useStoryProgress();
   const {
     userStories,
@@ -115,7 +118,7 @@ export default function HomeScreen() {
   if (!progressLoaded || !userStoriesLoaded || !userBooksLoaded) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator size="large" color={Colors.primary} />
+        <ActivityIndicator size="large" color={colors.tint} />
       </View>
     );
   }
@@ -197,10 +200,10 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
   },
   listContent: {
     padding: 16,
@@ -208,21 +211,21 @@ const styles = StyleSheet.create({
   },
   loading: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
   },
   header: {
     fontSize: 22,
     fontWeight: '600',
-    color: Colors.text,
+    color: colors.text,
     marginBottom: 16,
   },
   sectionHeader: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
-    backgroundColor: Colors.background,
+    color: colors.text,
+    backgroundColor: colors.background,
     marginBottom: 12,
   },
   sectionHeaderTop: {
@@ -236,7 +239,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   deleteCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 20,
     width: '100%',
@@ -250,11 +253,11 @@ const styles = StyleSheet.create({
   deleteTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.text,
+    color: colors.text,
   },
   deleteMessage: {
     fontSize: 14,
-    color: Colors.textSecondary,
+    color: colors.textSecondary,
     marginVertical: 12,
   },
-});
+}));

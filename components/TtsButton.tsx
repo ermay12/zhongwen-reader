@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { makeStyles, useColors } from '@/hooks/useTheme';
 import { useSettings } from '@/hooks/useSettings';
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
@@ -16,6 +16,8 @@ interface TtsButtonProps {
 }
 
 export default function TtsButton({ text, language = 'zh-CN', rate = 0.3, size = 24, onPress }: TtsButtonProps) {
+  const colors = useColors();
+  const styles = useStyles();
   const { settings } = useSettings();
 
   const handlePress = () => {
@@ -36,18 +38,18 @@ export default function TtsButton({ text, language = 'zh-CN', rate = 0.3, size =
         pressed && styles.pressed,
       ]}
     >
-      <Ionicons name="volume-high" size={size} color={Colors.textLight} />
+      <Ionicons name="volume-high" size={size} color={colors.textLight} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((colors) => StyleSheet.create({
   button: {
-    backgroundColor: Colors.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pressed: {
     opacity: 0.6,
   },
-});
+}));
