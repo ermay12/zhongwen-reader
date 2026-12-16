@@ -1,0 +1,101 @@
+# Builds the Android app on every push to main and publishes it as a GitHub
+# release, with the APK attached.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One build at a time. If several pushes queue up, only the newest is built.
+concurrency:
+  group: release
+
+env:
+  # SHA-256 of the certificate every installed copy of the app is signed with:
+  # the standard debug key that `expo prebuild` puts in android/app. Android only
+  # installs an update over the app when this matches. With a different key,
+  # people would have to uninstall first, which erases their stories and progress.
+  SIGNING_CERT: fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # versionCode is deliberately left alone (always 1). Raising it here would
+      # make Android refuse a local `expo run:android` build as a downgrade.
+      VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release notes list commits since the last tag
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      # Also packs the stroke-order SVGs, through the `prepare` script.
+      - run: npm ci
+
+      - name: Check types and lint
+        run: |
+          npx tsc --noEmit
+          npm run lint
+
+      - name: Generate the Android project
+        run: |
+          node -e '
+            const fs = require("fs");
+            const config = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            config.expo.version = process.env.VERSION;
+            fs.writeFileSync("app.json", JSON.stringify(config, null, 2));
+          '
+          npx expo prebuild --platform android --no-install
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: package-lock.json
+
+      # arm64 only: every Android phone from the last several years, and a much
+      # faster build than all four architectures.
+      - name: Build the APK
+        working-directory: android
+        run: >
+          ./gradlew assembleRelease --no-daemon
+          -PreactNativeArchitectures=arm64-v8a
+          -Pandroid.enablePngCrunchInReleaseBuilds=false
+          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+
+      - name: Check the APK can update installed copies
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          "$apksigner" verify --print-certs "$apk" | tee certs.txt
+          if ! grep -qi "SHA-256 digest: $SIGNING_CERT" certs.txt; then
+            echo "::error::The APK is signed with a different key, so it cannot update installed copies without erasing their data."
+            exit 1
+          fi
+          mv "$apk" "ZhongguoReader-$VERSION.apk"
+
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          {
+            echo "Download the APK below and open it on an Android phone. It installs over an existing copy and keeps your stories and progress."
+            echo
+            echo "### Changes"
+            git log --no-merges --format='- %s' ${previous:+"$previous"..}HEAD | head -20
+          } > notes.md
+          gh release create "v$VERSION" "ZhongguoReader-$VERSION.apk" \
+            --target "$GITHUB_SHA" --title "ZhongguoReader $VERSION" --notes-file notes.md
