@@ -18,7 +18,9 @@ Built with Expo / React Native. Runs on iOS and Android.
 
 ✨ **Generate your own stories and books on demand.** Type _"a folktale about a dumpling that runs away"_ and an AI model writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
 
-🔊 **Optional ElevenLabs narration.** Any story can speak with a real voice instead of TTS.
+🔊 **ElevenLabs narration.** Built-in stories come with a recorded voice, and any story you create can have one too.
+
+🌙 **Dark mode.** Follows your phone, or set it yourself.
 
 🔑 **One key, any model.** A single [OpenRouter](https://openrouter.ai) key covers writing and narration. Good defaults are built in, and you can search and pick any model on OpenRouter.
 
@@ -148,4 +150,4 @@ See `CLAUDE.md` for the full architecture tour.
 
 ## License
 
-This project bundles stroke-order SVGs from [skishore/makemeahanzi](https://github.com/skishore/makemeahanzi), released under the [Arphic Public License](https://en.wikipedia.org/wiki/Arphic_Public_License) (for the font data) and LGPL (for the rest).
+The stroke-order drawings in `assets/svgs-still` come from [makemeahanzi](https://github.com/skishore/makemeahanzi). They are derived from the fonts Arphic PL KaitiM GB and Arphic PL UKai, © 1999 Arphic Technology Co., Ltd., and are distributed under the Arphic Public License, included in full as [`ARPHICPL.TXT`](assets/svgs-still/ARPHICPL.TXT).
