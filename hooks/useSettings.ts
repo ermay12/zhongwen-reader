@@ -45,7 +45,7 @@ const DEFAULT_ELEVENLABS_VOICE_ID = 'W8lBaQb9YIoddhxfQNLP'; // Siqi Liu
 const defaults: Settings = {
   appearance: 'system',
   ttsVoiceIdentifier: null,
-  sentencePlaybackRate: 0.3,
+  sentencePlaybackRate: 0.6,
   sentenceFontSize: 18,
   familiarThreshold: 5,
   autoPlayOnPage: true,
