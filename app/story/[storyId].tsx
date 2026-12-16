@@ -12,7 +12,7 @@ import { useStoryAudio } from '@/hooks/useStoryAudio';
 import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserStories } from '@/hooks/useUserStories';
 import { audioProgressLabel } from '@/lib/audioProgress';
-import { AudioGenerationProgress, estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
+import { AudioGenerationProgress, estimateAudioCost, generateStoryAudio } from '@/lib/generateAudio';
 import { Sentence, Word } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
@@ -33,7 +33,7 @@ export default function StoryScreen() {
   const { getProgress, setProgress, isLoaded } = useStoryProgress();
   const { indexSentence } = useDictionary();
   const { width } = useWindowDimensions();
-  const { settings } = useSettings();
+  const { settings, llm } = useSettings();
   const { hasAudio, setAudio, removeAudio } = useStoryAudio();
 
   const sentences = useMemo(() => story?.sentences ?? [], [story]);
@@ -49,8 +49,8 @@ export default function StoryScreen() {
   const [optionsVisible, setOptionsVisible] = useState(false);
   const hasScrolledToSaved = useRef(false);
 
-  const creditEstimate = useMemo(
-    () => (story ? estimateAudioCredits(story.sentences) : 0),
+  const costEstimate = useMemo(
+    () => (story ? estimateAudioCost(story.sentences) : 0),
     [story],
   );
 
@@ -62,7 +62,7 @@ export default function StoryScreen() {
       const result = await generateStoryAudio(
         storyId,
         story.sentences,
-        settings.elevenLabsApiKey,
+        llm.apiKey,
         settings.elevenLabsVoiceId,
         (progress) => setAudioState({ kind: 'generating', progress }),
       );
@@ -74,7 +74,7 @@ export default function StoryScreen() {
         message: e?.message ?? 'Failed to generate audio.',
       });
     }
-  }, [audioState.kind, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId, story, storyId]);
+  }, [audioState.kind, setAudio, llm.apiKey, settings.elevenLabsVoiceId, story, storyId]);
 
   const handleGenerateAudioFromOptions = useCallback(() => {
     if (audioState.kind === 'generating') return;
@@ -288,10 +288,10 @@ export default function StoryScreen() {
         visible={confirmVisible}
         storyLabel={story.titleTranslation || story.title}
         sentenceCount={story.sentences.length}
-        creditEstimate={creditEstimate}
+        costEstimate={costEstimate}
         voiceId={settings.elevenLabsVoiceId}
         alreadyHasAudio={audioPresent}
-        apiKeyReady={!!settings.elevenLabsApiKey}
+        apiKeyReady={!!llm.apiKey}
         onConfirm={handleConfirm}
         onCancel={() => setConfirmVisible(false)}
         onOpenSettings={handleOpenSettings}

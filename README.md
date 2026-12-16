@@ -16,9 +16,11 @@ Built with Expo / React Native. Runs on iOS and Android.
 
 🐉 **Read short stories sentence-by-sentence.** Every word is tappable, with pinyin, English, and tap-to-pronounce audio. As you mark words as known, the pinyin quietly fades away — the reader itself becomes the deck.
 
-✨ **Generate your own stories and books on demand.** Type _"a folktale about a dumpling that runs away"_ and Claude writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
+✨ **Generate your own stories and books on demand.** Type _"a folktale about a dumpling that runs away"_ and an AI model writes it for you, tokenized into per-word pinyin/English. Multi-chapter books too: outline a storyboard, write chapter 1, then write the next chapter whenever you feel like it.
 
-🔊 **Optional ElevenLabs narration.** Bring your own key and any story can speak with a real voice instead of TTS.
+🔊 **Optional ElevenLabs narration.** Any story can speak with a real voice instead of TTS.
+
+🔑 **One key, any model.** A single [OpenRouter](https://openrouter.ai) key covers writing and narration. Good defaults are built in, and you can search and pick any model on OpenRouter.
 
 🎴 **A reading SRS that hides pinyin as you learn.** Once you've mastered every character in a word, the pinyin disappears for that word everywhere in the app.
 
@@ -66,7 +68,7 @@ Two independent SRS pools: prompt-with-character/answer-with-pinyin, and prompt-
   <img src="docs/screenshots/book_preview.png" alt="Book detail with chapter list" width="260" />
 </p>
 
-Books are multi-chapter narratives. Outline once with Claude, then have the model write the next chapter on demand — each chapter remembers the previous one for continuity.
+Books are multi-chapter narratives. Outline once, then have the model write the next chapter on demand — each chapter remembers the previous one for continuity.
 
 ---
 
@@ -79,7 +81,7 @@ npx expo run:ios          # native iOS dev build (debug)
 npx expo run:android      # native Android dev build (debug)
 ```
 
-Optional: drop a Claude API key into Settings to generate stories/books, and an ElevenLabs key for narration.
+Optional: add an [OpenRouter API key](https://openrouter.ai/settings/keys) in Settings to generate stories, books and narration.
 
 ---
 
@@ -135,9 +137,9 @@ Configuration lives in `eas.json` and `app.json`.
 
 - **Routing:** Expo Router (file-based, nested stacks + tabs).
 - **State:** plain React Context, with everything persisted to AsyncStorage. No Redux, no Zustand, no MMKV.
-- **Story generation:** two-phase — Opus writes a plain-text skeleton, then Sonnet tokenizes each sentence in parallel (with prompt caching on the tokenizer system prompt). Bounded parse-retries feed errors back into the model.
+- **Story generation:** two-phase, through OpenRouter — the "complex task" model writes a plain-text skeleton, then the "basic task" model tokenizes each sentence in parallel. Both are configurable in Settings. Bounded parse-retries feed errors back into the model.
 - **SRS algorithm:** lives in one tiny file (`lib/spacedRepetition.ts`). Weighted-random pick by level, with a cap on the active pool so the working set stays bounded as you accumulate L2 chars.
-- **Audio:** ElevenLabs `with-timestamps` returns character-level alignment, which we walk to derive per-sentence start/end seconds. `expo-audio` does `seekTo + scheduled pause` for sentence playback.
+- **Audio:** ElevenLabs (through OpenRouter) returns character-level timestamps, which we walk to derive per-sentence start/end seconds. `expo-audio` does `seekTo + scheduled pause` for sentence playback.
 - **Stroke-order SVGs:** vendored as static assets and registered via an auto-generated codepoint→require map. The XML is preprocessed at render time to inline `<style>` fills and bake `transform-origin` into a `transform` attribute, since `react-native-svg` honors neither.
 
 See `CLAUDE.md` for the full architecture tour.

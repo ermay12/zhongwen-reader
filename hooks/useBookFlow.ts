@@ -47,7 +47,7 @@ export interface UseBookFlow {
  * render as progress UI.
  */
 export function useBookFlow(): UseBookFlow {
-  const { settings } = useSettings();
+  const { settings, llm } = useSettings();
   const { addUserStory, getStoryById } = useUserStories();
   const { addBook, appendChapterId } = useUserBooks();
   const { setAudio } = useStoryAudio();
@@ -70,10 +70,10 @@ export function useBookFlow(): UseBookFlow {
         setFlow({ kind: 'error', message: 'Please describe the book you want.' });
         return;
       }
-      if (!settings.claudeApiKey) {
+      if (!llm.apiKey) {
         setFlow({
           kind: 'error',
-          message: 'Set your Claude API key in Settings to create books.',
+          message: 'Set your OpenRouter API key in Settings to create books.',
         });
         return;
       }
@@ -99,7 +99,7 @@ export function useBookFlow(): UseBookFlow {
           trimmed,
           chapterCount,
           sentencesPerChapter,
-          settings.claudeApiKey,
+          llm,
         );
         await addBook(book);
         setFlow({
@@ -107,7 +107,7 @@ export function useBookFlow(): UseBookFlow {
           bookTitle: book.titleTranslation,
           chapterNumber: 1,
         });
-        const story = await generateChapter(book, 0, undefined, settings.claudeApiKey, (p) => {
+        const story = await generateChapter(book, 0, undefined, llm, (p) => {
           if (p.phase === 'tokenize') {
             setFlow({
               kind: 'chapter',
@@ -120,7 +120,7 @@ export function useBookFlow(): UseBookFlow {
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
 
-        if (settings.elevenLabsApiKey && settings.elevenLabsVoiceId) {
+        if (settings.narrateNewStories && settings.elevenLabsVoiceId) {
           setFlow({
             kind: 'audio',
             bookTitle: book.titleTranslation,
@@ -130,7 +130,7 @@ export function useBookFlow(): UseBookFlow {
             const audio = await generateStoryAudio(
               story.id,
               story.sentences,
-              settings.elevenLabsApiKey,
+              llm.apiKey,
               settings.elevenLabsVoiceId,
               (progress) =>
                 setFlow({
@@ -166,8 +166,8 @@ export function useBookFlow(): UseBookFlow {
       appendChapterId,
       isBusy,
       setAudio,
-      settings.claudeApiKey,
-      settings.elevenLabsApiKey,
+      llm,
+      settings.narrateNewStories,
       settings.elevenLabsVoiceId,
     ],
   );
@@ -175,10 +175,10 @@ export function useBookFlow(): UseBookFlow {
   const continueBook = useCallback(
     async (book: Book) => {
       if (isBusy) return;
-      if (!settings.claudeApiKey) {
+      if (!llm.apiKey) {
         setFlow({
           kind: 'error',
-          message: 'Set your Claude API key in Settings to write chapters.',
+          message: 'Set your OpenRouter API key in Settings to write chapters.',
         });
         return;
       }
@@ -197,7 +197,7 @@ export function useBookFlow(): UseBookFlow {
           book,
           chapterIdx,
           prevStory,
-          settings.claudeApiKey,
+          llm,
           (p) => {
             if (p.phase === 'tokenize') {
               setFlow({
@@ -212,13 +212,13 @@ export function useBookFlow(): UseBookFlow {
         await addUserStory(story);
         await appendChapterId(book.id, story.id);
 
-        if (settings.elevenLabsApiKey && settings.elevenLabsVoiceId) {
+        if (settings.narrateNewStories && settings.elevenLabsVoiceId) {
           setFlow({ kind: 'audio', bookTitle: book.titleTranslation, chapterNumber });
           try {
             const audio = await generateStoryAudio(
               story.id,
               story.sentences,
-              settings.elevenLabsApiKey,
+              llm.apiKey,
               settings.elevenLabsVoiceId,
               (progress) =>
                 setFlow({
@@ -254,8 +254,8 @@ export function useBookFlow(): UseBookFlow {
       getStoryById,
       isBusy,
       setAudio,
-      settings.claudeApiKey,
-      settings.elevenLabsApiKey,
+      llm,
+      settings.narrateNewStories,
       settings.elevenLabsVoiceId,
     ],
   );

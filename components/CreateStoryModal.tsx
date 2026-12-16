@@ -31,7 +31,7 @@ interface CreateStoryModalProps {
  * the two-phase generation in lib/generateStory and persists via useUserStories.
  */
 export default function CreateStoryModal({ visible, onClose }: CreateStoryModalProps) {
-  const { settings } = useSettings();
+  const { settings, llm } = useSettings();
   const { addUserStory } = useUserStories();
   const { setAudio } = useStoryAudio();
 
@@ -40,7 +40,7 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
   const [creation, setCreation] = useState<CreationState>({ kind: 'idle' });
 
   const isBusy = creation.kind === 'generating';
-  const audioReady = !!settings.elevenLabsApiKey && !!settings.elevenLabsVoiceId;
+  const narrate = settings.narrateNewStories && !!settings.elevenLabsVoiceId;
 
   const handleClose = () => {
     if (isBusy) return;
@@ -55,10 +55,10 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
       setCreation({ kind: 'error', message: 'Please describe the story you want.' });
       return;
     }
-    if (!settings.claudeApiKey) {
+    if (!llm.apiKey) {
       setCreation({
         kind: 'error',
-        message: 'Set your Claude API key in Settings to create stories.',
+        message: 'Set your OpenRouter API key in Settings to create stories.',
       });
       return;
     }
@@ -73,18 +73,18 @@ export default function CreateStoryModal({ visible, onClose }: CreateStoryModalP
 
     setCreation({ kind: 'generating', progress: { phase: 'story' } });
     try {
-      const story = await generateStory(trimmed, settings.claudeApiKey, parsedCount, (progress) => {
+      const story = await generateStory(trimmed, llm, parsedCount, (progress) => {
         setCreation({ kind: 'generating', progress });
       });
       await addUserStory(story);
 
-      if (audioReady) {
+      if (narrate) {
         setCreation({ kind: 'generating', progress: { phase: 'audio' } });
         try {
           const audio = await generateStoryAudio(
             story.id,
             story.sentences,
-            settings.elevenLabsApiKey,
+            llm.apiKey,
             settings.elevenLabsVoiceId,
             (progress) =>
               setCreation({

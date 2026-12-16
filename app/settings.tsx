@@ -1,6 +1,8 @@
+import ModelPickerModal from '@/components/ModelPickerModal';
 import { Colors } from '@/constants/theme';
 import { useSettings } from '@/hooks/useSettings';
 import { useTtsVoices, VoiceOption } from '@/hooks/useTtsVoices';
+import { MODEL_ROLES, ModelRole } from '@/lib/models';
 import {
   FAMILIAR_MAX,
   FAMILIAR_MIN,
@@ -17,15 +19,37 @@ import {
 } from '@/lib/readingSettings';
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
+const MODEL_ROLE_ORDER: ModelRole[] = ['complex', 'basic'];
+
+/** A recommended model's friendly name; any other model shows its id. */
+function modelName(role: ModelRole, id: string): string {
+  const { recommended, defaultModel } = MODEL_ROLES[role];
+  const name = recommended.find((m) => m.id === id)?.name ?? id;
+  return id === defaultModel ? `${name} (default)` : name;
+}
+
 export default function SettingsScreen() {
-  const { settings, setSetting } = useSettings();
+  const { settings, setSetting, llm } = useSettings();
   const { voices, isLoading: loading, selectedVoiceName, selectVoice } = useTtsVoices();
   const [voicesExpanded, setVoicesExpanded] = useState(false);
   const [apiKeyVisible, setApiKeyVisible] = useState(false);
-  const [elevenLabsKeyVisible, setElevenLabsKeyVisible] = useState(false);
+  const [pickingModel, setPickingModel] = useState<ModelRole | null>(null);
+  const modelIds: Record<ModelRole, string> = {
+    complex: llm.complexModel,
+    basic: llm.basicModel,
+  };
+
+  const handleSelectModel = (id: string) => {
+    if (!pickingModel) return;
+    // Choosing the default stores null, so it keeps following future defaults.
+    const value = id === MODEL_ROLES[pickingModel].defaultModel ? null : id;
+    setSetting(pickingModel === 'complex' ? 'complexModel' : 'basicModel', value);
+    setPickingModel(null);
+  };
 
   const handleSelectVoice = (voice: VoiceOption) => selectVoice(voice);
 
@@ -194,15 +218,15 @@ export default function SettingsScreen() {
         </Text>
       </View>
 
-      {/* Claude API Key */}
-      <Text style={styles.sectionHeader}>Claude API Key</Text>
+      {/* OpenRouter API Key */}
+      <Text style={styles.sectionHeader}>OpenRouter API Key</Text>
       <View style={styles.card}>
         <View style={styles.apiKeyRow}>
           <TextInput
             style={styles.apiKeyInput}
-            value={settings.claudeApiKey}
-            onChangeText={(v) => setSetting('claudeApiKey', v)}
-            placeholder="sk-ant-..."
+            value={settings.openRouterApiKey}
+            onChangeText={(v) => setSetting('openRouterApiKey', v.trim())}
+            placeholder="sk-or-..."
             placeholderTextColor={Colors.textSecondary}
             autoCapitalize="none"
             autoCorrect={false}
@@ -211,6 +235,7 @@ export default function SettingsScreen() {
           <Pressable
             onPress={() => setApiKeyVisible((prev) => !prev)}
             style={({ pressed }) => [styles.apiKeyEye, pressed && styles.pressed]}
+            accessibilityLabel={apiKeyVisible ? 'Hide API key' : 'Show API key'}
           >
             <Ionicons
               name={apiKeyVisible ? 'eye-off-outline' : 'eye-outline'}
@@ -220,44 +245,57 @@ export default function SettingsScreen() {
           </Pressable>
         </View>
         <Text style={styles.familiarHint}>
-          Used for generating custom stories. Stored only on this device.
+          Pays for writing stories and for narration. Stored only on this device.
         </Text>
+        <Pressable
+          onPress={() => Linking.openURL(OPENROUTER_KEYS_URL)}
+          style={({ pressed }) => pressed && styles.pressed}
+          accessibilityRole="link"
+        >
+          <Text style={styles.link}>Get a key at openrouter.ai</Text>
+        </Pressable>
       </View>
 
-      {/* ElevenLabs API Key */}
-      <Text style={styles.sectionHeader}>ElevenLabs API Key</Text>
+      {/* AI Models */}
+      <Text style={styles.sectionHeader}>AI Models</Text>
       <View style={styles.card}>
-        <View style={styles.apiKeyRow}>
-          <TextInput
-            style={styles.apiKeyInput}
-            value={settings.elevenLabsApiKey}
-            onChangeText={(v) => setSetting('elevenLabsApiKey', v)}
-            placeholder="sk_..."
-            placeholderTextColor={Colors.textSecondary}
-            autoCapitalize="none"
-            autoCorrect={false}
-            secureTextEntry={!elevenLabsKeyVisible}
-          />
+        {MODEL_ROLE_ORDER.map((role, i) => (
           <Pressable
-            onPress={() => setElevenLabsKeyVisible((prev) => !prev)}
-            style={({ pressed }) => [styles.apiKeyEye, pressed && styles.pressed]}
+            key={role}
+            onPress={() => setPickingModel(role)}
+            style={({ pressed }) => [
+              styles.modelRow,
+              i > 0 && styles.rowDivider,
+              pressed && styles.pressed,
+            ]}
           >
-            <Ionicons
-              name={elevenLabsKeyVisible ? 'eye-off-outline' : 'eye-outline'}
-              size={20}
-              color={Colors.textSecondary}
-            />
+            <View style={styles.rowText}>
+              <Text style={styles.rowTitle}>{MODEL_ROLES[role].title}</Text>
+              <Text style={styles.rowHint}>{MODEL_ROLES[role].description}</Text>
+              <Text style={styles.modelName}>{modelName(role, modelIds[role])}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Colors.textSecondary} />
           </Pressable>
-        </View>
-        <Text style={styles.familiarHint}>
-          Optional. When set, you can generate per-sentence audio for stories and chapters.
-        </Text>
+        ))}
       </View>
 
-      {/* ElevenLabs Voice ID */}
-      <Text style={styles.sectionHeader}>ElevenLabs Voice ID</Text>
+      {/* Narration */}
+      <Text style={styles.sectionHeader}>Narration</Text>
       <View style={styles.card}>
-        <View style={styles.apiKeyRow}>
+        <View style={styles.modelRow}>
+          <View style={styles.rowText}>
+            <Text style={styles.rowTitle}>Narrate new stories</Text>
+            <Text style={styles.rowHint}>
+              Adds a recorded voice to each new story and chapter, for about $0.25 per 200
+              sentences. You can also add it later to any story.
+            </Text>
+          </View>
+          <Switch
+            value={settings.narrateNewStories}
+            onValueChange={(v) => setSetting('narrateNewStories', v)}
+          />
+        </View>
+        <View style={[styles.apiKeyRow, styles.rowDivider]}>
           <TextInput
             style={styles.apiKeyInput}
             value={settings.elevenLabsVoiceId}
@@ -269,7 +307,7 @@ export default function SettingsScreen() {
           />
         </View>
         <Text style={styles.familiarHint}>
-          Default is Siqi Liu (Mandarin). Paste any ElevenLabs voice ID.
+          ElevenLabs voice ID. The default is Siqi Liu (Mandarin).
         </Text>
       </View>
 
@@ -323,6 +361,12 @@ export default function SettingsScreen() {
         )}
       </View>
     </ScrollView>
+    <ModelPickerModal
+      role={pickingModel}
+      selectedId={pickingModel ? modelIds[pickingModel] : ''}
+      onSelect={handleSelectModel}
+      onClose={() => setPickingModel(null)}
+    />
     </SafeAreaView>
   );
 }
@@ -465,6 +509,43 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.primary,
     fontWeight: '500',
+  },
+
+  modelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  rowDivider: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+  },
+  rowText: {
+    flex: 1,
+  },
+  rowTitle: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: Colors.text,
+  },
+  rowHint: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+    marginTop: 2,
+  },
+  modelName: {
+    fontSize: 15,
+    color: Colors.primary,
+    marginTop: 6,
+  },
+  link: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: Colors.primary,
+    textAlign: 'center',
+    paddingBottom: 14,
   },
 
   apiKeyRow: {

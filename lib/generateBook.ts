@@ -6,18 +6,18 @@ import {
   GenerationProgress,
   makeStoryId,
   runSkeletonRequest,
-  STORY_MODEL,
   STORY_TIMEOUT_MS,
   WRITING_EFFORT,
   tokenizeSkeleton,
 } from "./generateStory";
+import { LlmConfig } from "./openRouter";
 
 const STORYBOARD_MAX_ATTEMPTS = 2;
 
 /**
  * Progress for the "start a book" flow:
  *  - storyboard:  outlining the chapter list
- *  - chapter:     writing chapter prose (Opus)
+ *  - chapter:     writing chapter prose
  *  - tokenize:    tokenizing chapter sentences
  */
 export interface BookProgress {
@@ -292,7 +292,7 @@ function makeBookId(title: string): string {
 }
 
 /**
- * Phase 1 of "start a book": ask Opus to outline the book chapter-by-chapter.
+ * Phase 1 of "start a book": outline the book chapter-by-chapter.
  * The returned Book has an empty `chapterStoryIds` — the caller writes chapter 1
  * separately via `generateChapter`.
  */
@@ -300,11 +300,10 @@ export async function generateStoryboard(
   description: string,
   chapterCount: number,
   sentencesPerChapter: number,
-  apiKey: string,
+  llm: LlmConfig,
 ): Promise<Book> {
-  const trimmedKey = apiKey.trim();
-  if (!trimmedKey) {
-    throw new Error("Set your Claude API key in Settings to create books.");
+  if (!llm.apiKey) {
+    throw new Error("Set your OpenRouter API key in Settings to create books.");
   }
   const trimmedDesc = description.trim();
   if (!trimmedDesc) {
@@ -323,12 +322,10 @@ export async function generateStoryboard(
 
   const rounded = Math.round(chapterCount);
   const parsed = await callWithParseRetry({
-    apiKey: trimmedKey,
-    model: STORY_MODEL,
-    system: [{ type: "text", text: STORYBOARD_SYSTEM }],
-    initialMessages: [
-      { role: "user", content: storyboardUserPrompt(trimmedDesc, rounded) },
-    ],
+    apiKey: llm.apiKey,
+    model: llm.complexModel,
+    system: STORYBOARD_SYSTEM,
+    prompt: storyboardUserPrompt(trimmedDesc, rounded),
     maxTokens: 8192,
     maxAttempts: STORYBOARD_MAX_ATTEMPTS,
     timeoutMs: STORY_TIMEOUT_MS,
@@ -458,12 +455,11 @@ export async function generateChapter(
   book: Book,
   chapterIndex: number,
   prevChapterStory: Story | undefined,
-  apiKey: string,
+  llm: LlmConfig,
   onProgress?: (p: BookProgress) => void,
 ): Promise<Story> {
-  const trimmedKey = apiKey.trim();
-  if (!trimmedKey) {
-    throw new Error("Set your Claude API key in Settings to write chapters.");
+  if (!llm.apiKey) {
+    throw new Error("Set your OpenRouter API key in Settings to write chapters.");
   }
   if (chapterIndex < 0 || chapterIndex >= book.chapters.length) {
     throw new Error(
@@ -482,7 +478,7 @@ export async function generateChapter(
   onProgress?.({ phase: "chapter", chapterNumber });
 
   const skeleton = await runSkeletonRequest(
-    trimmedKey,
+    llm,
     `You are a Chinese language teacher writing chapters of a multi-chapter story for Chinese learners.
 You respond in a strict plain-text format — never JSON, never markdown, never commentary.`,
     chapterUserPrompt(book, chapterIndex, prevChapterStory, sentenceCount),
@@ -493,7 +489,7 @@ You respond in a strict plain-text format — never JSON, never markdown, never 
 
   const sentences = await tokenizeSkeleton(
     skeleton,
-    trimmedKey,
+    llm,
     (p: GenerationProgress) => {
       if (p.phase === "tokenize") {
         onProgress?.({

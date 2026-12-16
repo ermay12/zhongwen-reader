@@ -24,7 +24,7 @@ import { sharedModalStyles as s } from './sharedModalStyles';
 interface ReadingOptionsModalProps {
   visible: boolean;
   onClose: () => void;
-  /** When provided (and an ElevenLabs key is set), an audio action row is rendered. */
+  /** When provided (and an API key is set), an audio action row is rendered. */
   onGenerateAudio?: () => void;
   /** Whether the active context already has audio. Used to label the action. */
   audioPresent?: boolean;
@@ -36,7 +36,7 @@ interface ReadingOptionsModalProps {
  * Reading-options sheet opened from the story reader and book preview headers.
  * Surfaces a curated subset of Settings (playback speed, font size, familiar
  * threshold, TTS voice, auto-play) so the user can tune the reading experience
- * without leaving the page. Optionally exposes an ElevenLabs "generate audio"
+ * without leaving the page. Optionally exposes a narration "generate audio"
  * action — only rendered when a handler is passed and an API key is set —
  * and a "clear audio" action when audio is present, which reverts playback
  * to device TTS.
@@ -48,7 +48,7 @@ export default function ReadingOptionsModal({
   audioPresent,
   onClearAudio,
 }: ReadingOptionsModalProps) {
-  const { settings, setSetting } = useSettings();
+  const { settings, llm, setSetting } = useSettings();
   const { voices, selectedVoiceName, selectVoice } = useTtsVoices();
   const [voicesExpanded, setVoicesExpanded] = useState(false);
 
@@ -83,7 +83,7 @@ export default function ReadingOptionsModal({
   const familiarAtMin = settings.familiarThreshold <= FAMILIAR_MIN;
   const familiarAtMax = settings.familiarThreshold >= FAMILIAR_MAX;
 
-  const elevenLabsReady = !!settings.elevenLabsApiKey;
+  const apiKeyReady = !!llm.apiKey;
 
   return (
     <ModalCard
@@ -202,11 +202,11 @@ export default function ReadingOptionsModal({
           )}
         </View>
 
-        {/* Audio actions — Generate is gated on an ElevenLabs key, Clear only on audio being present. */}
-        {((elevenLabsReady && onGenerateAudio) || (audioPresent && onClearAudio)) && (
+        {/* Audio actions — Generate is gated on an API key, Clear only on audio being present. */}
+        {((apiKeyReady && onGenerateAudio) || (audioPresent && onClearAudio)) && (
           <>
             <View style={styles.divider} />
-            {elevenLabsReady && onGenerateAudio && (
+            {apiKeyReady && onGenerateAudio && (
               <Pressable
                 onPress={onGenerateAudio}
                 style={({ pressed }) => [styles.audioAction, pressed && s.pressed]}

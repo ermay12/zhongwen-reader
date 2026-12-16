@@ -1,16 +1,11 @@
 import { Sentence, Story, Word } from "@/types/story";
+import { callChat, ChatMessage, Effort, LlmConfig } from "./openRouter";
 
-const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
-const ANTHROPIC_VERSION = "2023-06-01";
-export const STORY_MODEL = "claude-opus-5";
-export const TOKENIZE_MODEL = "claude-sonnet-5";
-export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 export const WRITING_EFFORT: Effort = "medium";
 const TOKENIZE_EFFORT: Effort = "medium";
 const TOKENIZE_CONCURRENCY = 6;
 const SKELETON_MAX_ATTEMPTS = 2;
 const TOKENIZE_MAX_ATTEMPTS = 4;
-const REQUEST_TIMEOUT_MS = 120_000;
 export const STORY_TIMEOUT_MS = 300_000;
 export const CHAPTER_TIMEOUT_MS = 600_000;
 
@@ -33,98 +28,6 @@ export interface Skeleton {
   sentences: SkeletonSentence[];
 }
 
-interface ContentBlock {
-  type: string;
-  text?: string;
-}
-
-interface AnthropicResponse {
-  content: ContentBlock[];
-  stop_reason?: string;
-  error?: { type: string; message: string };
-}
-
-export interface AnthropicRequestMessage {
-  role: "user" | "assistant";
-  content: string;
-}
-
-export interface AnthropicRequestSystemBlock {
-  type: "text";
-  text: string;
-  cache_control?: { type: "ephemeral" };
-}
-
-export async function callAnthropic(
-  apiKey: string,
-  model: string,
-  system: AnthropicRequestSystemBlock[],
-  messages: AnthropicRequestMessage[],
-  maxTokens: number,
-  timeoutMs: number = REQUEST_TIMEOUT_MS,
-  effort?: Effort,
-): Promise<string> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-  let response: Response;
-  let bodyText: string;
-  try {
-    response = await fetch(ANTHROPIC_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": ANTHROPIC_VERSION,
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: maxTokens,
-        system,
-        messages,
-        ...(effort ? { output_config: { effort } } : {}),
-      }),
-      signal: controller.signal,
-    });
-    bodyText = await response.text();
-  } catch (e: any) {
-    if (e?.name === "AbortError") {
-      throw new Error(
-        `Claude API call timed out after ${Math.round(timeoutMs / 1000)}s — check your network`,
-      );
-    }
-    throw new Error(`Network error calling Claude: ${e?.message ?? e}`);
-  } finally {
-    clearTimeout(timeoutId);
-  }
-
-  let parsed: AnthropicResponse;
-  try {
-    parsed = JSON.parse(bodyText);
-  } catch {
-    throw new Error(
-      `Claude returned non-JSON response (${response.status}): ${bodyText.slice(0, 200)}`,
-    );
-  }
-
-  if (!response.ok || parsed.error) {
-    const msg = parsed.error?.message ?? `HTTP ${response.status}`;
-    throw new Error(`Claude API error: ${msg}`);
-  }
-
-  const text = (parsed.content ?? [])
-    .filter((b) => b.type === "text" && typeof b.text === "string")
-    .map((b) => b.text as string)
-    .join("");
-  if (!text) throw new Error("Claude returned an empty response");
-  if (parsed.stop_reason === "max_tokens") {
-    throw new Error(
-      `Claude ran out of output room (hit the ${maxTokens}-token cap) and the response was cut off. Try generating fewer sentences.`,
-    );
-  }
-  return text;
-}
-
 /**
  * Call the model and parse the response, retrying with the prior bad response
  * fed back as feedback if parsing fails.
@@ -132,53 +35,32 @@ export async function callAnthropic(
 export async function callWithParseRetry<T>(params: {
   apiKey: string;
   model: string;
-  system: AnthropicRequestSystemBlock[];
-  initialMessages: AnthropicRequestMessage[];
+  system: string;
+  prompt: string;
   maxTokens: number;
   maxAttempts: number;
   parse: (raw: string) => T;
   /** Extra instruction appended to the retry prompt. */
-  retryHint?: string;
-  /** Per-call abort budget; defaults to the short REQUEST_TIMEOUT_MS. */
+  retryHint: string;
+  /** Per-call abort budget; defaults to callChat's short one. */
   timeoutMs?: number;
-  /** Thinking/spend level; defaults to the API's own default when omitted. */
-  effort?: Effort;
+  effort: Effort;
 }): Promise<T> {
-  const {
-    apiKey,
-    model,
-    system,
-    initialMessages,
-    maxTokens,
-    maxAttempts,
-    parse,
-    retryHint,
-    timeoutMs,
-    effort,
-  } = params;
-  const messages: AnthropicRequestMessage[] = [...initialMessages];
+  const { prompt, maxAttempts, parse, retryHint, ...request } = params;
+  const messages: ChatMessage[] = [{ role: "user", content: prompt }];
   let lastError: Error | null = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const raw = await callAnthropic(
-      apiKey,
-      model,
-      system,
-      messages,
-      maxTokens,
-      timeoutMs,
-      effort,
-    );
+    const raw = await callChat({ ...request, messages });
     try {
       return parse(raw);
     } catch (e: any) {
       lastError = e instanceof Error ? e : new Error(String(e));
-      if (attempt >= maxAttempts) break;
       messages.push({ role: "assistant", content: raw });
       messages.push({
         role: "user",
         content: `Your previous response could not be parsed: ${lastError.message}
 
-Please resend in the exact required format.${retryHint ? " " + retryHint : ""}`,
+Please resend in the exact required format. ${retryHint}`,
       });
     }
   }
@@ -286,22 +168,22 @@ export function parseSkeleton(raw: string): Skeleton {
 }
 
 /**
- * Run the skeleton-generation phase against Opus with the given prompts and
- * parse the plain-text response back into a Skeleton, retrying on parse error.
+ * Run the skeleton-generation phase on the complex-task model and parse the
+ * plain-text response back into a Skeleton, retrying on parse error.
  */
 export async function runSkeletonRequest(
-  apiKey: string,
-  systemText: string,
+  llm: LlmConfig,
+  system: string,
   userPrompt: string,
   maxAttempts: number = SKELETON_MAX_ATTEMPTS,
   maxTokens: number = 16000,
   timeoutMs: number = STORY_TIMEOUT_MS,
 ): Promise<Skeleton> {
   return callWithParseRetry({
-    apiKey,
-    model: STORY_MODEL,
-    system: [{ type: "text", text: systemText }],
-    initialMessages: [{ role: "user", content: userPrompt }],
+    apiKey: llm.apiKey,
+    model: llm.complexModel,
+    system,
+    prompt: userPrompt,
     maxTokens,
     maxAttempts,
     timeoutMs,
@@ -312,8 +194,6 @@ export async function runSkeletonRequest(
   });
 }
 
-// Long, reusable system prompt — cached with ephemeral cache_control so repeated
-// tokenization calls within a few minutes don't re-pay its cost.
 const TOKENIZE_SYSTEM = `You tokenize single Chinese sentences into word tokens for a learner-focused reader app.
 You always respond with a single JSON object and no surrounding prose.
 
@@ -358,7 +238,81 @@ interface TokenizeResponse {
   words: Word[];
 }
 
-function parseTokenizeResponse(raw: string): Word[] {
+/** A character that belongs to a word: hanzi, digits, latin. The rest is punctuation. */
+const WORD_CHAR =
+  /[0-9A-Za-z\u00c0-\u024f\u3007\u3400-\u9fff\uf900-\ufaff\ud800-\udfff]/;
+
+/**
+ * Lay the model's words back over the sentence they came from.
+ *
+ * Only the words are taken from the model. Punctuation and the spaces between
+ * words are rebuilt from the sentence itself, because models (cheaper ones
+ * especially) drop commas, shuffle closing quotes and forget spaces, and the
+ * reader shows exactly what is stored here. A word that doesn't match the text
+ * is a real error, so it throws and the sentence is retried.
+ */
+export function alignWords(words: Word[], sentence: string): Word[] {
+  const out: Word[] = [];
+  let pos = 0;
+
+  const takePunctuation = () => {
+    while (pos < sentence.length && !WORD_CHAR.test(sentence[pos])) {
+      const start = pos++;
+      // Keep doubled marks (…… and ——) together as one token.
+      while (sentence[pos] === sentence[start]) pos++;
+      const mark = sentence.slice(start, pos).trim();
+      if (mark) {
+        out.push({
+          chinese: mark,
+          displayPinyin: mark,
+          normalizedPinyin: "",
+          english: mark,
+        });
+      }
+    }
+  };
+
+  for (const word of words) {
+    const letters = [...word.chinese.matchAll(new RegExp(WORD_CHAR, "g"))];
+    if (letters.length === 0) continue;
+    const chinese = word.chinese.slice(
+      letters[0].index,
+      letters[letters.length - 1].index + 1,
+    );
+    takePunctuation();
+    if (!sentence.startsWith(chinese, pos)) {
+      throw new Error(
+        `The words do not add up to the sentence: expected "${sentence.slice(pos, pos + 10)}" but got "${chinese}"`,
+      );
+    }
+    pos += chinese.length;
+    const normalizedPinyin = word.normalizedPinyin
+      .toLowerCase()
+      .replace(/\s+/g, "");
+    if (!normalizedPinyin || !word.displayPinyin.trim()) {
+      throw new Error(`"${chinese}" is missing its pinyin`);
+    }
+    out.push({
+      chinese,
+      displayPinyin: word.displayPinyin.trim(),
+      normalizedPinyin,
+      english: word.english,
+    });
+  }
+  takePunctuation();
+  if (pos < sentence.length) {
+    throw new Error(
+      `The words stop before the end of the sentence; missing "${sentence.slice(pos)}"`,
+    );
+  }
+
+  return out.map((word, i) => {
+    const spaced = word.normalizedPinyin && out[i + 1]?.normalizedPinyin;
+    return spaced ? { ...word, displayPinyin: word.displayPinyin + " " } : word;
+  });
+}
+
+function parseTokenizeResponse(raw: string, sentence: string): Word[] {
   let parsed: TokenizeResponse;
   try {
     parsed = JSON.parse(extractJson(raw)) as TokenizeResponse;
@@ -380,31 +334,23 @@ function parseTokenizeResponse(raw: string): Word[] {
       );
     }
   }
-  return parsed.words;
+  return alignWords(parsed.words, sentence);
 }
 
 async function tokenizeSentence(
   chinese: string,
   english: string,
-  apiKey: string,
+  llm: LlmConfig,
 ): Promise<Word[]> {
   return callWithParseRetry({
-    apiKey,
-    model: TOKENIZE_MODEL,
-    system: [
-      {
-        type: "text",
-        text: TOKENIZE_SYSTEM,
-        cache_control: { type: "ephemeral" },
-      },
-    ],
-    initialMessages: [
-      { role: "user", content: tokenizeUserPrompt(chinese, english) },
-    ],
+    apiKey: llm.apiKey,
+    model: llm.basicModel,
+    system: TOKENIZE_SYSTEM,
+    prompt: tokenizeUserPrompt(chinese, english),
     maxTokens: 8000,
     maxAttempts: TOKENIZE_MAX_ATTEMPTS,
     effort: TOKENIZE_EFFORT,
-    parse: parseTokenizeResponse,
+    parse: (raw) => parseTokenizeResponse(raw, chinese),
     retryHint:
       "Return ONLY the JSON object, no markdown fences, no commentary.",
   });
@@ -415,7 +361,7 @@ async function tokenizeSentence(
  */
 export async function tokenizeSkeleton(
   skeleton: Skeleton,
-  apiKey: string,
+  llm: LlmConfig,
   onProgress?: (p: GenerationProgress) => void,
 ): Promise<Sentence[]> {
   const total = skeleton.sentences.length;
@@ -436,7 +382,7 @@ export async function tokenizeSkeleton(
         results[i] = await tokenizeSentence(
           skeleton.sentences[i].chinese,
           skeleton.sentences[i].english,
-          apiKey,
+          llm,
         );
         done++;
         onProgress?.({ phase: "tokenize", current: done, total });
@@ -486,19 +432,18 @@ export function makeStoryId(title: string, prefix: string = "user"): string {
 }
 
 /**
- * Generate a user story using the Claude API.
- * Phase 1: ask Opus for a plain-text skeleton (title + alternating Chinese/English lines).
- * Phase 2: ask Sonnet to tokenize each sentence in parallel (with prompt caching + bounded retries).
+ * Generate a user story.
+ * Phase 1: the complex-task model writes a plain-text skeleton (title + alternating Chinese/English lines).
+ * Phase 2: the basic-task model tokenizes each sentence in parallel, with bounded retries.
  */
 export async function generateStory(
   description: string,
-  apiKey: string,
+  llm: LlmConfig,
   sentenceCount: number,
   onProgress?: (p: GenerationProgress) => void,
 ): Promise<Story> {
-  const trimmedKey = apiKey.trim();
-  if (!trimmedKey) {
-    throw new Error("Set your Claude API key in Settings to create stories.");
+  if (!llm.apiKey) {
+    throw new Error("Set your OpenRouter API key in Settings to create stories.");
   }
   const trimmedDesc = description.trim();
   if (!trimmedDesc) {
@@ -514,12 +459,12 @@ export async function generateStory(
 
   onProgress?.({ phase: "story" });
   const skeleton = await runSkeletonRequest(
-    trimmedKey,
+    llm,
     SKELETON_SYSTEM,
     skeletonUserPrompt(trimmedDesc, Math.round(sentenceCount)),
   );
 
-  const sentences = await tokenizeSkeleton(skeleton, trimmedKey, onProgress);
+  const sentences = await tokenizeSkeleton(skeleton, llm, onProgress);
 
   return {
     id: makeStoryId(skeleton.titleTranslation || skeleton.title),

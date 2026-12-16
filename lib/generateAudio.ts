@@ -2,19 +2,20 @@ import { Directory, File, FileHandle, Paths } from "expo-file-system";
 
 import { SentenceAudioRange, StoryAudio } from "@/types/audio";
 import { Sentence } from "@/types/story";
-import type * as ElevenLabs from "@elevenlabs/elevenlabs-js/api";
-import { TextToSpeechClient } from "@elevenlabs/elevenlabs-js/api/resources/textToSpeech/client/Client";
-import {
-  ElevenLabsError,
-  ElevenLabsTimeoutError,
-} from "@elevenlabs/elevenlabs-js/errors";
+import { describeError, openRouterFetch, withRetry } from "./openRouter";
 
-const MODEL_ID = "eleven_v3";
+const MODEL_ID = "elevenlabs/eleven-v3";
+/** OpenRouter's price for MODEL_ID. Only used for the estimate shown up front. */
+const USD_PER_CHARACTER = 80 / 1_000_000;
 const LANGUAGE_CODE = "zh";
 const SENTENCE_SEPARATOR = "\n";
 const REQUEST_TIMEOUT_MS = 1_000_000;
-/** Pinned: the per-chunk time offsets are byte-derived, which needs a known CBR. */
-const OUTPUT_FORMAT = "mp3_44100_128";
+/**
+ * The per-chunk time offsets are byte-derived, which needs a known CBR.
+ * OpenRouter's "mp3" is 44.1 kHz / 128 kbps for ElevenLabs but has no way to pin
+ * the bitrate, so `appendChunkAudio` checks it on every chunk.
+ */
+const OUTPUT_FORMAT = "mp3";
 const MP3_BITS_PER_SECOND = 128_000;
 
 /**
@@ -59,7 +60,18 @@ export interface AudioGenerationProgress {
   chunkCount: number;
 }
 
-type Alignment = ElevenLabs.CharacterAlignmentResponseModel;
+/** When each character of the request text is spoken, in order. */
+interface Alignment {
+  characters: string[];
+  characterStartTimesSeconds: number[];
+  characterEndTimesSeconds: number[];
+}
+
+interface ChunkSpeech {
+  /** The mp3 in order, each piece separately base64-encoded. */
+  audioBase64: string[];
+  alignment: Alignment;
+}
 
 interface AudioChunk {
   /** Sentence range sent to the model, `[start, end)`. */
@@ -68,15 +80,6 @@ interface AudioChunk {
   /** Sentence range this chunk's rendition is the one we keep, `[keepStart, keepEnd)`. */
   keepStart: number;
   keepEnd: number;
-}
-
-let cachedClient: { apiKey: string; client: TextToSpeechClient } | null = null;
-
-function getClient(apiKey: string): TextToSpeechClient {
-  if (cachedClient?.apiKey === apiKey) return cachedClient.client;
-  const client = new TextToSpeechClient({ apiKey, maxRetries: 0 });
-  cachedClient = { apiKey, client };
-  return client;
 }
 
 /**
@@ -170,47 +173,28 @@ function buildChunkText(
 }
 
 /**
- * Estimate the ElevenLabs character credits a generation will consume. Billing
- * is per character sent and the overlap between chunks is sent twice, so this
- * sums the chunks rather than the story.
+ * Estimate what a generation will cost in US dollars. Billing is per character
+ * sent and the overlap between chunks is sent twice, so this sums the chunks
+ * rather than the story.
  */
-export function estimateAudioCredits(sentences: Sentence[]): number {
-  return buildChunks(sentences).reduce(
+export function estimateAudioCost(sentences: Sentence[]): number {
+  const characters = buildChunks(sentences).reduce(
     (total, chunk) => total + buildChunkText(sentences, chunk).text.length,
     0,
   );
+  return characters * USD_PER_CHARACTER;
 }
 
-function isUsableAlignment(
-  a: Alignment | undefined,
-  fullText: string,
-): a is Alignment {
-  return (
-    !!a &&
-    Array.isArray(a.characters) &&
-    Array.isArray(a.characterStartTimesSeconds) &&
-    Array.isArray(a.characterEndTimesSeconds) &&
-    a.characters.length === fullText.length &&
-    a.characterStartTimesSeconds.length === fullText.length &&
-    a.characterEndTimesSeconds.length === fullText.length
-  );
-}
-
-function pickAlignment(
-  payload: ElevenLabs.AudioWithTimestampsResponse,
-  fullText: string,
-): Alignment {
-  const got = payload.alignment?.characters?.length;
-  if (isUsableAlignment(payload.alignment, fullText)) return payload.alignment;
-  if (isUsableAlignment(payload.normalizedAlignment, fullText)) {
-    return payload.normalizedAlignment;
+function assertAlignmentMatches(alignment: Alignment, text: string): void {
+  const got = alignment.characters.length;
+  if (got === 0) {
+    throw new Error("The narration came back without any timing data.");
   }
-  if (got == null) {
-    throw new Error("ElevenLabs response missing alignment data.");
+  if (got !== text.length) {
+    throw new Error(
+      `Alignment length (${got}) does not match input text length (${text.length}). Cannot map sentences.`,
+    );
   }
-  throw new Error(
-    `Alignment length (${got}) does not match input text length (${fullText.length}). Cannot map sentences.`,
-  );
 }
 
 /** Whitelist, so an unrecognized symbol counts as silent rather than speech. */
@@ -348,20 +332,6 @@ function assertUsableTimestamps(
   }
 }
 
-function readErrorBody(body: unknown): string | null {
-  if (typeof body === "string") return body || null;
-  if (body && typeof body === "object") {
-    const detail = (body as { detail?: unknown }).detail;
-    if (typeof detail === "string") return detail;
-    if (detail && typeof detail === "object") {
-      const d = detail as { message?: string; status?: string };
-      if (d.message) return d.message;
-      if (d.status) return d.status;
-    }
-  }
-  return null;
-}
-
 function getAudioDir(): Directory {
   const dir = new Directory(Paths.document, "audio");
   if (!dir.exists) dir.create({ intermediates: true });
@@ -387,11 +357,11 @@ export function deleteAudioFile(storyId: string): void {
   }
 }
 
-/** Bytes a base64 payload decodes to, or -1 if it isn't well-formed base64. */
-function base64ByteLength(b64: string): number {
-  if (b64.length === 0 || b64.length % 4 !== 0) return -1;
-  const padding = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
-  return (b64.length / 4) * 3 - padding;
+function decodeBase64(b64: string): Uint8Array {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
 }
 
 /** MPEG-1/2/2.5 Layer III bitrate tables, indexed by the header's bitrate bits. */
@@ -406,6 +376,34 @@ const MPEG_SAMPLE_RATES: Record<number, number[]> = {
   2: [22050, 24000, 16000], // MPEG-2
   0: [11025, 12000, 8000], // MPEG-2.5
 };
+
+/** Bitrate and byte length of the mp3 frame starting at `frame[0]`, if it is one. */
+function parseFrameHeader(
+  frame: Uint8Array,
+): { bitsPerSecond: number; frameLength: number } | null {
+  if (frame.length < 4) return null;
+  if (frame[0] !== 0xff || (frame[1] & 0xe0) !== 0xe0) return null;
+
+  const version = (frame[1] >> 3) & 0x03;
+  const layer = (frame[1] >> 1) & 0x03;
+  const bitrateIndex = (frame[2] >> 4) & 0x0f;
+  const rateIndex = (frame[2] >> 2) & 0x03;
+  const padding = (frame[2] >> 1) & 0x01;
+  // Layer III only, and neither field may hold its reserved value.
+  if (version === 1 || layer !== 1) return null;
+  if (bitrateIndex === 0 || bitrateIndex === 15 || rateIndex === 3) return null;
+
+  const mpeg1 = version === 3;
+  const bitsPerSecond =
+    (mpeg1 ? MPEG1_L3_BITRATES : MPEG2_L3_BITRATES)[bitrateIndex] * 1000;
+  const sampleRate = MPEG_SAMPLE_RATES[version]?.[rateIndex];
+  if (!bitsPerSecond || !sampleRate) return null;
+
+  const samples = mpeg1 ? 1152 : 576;
+  const frameLength =
+    Math.floor((samples / 8) * (bitsPerSecond / sampleRate)) + padding;
+  return { bitsPerSecond, frameLength };
+}
 
 /**
  * Byte length of the leading non-audio prefix: an ID3v2 tag plus, crucially, a
@@ -436,29 +434,9 @@ function readNonAudioPrefix(handle: FileHandle): number {
 
   handle.offset = prefix;
   const frame = handle.readBytes(1024);
-  if (frame.length < 4) return prefix;
-  if (frame[0] !== 0xff || (frame[1] & 0xe0) !== 0xe0) return prefix;
-
-  const version = (frame[1] >> 3) & 0x03;
-  const layer = (frame[1] >> 1) & 0x03;
-  const bitrateIndex = (frame[2] >> 4) & 0x0f;
-  const rateIndex = (frame[2] >> 2) & 0x03;
-  const padding = (frame[2] >> 1) & 0x01;
-  // Layer III only, and neither field may hold its reserved value.
-  if (version === 1 || layer !== 1) return prefix;
-  if (bitrateIndex === 0 || bitrateIndex === 15 || rateIndex === 3) {
-    return prefix;
-  }
-
-  const mpeg1 = version === 3;
-  const bitrate =
-    (mpeg1 ? MPEG1_L3_BITRATES : MPEG2_L3_BITRATES)[bitrateIndex] * 1000;
-  const sampleRate = MPEG_SAMPLE_RATES[version]?.[rateIndex];
-  if (!bitrate || !sampleRate) return prefix;
-
-  const samples = mpeg1 ? 1152 : 576;
-  const frameLength =
-    Math.floor((samples / 8) * (bitrate / sampleRate)) + padding;
+  const header = parseFrameHeader(frame);
+  if (!header) return prefix;
+  const { frameLength } = header;
   if (frameLength < 4 || frameLength > frame.length) return prefix;
 
   // "Xing" or "Info" anywhere inside that first frame.
@@ -473,8 +451,8 @@ function readNonAudioPrefix(handle: FileHandle): number {
 
 /**
  * Append one chunk's mp3 to the story file and return the seconds of audio it
- * added. The API hands back base64, so it goes to a scratch file first — that
- * decodes natively instead of materializing megabytes of bytes in JS.
+ * added. The pieces go to a scratch file first, so the chunk's own prefix can be
+ * dropped and its size checked before it touches the story file.
  *
  * Both writes are checked against the file's real size on disk. A partial write
  * is invisible now but fatal at playback: the timestamps still describe the
@@ -489,25 +467,43 @@ function appendChunkAudio(
   file: File,
   storyId: string,
   index: number,
-  audioBase64: string,
+  audioBase64: string[],
 ): number {
   const scratch = new File(getAudioDir(), `${storyId}.part${index}.tmp`);
   try {
     if (scratch.exists) scratch.delete();
     scratch.create();
-    scratch.write(audioBase64, { encoding: "base64" });
+    let expected = 0;
+    const out = scratch.open();
+    try {
+      // Decoded one piece at a time: each carries its own padding, so joining
+      // the base64 text first would corrupt everything after the first join.
+      for (const piece of audioBase64) {
+        const bytes = decodeBase64(piece);
+        out.writeBytes(bytes);
+        expected += bytes.length;
+      }
+    } finally {
+      out.close();
+    }
 
     const scratchBytes = scratch.size;
-    const expected = base64ByteLength(audioBase64);
-    if (expected >= 0 && scratchBytes !== expected) {
+    if (scratchBytes !== expected) {
       throw new Error(
-        `Audio part ${index + 1} only wrote ${scratchBytes} of ${expected} bytes to disk, so the audio is incomplete. This is a device storage problem, not an ElevenLabs one — check free space and try again.`,
+        `Audio part ${index + 1} only wrote ${scratchBytes} of ${expected} bytes to disk, so the audio is incomplete. This is a device storage problem, not a network one — check free space and try again.`,
       );
     }
 
     const src = scratch.open();
     try {
       const skip = readNonAudioPrefix(src);
+      src.offset = skip;
+      const bitrate = parseFrameHeader(src.readBytes(4))?.bitsPerSecond;
+      if (bitrate !== MP3_BITS_PER_SECOND) {
+        throw new Error(
+          `The narration came back as ${bitrate ? `${bitrate / 1000} kbps` : "unrecognized"} audio instead of ${MP3_BITS_PER_SECOND / 1000} kbps mp3, so sentence timings would be wrong.`,
+        );
+      }
       const sizeBefore = file.size;
       const target = file.open();
       try {
@@ -544,56 +540,100 @@ function appendChunkAudio(
   }
 }
 
+type SpeechEvent =
+  | { type: "speech.audio.delta"; audio: string }
+  | {
+      type: "speech.timestamps.delta";
+      characters?: { text: string; start: number; end: number }[];
+    }
+  | { type: "speech.audio.done" }
+  | { type: "error"; error?: { message?: string; code?: number } };
+
+/** Collect a finished `stream_format: "sse"` body into audio plus alignment. */
+export function parseSpeechStream(body: string): ChunkSpeech {
+  const audioBase64: string[] = [];
+  const alignment: Alignment = {
+    characters: [],
+    characterStartTimesSeconds: [],
+    characterEndTimesSeconds: [],
+  };
+  let finished = false;
+
+  for (const line of body.split("\n")) {
+    if (!line.startsWith("data:")) continue;
+    const data = line.slice(5).trim();
+    if (!data || data === "[DONE]") continue;
+    let event: SpeechEvent;
+    try {
+      event = JSON.parse(data) as SpeechEvent;
+    } catch {
+      break; // the connection dropped mid-line; reported as unfinished below
+    }
+    switch (event.type) {
+      case "speech.audio.delta":
+        if (event.audio) audioBase64.push(event.audio);
+        break;
+      case "speech.timestamps.delta":
+        for (const c of event.characters ?? []) {
+          alignment.characters.push(c.text);
+          alignment.characterStartTimesSeconds.push(c.start);
+          alignment.characterEndTimesSeconds.push(c.end);
+        }
+        break;
+      case "speech.audio.done":
+        finished = true;
+        break;
+      case "error":
+        throw new Error(
+          describeError(event.error?.code ?? 502, event.error, MODEL_ID),
+        );
+    }
+  }
+
+  if (!finished) {
+    throw new Error("The narration was cut off partway. Try again.");
+  }
+  if (audioBase64.length === 0) {
+    throw new Error("The narration came back without any audio.");
+  }
+  return { audioBase64, alignment };
+}
+
+/**
+ * Asks for an event stream even though the body is only read once it is whole.
+ * A full chunk takes over a minute to voice; the plain timed response sends
+ * nothing at all until then, long enough for a gateway to give up on it, and is
+ * capped at 10 MiB. The stream starts within a second and has no cap.
+ *
+ * Retrying is safe for the same reason: a failing status code arrives before
+ * any speech has been produced, so nothing is paid for twice.
+ */
 async function requestChunk(
   apiKey: string,
   voiceId: string,
   text: string,
-): Promise<ElevenLabs.AudioWithTimestampsResponse> {
-  // Our own signal, not the SDK's `timeoutInSeconds`: the SDK clears its timer
-  // once the response headers land, so a stall while streaming the (large)
-  // base64 body would escape it. `timeoutInSeconds` is still set so it doesn't
-  // cut in at its 240s default before we do.
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    return await getClient(apiKey).convertWithTimestamps(
-      voiceId,
-      {
-        text,
-        modelId: MODEL_ID,
-        languageCode: LANGUAGE_CODE,
-        outputFormat: OUTPUT_FORMAT,
+): Promise<ChunkSpeech> {
+  const body = await withRetry(() =>
+    openRouterFetch({
+      apiKey,
+      path: "/audio/speech",
+      timeoutMs: REQUEST_TIMEOUT_MS,
+      body: {
+        model: MODEL_ID,
+        input: text,
+        voice: voiceId,
+        response_format: OUTPUT_FORMAT,
+        stream_format: "sse",
+        timestamp_granularities: ["character"],
+        provider: { options: { elevenlabs: { language_code: LANGUAGE_CODE } } },
       },
-      {
-        abortSignal: controller.signal,
-        timeoutInSeconds: Math.ceil(REQUEST_TIMEOUT_MS / 1000),
-      },
-    );
-  } catch (e: any) {
-    if (
-      controller.signal.aborted ||
-      e?.name === "AbortError" ||
-      e instanceof ElevenLabsTimeoutError
-    ) {
-      throw new Error(
-        `ElevenLabs call timed out after ${Math.round(REQUEST_TIMEOUT_MS / 1000)}s — check your network and try again.`,
-      );
-    }
-    // The SDK wraps transport failures in ElevenLabsError too, so the status
-    // code is what separates "the API said no" from "we never got there".
-    if (e instanceof ElevenLabsError && e.statusCode != null) {
-      throw new Error(
-        `ElevenLabs API error (${e.statusCode}): ${readErrorBody(e.body) ?? e.message}`,
-      );
-    }
-    throw new Error(`Network error calling ElevenLabs: ${e?.message ?? e}`);
-  } finally {
-    clearTimeout(timeoutId);
-  }
+    }),
+  );
+  return parseSpeechStream(body);
 }
 
 /**
- * Generate ElevenLabs audio for a story/chapter and derive per-sentence
+ * Generate narration for a story/chapter and derive per-sentence
  * start/end timestamps from the returned character-level alignment.
  *
  * Long stories go out as overlapping chunks (see `buildChunks`) whose audio is
@@ -615,12 +655,12 @@ export async function generateStoryAudio(
   const trimmedKey = apiKey.trim();
   if (!trimmedKey) {
     throw new Error(
-      "Set your ElevenLabs API key in Settings to generate audio.",
+      "Set your OpenRouter API key in Settings to generate audio.",
     );
   }
   const trimmedVoice = voiceId.trim();
   if (!trimmedVoice) {
-    throw new Error("Set an ElevenLabs voice ID in Settings.");
+    throw new Error("Set a narration voice ID in Settings.");
   }
   if (sentences.length === 0) {
     throw new Error("Cannot generate audio for an empty story.");
@@ -629,7 +669,9 @@ export async function generateStoryAudio(
   const chunks = buildChunks(sentences);
   const timestamps = new Array<SentenceAudioRange>(sentences.length);
 
-  const file = getAudioFile(storyId);
+  // Built beside the story's current mp3 and swapped in at the end, so a failed
+  // regeneration (bad key, no credit, no network) leaves the old audio playable.
+  const file = new File(getAudioDir(), `${storyId}.new.mp3`);
   if (file.exists) file.delete();
   file.create();
 
@@ -642,20 +684,18 @@ export async function generateStoryAudio(
         onProgress?.({ phase, chunkIndex: i + 1, chunkCount: chunks.length });
 
       report("request");
-      const payload = await requestChunk(trimmedKey, trimmedVoice, text);
+      const speech = await requestChunk(trimmedKey, trimmedVoice, text);
 
       report("parse");
-      if (!payload.audioBase64 || typeof payload.audioBase64 !== "string") {
-        throw new Error("ElevenLabs response missing audio data.");
-      }
-      const spans = deriveTimestamps(pickAlignment(payload, text), ranges);
+      assertAlignmentMatches(speech.alignment, text);
+      const spans = deriveTimestamps(speech.alignment, ranges);
 
       report("write");
       const chunkSeconds = appendChunkAudio(
         file,
         storyId,
         i,
-        payload.audioBase64,
+        speech.audioBase64,
       );
       assertUsableTimestamps(spans, chunkSeconds);
 
@@ -675,9 +715,11 @@ export async function generateStoryAudio(
         `Internal error: sentence ${missing + 1} was not covered by any audio chunk.`,
       );
     }
+
+    const finished = getAudioFile(storyId);
+    if (finished.exists) finished.delete();
+    file.move(finished);
   } catch (e) {
-    // Never leave a half-written mp3 behind: it would play as a truncated story
-    // rather than falling back to TTS.
     try {
       if (file.exists) file.delete();
     } catch {
@@ -688,7 +730,7 @@ export async function generateStoryAudio(
 
   return {
     storyId,
-    audioPath: file.uri,
+    audioPath: getAudioFileUri(storyId),
     durationSeconds: offsetSeconds,
     sentenceTimestamps: timestamps,
     voiceId: trimmedVoice,

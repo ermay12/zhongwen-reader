@@ -10,7 +10,7 @@ import { useStoryProgress } from '@/hooks/useStoryProgress';
 import { useUserBooks } from '@/hooks/useUserBooks';
 import { useUserStories } from '@/hooks/useUserStories';
 import { audioProgressLabel } from '@/lib/audioProgress';
-import { AudioGenerationProgress, estimateAudioCredits, generateStoryAudio } from '@/lib/generateAudio';
+import { AudioGenerationProgress, estimateAudioCost, generateStoryAudio } from '@/lib/generateAudio';
 import { ChapterSummary } from '@/types/book';
 import { Story } from '@/types/story';
 import { Ionicons } from '@expo/vector-icons';
@@ -82,7 +82,7 @@ export default function BookDetailScreen() {
   const { getStoryById } = useUserStories();
   const { getProgress, hasProgress } = useStoryProgress();
   const { flow, isBusy, continueBook, reset } = useBookFlow();
-  const { settings } = useSettings();
+  const { settings, llm } = useSettings();
   const { hasAudio, setAudio } = useStoryAudio();
 
   // Per-chapter audio-only generation state, keyed by storyId.
@@ -94,7 +94,7 @@ export default function BookDetailScreen() {
   const [confirmStory, setConfirmStory] = useState<Story | null>(null);
   const [optionsVisible, setOptionsVisible] = useState(false);
 
-  const elevenLabsReady = !!settings.elevenLabsApiKey;
+  const apiKeyReady = !!llm.apiKey;
 
   // Reset transient flow state when leaving the screen so re-entering doesn't
   // show a stale "Wrote …" or error message from a previous visit.
@@ -120,7 +120,7 @@ export default function BookDetailScreen() {
         const result = await generateStoryAudio(
           story.id,
           story.sentences,
-          settings.elevenLabsApiKey,
+          llm.apiKey,
           settings.elevenLabsVoiceId,
           track,
         );
@@ -136,7 +136,7 @@ export default function BookDetailScreen() {
         });
       }
     },
-    [audioGen, setAudio, settings.elevenLabsApiKey, settings.elevenLabsVoiceId],
+    [audioGen, setAudio, llm.apiKey, settings.elevenLabsVoiceId],
   );
 
   const handleConfirmAudio = useCallback(() => {
@@ -243,7 +243,7 @@ export default function BookDetailScreen() {
               audioReady={audioReady}
               audioBusy={audioBusy}
               audioStatus={audioStatus}
-              elevenLabsReady={elevenLabsReady}
+              apiKeyReady={apiKeyReady}
               onRead={story ? () => router.push(`/story/${story.id}` as any) : undefined}
               onWrite={idx === nextUnwrittenIdx ? handleContinue : undefined}
               onGenerateAudio={
@@ -271,10 +271,10 @@ export default function BookDetailScreen() {
         visible={!!confirmStory}
         storyLabel={confirmStory?.titleTranslation || confirmStory?.title || ''}
         sentenceCount={confirmStory?.sentences.length ?? 0}
-        creditEstimate={confirmStory ? estimateAudioCredits(confirmStory.sentences) : 0}
+        costEstimate={confirmStory ? estimateAudioCost(confirmStory.sentences) : 0}
         voiceId={settings.elevenLabsVoiceId}
         alreadyHasAudio={confirmStory ? hasAudio(confirmStory.id) : false}
-        apiKeyReady={elevenLabsReady}
+        apiKeyReady={apiKeyReady}
         onConfirm={handleConfirmAudio}
         onCancel={() => setConfirmStory(null)}
         onOpenSettings={handleOpenSettings}
@@ -298,7 +298,7 @@ interface ChapterRowProps {
   audioBusy: boolean;
   /** Status line while this chapter's audio is generating. */
   audioStatus?: string;
-  elevenLabsReady: boolean;
+  apiKeyReady: boolean;
   onRead?: () => void;
   onWrite?: () => Promise<void>;
   onGenerateAudio?: () => void;
@@ -317,7 +317,7 @@ function ChapterRow({
   audioReady,
   audioBusy,
   audioStatus,
-  elevenLabsReady,
+  apiKeyReady,
   onRead,
   onWrite,
   onGenerateAudio,
@@ -386,10 +386,10 @@ function ChapterRow({
       {isWritten && !audioReady && onGenerateAudio && (
         <Pressable
           onPress={onGenerateAudio}
-          disabled={audioBusy || !elevenLabsReady}
+          disabled={audioBusy || !apiKeyReady}
           style={({ pressed }) => [
             styles.audioGenButton,
-            (pressed || audioBusy || !elevenLabsReady) && ms.pressed,
+            (pressed || audioBusy || !apiKeyReady) && ms.pressed,
           ]}
         >
           {audioBusy ? (
